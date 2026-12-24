@@ -2,102 +2,75 @@
 
 ## What this is
 
-RAG (Retrieval Augmented Generation) demo. A chat interface where users ask natural language questions about a library of personal injury case files and get answers grounded in the actual documents, with source citations.
+RAG demo: a chat interface where users ask natural-language questions about 30 synthetic personal injury case files and get answers grounded in the data, with clickable citations and a "How this was answered" panel on every answer.
 
 Portfolio evidence for job applications — not a production system. Pragmatic choices over perfect architecture.
 
 ## Stack
 
-- **Supabase** — PostgreSQL with pgvector extension for vector storage and similarity search
-- **OpenAI `text-embedding-3-small`** — embedding model (1536 dimensions)
-- **Claude API (`claude-sonnet-4-6`)** — generation model, answers from retrieved context only
-- **Vanilla HTML/JS** — single-file front end, no React, no build step
-- **Vercel** — hosting + serverless function to keep API keys server-side
+- **Supabase** — Postgres + pgvector (exact cosine search, no ANN index), plus rate-limit and spend tables
+- **OpenAI `text-embedding-3-small`** — embeddings (1536 dims)
+- **Claude API (`claude-opus-5-6`, effort `low`)** — tool routing + answer with `search_result` citations. Override with `CLAUDE_MODEL`.
+- **Vanilla HTML/JS** — `index.html` (chat) and `evals.html` (scores), no build step
+- **Vercel** — static hosting + serverless function `api/query.js`
 
 ## Repo structure
 
 ```
-case-file-assistant/
-├── CLAUDE.md                 ← you are here
-├── README.md                 ← employer-facing project overview
-├── HANDOFF.md                ← original build spec
-├── .env.example
-├── .gitignore
-├── index.html                ← front end (single file, all CSS/JS inline)
-├── scripts/
-│   ├── generate-cases.js     ← creates 30 synthetic case files → cases.json
-│   └── seed-database.js      ← reads cases.json, chunks text, embeds via OpenAI, inserts into Supabase
-└── api/
-    └── query.js              ← Vercel serverless function (full RAG pipeline)
+setup-database.sql        ← SINGLE SOURCE OF TRUTH: tables, functions, RLS, env var names
+index.html                ← chat UI (CSS/JS inline)
+evals.html                ← eval scores page (reads evals/results/summary.json)
+api/query.js              ← Vercel function: CORS → validation → rate limit → spend cap → pipeline
+lib/
+  pipeline.js             ← Claude tool loop, citations, answer trace
+  tools.js                ← query_cases / get_case / search_documents (definitions + executors)
+  guard.js                ← rate limit, daily spend cap, allowed origins
+  pricing.js              ← token prices for cost tracking
+  vocab.js                ← enum values shared by the generator and the tools
+  redact.js               ← strips key-like strings from logged errors
+scripts/
+  generate-cases.js       ← seeded generator → scripts/cases.json (committed)
+  seed-database.js        ← idempotent seed (--legacy = original chunking, for the baseline eval)
+  local-server.js         ← local UI testing only (not the Vercel CLI)
+evals/
+  questions.js            ← 37 questions, expected answers computed from cases.json
+  grade.js                ← retrieval and answer graders (LLM judge only for unanswerable)
+  run.js                  ← node evals/run.js --pipeline baseline|current [--label x]
+  regrade.js              ← re-score saved answers after a grader fix
+  summarize.js            ← writes evals/results/summary.json + README table
+  baseline-pipeline.js    ← the original pipeline, frozen, for the "before" score
 ```
 
-## Database (Supabase)
+## Database (see setup-database.sql for exact definitions)
 
-### Table: `case_documents`
-
-| Column       | Type                         | Notes                                    |
-|-------------|------------------------------|------------------------------------------|
-| id          | bigserial primary key        |                                          |
-| case_id     | text not null                | e.g. HRF-2024-0042                       |
-| client_name | text not null                |                                          |
-| chunk_text  | text not null                |                                          |
-| embedding   | vector(1536)                 | matches text-embedding-3-small output    |
-| metadata    | jsonb                        | accident_type, law_firm, doctor, status  |
-| created_at  | timestamptz default now()    |                                          |
-
-Index: `ivfflat (embedding vector_cosine_ops) with (lists = 20)`
-
-RLS: **disabled** on this table (public demo, no auth).
-
-### RPC function: `match_documents`
-
-```
-Parameters:
-  query_embedding  vector(1536)
-  match_threshold  float    default 0.7
-  match_count      int      default 5
-
-Returns: id, case_id, client_name, chunk_text, similarity (float)
-```
+- `cases` — one row per case, structured fields (law firm, statuses, funding, doctor…)
+- `case_documents` — one row per document chunk; unique `(case_id, doc_type, chunk_index)`; `content_hash` skips re-embedding unchanged text
+- `rate_limits`, `daily_spend` — abuse controls
+- RPC: `search_chunks` (exact top-k + `total_compared`), `match_documents` (legacy, baseline only), `hit_rate_limit`, `reserve_spend`, `adjust_spend`, `get_spend_today`
+- RLS enabled on every table with no policies; functions executable by `service_role` only
 
 ## Query pipeline
 
-All handled server-side by `/api/query.js`:
-
 ```
-Front end sends: { question: "Has Martinez had surgery?" }
-                         ↓
-1. Embed the question    → OpenAI text-embedding-3-small → vector
-2. Similarity search     → Supabase RPC match_documents(vector) → top 5 chunks
-3. Build prompt          → system: "Answer ONLY from context below. Cite case IDs."
-                           + inject chunk_text from each match
-4. Generate answer       → Claude API → grounded answer with citations
-5. Return to front end   → { answer: "...", sources: [{ case_id, client_name, chunk_text, similarity }] }
+POST /api/query { question, history? }  (history = last 3 Q/A pairs, in memory on the client)
+  → Claude picks tools (each call carries a one-line "reason"):
+      query_cases       fixed filters + aggregations over ALL case rows (never model-written SQL)
+      get_case          one case's record + all its passages
+      search_documents  embed → search_chunks (exact) → top passages with similarity
+  → tool results returned as search_result blocks → Claude answers with citations
+  → { answer_blocks (text + citations), sources, cited, trace }
 ```
 
 ## Build constraints
 
-- **Single-file HTML** front end. All CSS and JS inline. No JSX, no React, no bundler.
-- **API keys NEVER in client-side code.** All API calls route through `/api/query.js`. The front end calls `/api/query` with a POST body containing the question. Nothing else.
-- **No localStorage** — stateless chat, no conversation history persistence needed.
-- **4.5:1 contrast ratio minimum** on all text, **13px minimum font size**.
-- **Deploy via `git push` to main only** — Vercel GitHub integration auto-deploys. NEVER run `vercel`, `vercel dev`, `vercel --prod`, or `vercel deploy` from this repo. The CLI has historically reset Vercel project settings.
-- **NEVER print or log API keys** from any script.
-- **Testing** — push to main, test on the live Vercel URL. No local dev server needed for a portfolio demo.
+- Single-file HTML pages. No React, no bundler.
+- API keys NEVER in client code; never printed or logged (use `redact()` for error output).
+- No localStorage — conversation history lives in page memory only.
+- 4.5:1 contrast minimum, 13px minimum font, hover state on everything clickable, stable `data-testid`s on input, send button, answer, panel.
+- **Deploy via `git push` to main only.** NEVER run any `vercel` CLI command.
+- After changing data, prompt or tools: re-run `node evals/run.js --pipeline current`, then `node evals/summarize.js current-sonnet46`, and update the README table.
 
-## Environment variables (set in Vercel dashboard + local .env)
+## Environment variables
 
-```
-SUPABASE_URL=           # Project URL from Supabase dashboard → Settings → API
-SUPABASE_SERVICE_KEY=   # Service role key (NOT anon key) — server-side only
-OPENAI_API_KEY=         # For text-embedding-3-small
-ANTHROPIC_API_KEY=      # For Claude generation
-```
-
-## What "done" looks like
-
-- "Has the Martinez client had surgery?" → grounded answer citing the specific case chunk
-- "Which cases are with Henderson & Associates?" → list pulled from matching chunks
-- "What's the total funding across active car accident cases?" → aggregation from multiple chunks
-- Source panel shows: case ID, client name, chunk text, similarity score
-- Live on a Vercel URL that can go on the CV
+Required: `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`.
+Optional (defaults in setup-database.sql header): `ALLOWED_ORIGINS`, `DAILY_SPEND_CAP_USD`, `RATE_LIMIT_PER_MINUTE`, `RATE_LIMIT_PER_DAY`, `RATE_LIMIT_SALT`, `CLAUDE_MODEL`, `CLAUDE_EFFORT`.

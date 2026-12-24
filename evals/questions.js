@@ -74,7 +74,9 @@ export const QUESTIONS = [
     expect: value([esc(noFirm.law_firm)]),
     required_cases: [noFirm.case_id], evidence_field: 'law_firm' },
   { id: 's05', category: 'single_fact', turns: [`What is the current status of ${noStatus.client_name}'s case?`],
-    expect: value([`\\b${esc(noStatus.case_status)}\\b`], CASES_STATUS_REJECT(noStatus.case_status)),
+    // Must ASSERT the status ("is active", "status: active"); naming it in a list of possibilities is not enough
+    expect: value([`\\b(is|status:?|currently|remains)\\s+(\\*\\*)?"?${esc(noStatus.case_status)}\\b`],
+      [...CASES_STATUS_REJECT(noStatus.case_status), 'does not (include|contain|specify|mention|state)', 'not (available|specified|documented|included)']),
     required_cases: [noStatus.case_id], evidence_field: 'case_status' },
   { id: 's06', category: 'single_fact', turns: [`Which medical facility treated ${anyFacility.client_name}?`],
     expect: value([esc(anyFacility.medical_facility)]),
@@ -89,7 +91,7 @@ export const QUESTIONS = [
     expect: value([`\\b${esc(fullDetail.funding_status)}\\b`]),
     required_cases: [fullDetail.case_id], evidence_field: 'funding_status' },
   { id: 's10', category: 'single_fact', turns: [`What injury did ${injuryCase.client_name} sustain?`],
-    expect: value([esc(injuryCase.injury_description.split(' ').slice(0, 3).join(' '))]),
+    expect: value([esc(injuryCase.injury_description.split(' ').slice(0, 2).join(' '))]), // key phrase, e.g. "road rash"
     required_cases: [injuryCase.case_id], evidence_field: 'injury_description' },
 
   // ---------- filters ----------

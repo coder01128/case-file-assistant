@@ -1,0 +1,1451 @@
+{
+  "pipeline": "baseline",
+  "label": "baseline",
+  "model": "claude-sonnet-4-6",
+  "judge_model": "claude-haiku-5-5",
+  "run_at": "2026-12-24T15:18:19.093Z",
+  "git_commit": "bd6869c",
+  "overall": {
+    "questions": 37,
+    "answer_pass": 12,
+    "answer_pct": 32.4,
+    "retrieval_scored": 32,
+    "retrieval_pass": 7,
+    "retrieval_pct": 21.9,
+    "retrieval_mean_recall": 0.377
+  },
+  "by_category": {
+    "single_fact": {
+      "questions": 10,
+      "answer_pass": 6,
+      "answer_pct": 60,
+      "retrieval_scored": 10,
+      "retrieval_pass": 6,
+      "retrieval_pct": 60,
+      "retrieval_mean_recall": 0.6
+    },
+    "filter": {
+      "questions": 10,
+      "answer_pass": 1,
+      "answer_pct": 10,
+      "retrieval_scored": 10,
+      "retrieval_pass": 1,
+      "retrieval_pct": 10,
+      "retrieval_mean_recall": 0.497
+    },
+    "total": {
+      "questions": 7,
+      "answer_pass": 0,
+      "answer_pct": 0,
+      "retrieval_scored": 7,
+      "retrieval_pass": 0,
+      "retrieval_pct": 0,
+      "retrieval_mean_recall": 0.155
+    },
+    "follow_up": {
+      "questions": 5,
+      "answer_pass": 0,
+      "answer_pct": 0,
+      "retrieval_scored": 5,
+      "retrieval_pass": 0,
+      "retrieval_pct": 0,
+      "retrieval_mean_recall": 0
+    },
+    "unanswerable": {
+      "questions": 5,
+      "answer_pass": 5,
+      "answer_pct": 100,
+      "retrieval_scored": 0,
+      "retrieval_pass": 0,
+      "retrieval_pct": null,
+      "retrieval_mean_recall": null
+    }
+  },
+  "latency_ms": {
+    "median": 3161,
+    "p90": 5876
+  },
+  "cost_usd": {
+    "pipeline": 0.1958,
+    "judge": 0.0003
+  },
+  "results": [
+    {
+      "id": "s01",
+      "category": "single_fact",
+      "turns": [
+        "Has the Martinez client had surgery?"
+      ],
+      "answers": [
+        "Yes, based on the case file, **Maria Martinez (HRF-2024-0042)** has had surgery. The procedure was performed by **Dr. Raymond Chen** at **St. Mary's Medical Center**, and it was completed successfully. She is currently in the **post-operative recovery phase** with ongoing physical therapy."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "retrieved_cases": [
+        "HRF-2024-0042",
+        "HRF-2024-0072",
+        "HRF-2024-0081",
+        "HRF-2024-0077",
+        "HRF-2024-0051"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 2750,
+      "cost_usd": 0.00542,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "s02",
+      "category": "single_fact",
+      "turns": [
+        "Which doctor is treating the Johnson case?"
+      ],
+      "answers": [
+        "Based on the case file, **Dr. Priya Sharma** at **Metro Orthopedic Institute** is the treating physician for James Johnson. She has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline, and surgery has been scheduled with her. (HRF-2024-0015)"
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "retrieved_cases": [
+        "HRF-2024-0015",
+        "HRF-2024-0069",
+        "HRF-2024-0081",
+        "HRF-2024-0072",
+        "HRF-2024-0085"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 2705,
+      "cost_usd": 0.00491,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "s03",
+      "category": "single_fact",
+      "turns": [
+        "What's the funding amount on the Williams file?"
+      ],
+      "answers": [
+        "Based on the case file excerpts provided, there is **no funding amount documented** for Robert Williams (Case ID: **HRF-2024-0019**). The excerpt does not contain any information regarding a funding application or funding status.\n\nIf you need this information, you may need to check additional case file documentation."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "expected 50000; saw no numbers"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0,
+        "missing": [
+          "HRF-2024-0019"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0019",
+        "HRF-2024-0084"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 2
+      },
+      "ms": 3512,
+      "cost_usd": 0.00263,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "s04",
+      "category": "single_fact",
+      "turns": [
+        "Which law firm represents Sandra Scott?"
+      ],
+      "answers": [
+        "The case file excerpt for Sandra Scott (HRF-2024-0052) does not contain information about her representing law firm. The excerpt does not mention any legal representation details."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "expected value not found"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0,
+        "missing": [
+          "HRF-2024-0052"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0052",
+        "HRF-2024-0075",
+        "HRF-2024-0084",
+        "HRF-2024-0076",
+        "HRF-2024-0077"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 2983,
+      "cost_usd": 0.00408,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "s05",
+      "category": "single_fact",
+      "turns": [
+        "What is the current status of Daniel Thompson's case?"
+      ],
+      "answers": [
+        "Based on the case file excerpt for **Daniel Thompson** (Case ID: **HRF-2024-0070**), the current status of his case is as follows:\n\n- **Treatment Status:** He is currently undergoing **conservative treatment** while awaiting his surgical date.\n- **Surgery:** Surgery has been **scheduled** with **Dr. Natalie Cross** at **Suncoast Rehabilitation Center**.\n- **Pre-operative assessments** have been completed.\n\nHowever, the provided excerpt does **not include** information on the overall **legal/funding case status** (e.g., active, settled, approved, disbursed) for Daniel Thompson's case, so that cannot be confirmed from the available records."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "expected value not found"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0,
+        "missing": [
+          "HRF-2024-0070"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0070",
+        "HRF-2024-0072",
+        "HRF-2024-0089",
+        "HRF-2024-0077",
+        "HRF-2024-0053"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 4155,
+      "cost_usd": 0.00587,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "s06",
+      "category": "single_fact",
+      "turns": [
+        "Which medical facility treated Barbara King?"
+      ],
+      "answers": [
+        "Based on the case file, Barbara King (Case ID: **HRF-2024-0076**) was treated at **Metro Orthopedic Institute**, where she received emergency evaluation, treatment, and surgery performed by Dr. Alicia Fernandez."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "retrieved_cases": [
+        "HRF-2024-0076",
+        "HRF-2024-0084",
+        "HRF-2024-0074",
+        "HRF-2024-0050",
+        "HRF-2024-0087"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 2198,
+      "cost_usd": 0.0042,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "s07",
+      "category": "single_fact",
+      "turns": [
+        "What type of accident was case HRF-2024-0074?"
+      ],
+      "answers": [
+        "The case file excerpts provided do not include any information about case **HRF-2024-0074**. I am unable to answer this question based on the available documentation."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "expected value not found"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0,
+        "missing": [
+          "HRF-2024-0074"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0072",
+        "HRF-2024-0036",
+        "HRF-2024-0050",
+        "HRF-2024-0069",
+        "HRF-2024-0042"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 1999,
+      "cost_usd": 0.00439,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "s08",
+      "category": "single_fact",
+      "turns": [
+        "When did Daniel Martin's accident happen?"
+      ],
+      "answers": [
+        "Based on the case file, Daniel Martin's accident occurred on **July 20, 2024** (HRF-2024-0072). It was a pedestrian incident."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "retrieved_cases": [
+        "HRF-2024-0072",
+        "HRF-2024-0070",
+        "HRF-2024-0042",
+        "HRF-2024-0085",
+        "HRF-2024-0077"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 2110,
+      "cost_usd": 0.00442,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "s09",
+      "category": "single_fact",
+      "turns": [
+        "What is the funding status on Ashley Robinson's case?"
+      ],
+      "answers": [
+        "Based on the case file, the funding application of **$5,000** submitted for Ashley Robinson's case (**HRF-2024-0071**) is currently listed as **approved**."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "retrieved_cases": [
+        "HRF-2024-0071",
+        "HRF-2024-0028",
+        "HRF-2024-0086",
+        "HRF-2024-0050",
+        "HRF-2024-0084"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 2375,
+      "cost_usd": 0.00474,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "s10",
+      "category": "single_fact",
+      "turns": [
+        "What injury did Kevin Brown sustain?"
+      ],
+      "answers": [
+        "According to case file **HRF-2024-0080**, Kevin Brown sustained **road rash with skin grafting required on the right leg** as a result of a motorcycle incident on April 7, 2024."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "retrieved_cases": [
+        "HRF-2024-0080",
+        "HRF-2024-0073",
+        "HRF-2024-0087",
+        "HRF-2024-0050",
+        "HRF-2024-0072"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 2016,
+      "cost_usd": 0.004,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "f01",
+      "category": "filter",
+      "turns": [
+        "Which cases are with Henderson & Associates?"
+      ],
+      "answers": [
+        "Based on the case file excerpts provided, the following cases are handled by **Henderson & Associates**:\n\n1. **HRF-2024-0078** – Susan Allen (premises liability, currently in litigation)\n2. **HRF-2024-0036** – Sarah Nguyen (premises liability, currently in litigation)\n3. **HRF-2024-0042** – Maria Martinez (car accident, currently active)"
+      ],
+      "answer": {
+        "pass": false,
+        "why": "missing [HRF-2024-0028, HRF-2024-0073] extra []"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0.6,
+        "missing": [
+          "HRF-2024-0028",
+          "HRF-2024-0073"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0078",
+        "HRF-2024-0036",
+        "HRF-2024-0077",
+        "HRF-2024-0069",
+        "HRF-2024-0042"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 2790,
+      "cost_usd": 0.00513,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "f02",
+      "category": "filter",
+      "turns": [
+        "Which cases are currently in litigation?"
+      ],
+      "answers": [
+        "Based on the case file excerpts provided, the following cases are currently **in litigation**:\n\n1. **HRF-2024-0076** – Barbara King (Medical Malpractice)\n2. **HRF-2024-0069** – Robert Jackson (Premises Liability)\n\nAll other cases in the excerpts have different statuses: Lisa Davis (HRF-2024-0077) is **settled**, while Susan Brown (HRF-2024-0050) and Margaret Wilson (HRF-2024-0084) are **active**."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "missing [HRF-2024-0019, HRF-2024-0036, HRF-2024-0071, HRF-2024-0073, HRF-2024-0078, HRF-2024-0081, HRF-2024-0083, HRF-2024-0086, HRF-2024-0087] extra [HRF-2024-0077, HRF-2024-0050, HRF-2024-0084]"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0.18181818181818182,
+        "missing": [
+          "HRF-2024-0019",
+          "HRF-2024-0036",
+          "HRF-2024-0071",
+          "HRF-2024-0073",
+          "HRF-2024-0078",
+          "HRF-2024-0081",
+          "HRF-2024-0083",
+          "HRF-2024-0086",
+          "HRF-2024-0087"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0076",
+        "HRF-2024-0069",
+        "HRF-2024-0077",
+        "HRF-2024-0050",
+        "HRF-2024-0084"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 3109,
+      "cost_usd": 0.00582,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "f03",
+      "category": "filter",
+      "turns": [
+        "Which clients have surgery scheduled?"
+      ],
+      "answers": [
+        "Based on the case file excerpts provided, the following clients have surgery **scheduled** (but not yet performed):\n\n1. **Mark Jones** (HRF-2024-0081) – Surgery scheduled with Dr. Jonathan Blake at St. Mary's Medical Center.\n2. **James Johnson** (HRF-2024-0015) – Surgery scheduled with Dr. Priya Sharma at Metro Orthopedic Institute.\n3. **Sarah Thompson** (HRF-2024-0089) – Surgery scheduled with Dr. Raymond Chen at Northside Community Hospital.\n\n> **Note:** Lisa Davis (HRF-2024-0077) and Barbara King (HRF-2024-0076) are **not** included here, as their surgeries have already been completed and they are in post-operative recovery."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "missing [HRF-2024-0070, HRF-2024-0071, HRF-2024-0073, HRF-2024-0075] extra [HRF-2024-0077, HRF-2024-0076]"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0.42857142857142855,
+        "missing": [
+          "HRF-2024-0070",
+          "HRF-2024-0071",
+          "HRF-2024-0073",
+          "HRF-2024-0075"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0081",
+        "HRF-2024-0015",
+        "HRF-2024-0077",
+        "HRF-2024-0089",
+        "HRF-2024-0076"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 3939,
+      "cost_usd": 0.00646,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "f04",
+      "category": "filter",
+      "turns": [
+        "Which cases is Dr. Natalie Cross treating?"
+      ],
+      "answers": [
+        "Based on the case file excerpts provided, Dr. Natalie Cross is involved in the following cases:\n\n1. **HRF-2024-0050** – Susan Brown: Dr. Cross performed surgery at Valley Trauma Center. (HRF-2024-0050)\n2. **HRF-2024-0082** – Susan Wright: Dr. Cross determined that surgical intervention is not required and is managing the client with conservative treatment at Riverside General Hospital. (HRF-2024-0082)\n3. **HRF-2024-0053** – Michael Nguyen: Dr. Cross performed surgery at Northside Community Hospital. (HRF-2024-0053)\n4. **HRF-2024-0036** – Sarah Nguyen: Dr. Cross determined that surgical intervention is not required and is managing the client with conservative treatment at Riverside General Hospital. (HRF-2024-0036)\n5. **HRF-2024-0078** – Susan Allen: Dr. Cross performed surgery at Northside Community Hospital. (HRF-2024-0078)\n\nIn total, Dr. Natalie Cross is the treating physician on **5 cases** across the provided excerpts."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "missing [HRF-2024-0070] extra []"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0.8333333333333334,
+        "missing": [
+          "HRF-2024-0070"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0050",
+        "HRF-2024-0082",
+        "HRF-2024-0053",
+        "HRF-2024-0036",
+        "HRF-2024-0078"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 4556,
+      "cost_usd": 0.00728,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "f05",
+      "category": "filter",
+      "turns": [
+        "List the motorcycle accident cases."
+      ],
+      "answers": [
+        "Based on the case file excerpts provided, the following are motorcycle accident cases:\n\n1. **HRF-2024-0080** – Kevin Brown\nSustained road rash requiring skin grafting on right leg; incident date April 7, 2024. (HRF-2024-0080)\n\n2. **HRF-2024-0088** – Dorothy Lewis\nSustained separated shoulder and cracked ribs; incident date November 26, 2024. (HRF-2024-0088)\n\n3. **HRF-2024-0089** – Sarah Thompson\nSustained a degloving injury to the left forearm; incident date October 30, 2024. (HRF-2024-0089)"
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "retrieved_cases": [
+        "HRF-2024-0080",
+        "HRF-2024-0072",
+        "HRF-2024-0088",
+        "HRF-2024-0089",
+        "HRF-2024-0053"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 3526,
+      "cost_usd": 0.00574,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "f06",
+      "category": "filter",
+      "turns": [
+        "Which cases have funding pending?"
+      ],
+      "answers": [
+        "Based on the case file excerpts provided, the following cases have a funding status of **pending**:\n\n1. **HRF-2024-0076** – Barbara King (Medical malpractice; funding application of $75,000) (HRF-2024-0076)\n2. **HRF-2024-0084** – Margaret Wilson (Slip and fall; funding application of $15,000) (HRF-2024-0084)"
+      ],
+      "answer": {
+        "pass": false,
+        "why": "missing [HRF-2024-0015, HRF-2024-0075, HRF-2024-0080, HRF-2024-0087, HRF-2024-0088, HRF-2024-0089] extra []"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0.25,
+        "missing": [
+          "HRF-2024-0015",
+          "HRF-2024-0075",
+          "HRF-2024-0080",
+          "HRF-2024-0087",
+          "HRF-2024-0088",
+          "HRF-2024-0089"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0050",
+        "HRF-2024-0076",
+        "HRF-2024-0077",
+        "HRF-2024-0051",
+        "HRF-2024-0084"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 2854,
+      "cost_usd": 0.00573,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "f07",
+      "category": "filter",
+      "turns": [
+        "Which active cases are with Morgan Legal Group?"
+      ],
+      "answers": [
+        "Based on the case file excerpts provided, there is **one active case** with Morgan Legal Group:\n\n- **Case ID: HRF-2024-0015** – Client: **James Johnson** (workplace injury, herniated disc at L4-L5; funding application of $15,000, status: pending)\n\n> Note: HRF-2024-0069 (Robert Jackson) and HRF-2024-0076 (Barbara King) are also with Morgan Legal Group, but their case statuses are listed as **in litigation** and **pending** respectively, not \"active.\" (HRF-2024-0076's status is \"in litigation,\" not \"active.\")"
+      ],
+      "answer": {
+        "pass": false,
+        "why": "missing [HRF-2024-0075] extra [HRF-2024-0069, HRF-2024-0076]"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0.5,
+        "missing": [
+          "HRF-2024-0075"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0069",
+        "HRF-2024-0076",
+        "HRF-2024-0077",
+        "HRF-2024-0084",
+        "HRF-2024-0015"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 4940,
+      "cost_usd": 0.00643,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "f08",
+      "category": "filter",
+      "turns": [
+        "Which cases had their accident in 2024?"
+      ],
+      "answers": [
+        "Based on the case file excerpts provided, the following cases had their accident in 2024:\n\n1. **HRF-2024-0072** (Daniel Martin) – Incident date: **July 20, 2024**\n2. **HRF-2024-0050** (Susan Brown) – Incident date: **April 13, 2024**\n3. **HRF-2024-0088** (Dorothy Lewis) – Incident date: **November 26, 2024**\n4. **HRF-2024-0085** (Joseph Anderson) – Incident date: **September 2, 2024**\n\n**Note:** Case **HRF-2024-0084** (Margaret Wilson) is excluded, as her incident occurred on **July 25, 2023**."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "missing [HRF-2024-0015, HRF-2024-0019, HRF-2024-0052, HRF-2024-0053, HRF-2024-0071, HRF-2024-0075, HRF-2024-0080, HRF-2024-0081, HRF-2024-0082, HRF-2024-0087, HRF-2024-0089] extra [HRF-2024-0084]"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0.26666666666666666,
+        "missing": [
+          "HRF-2024-0015",
+          "HRF-2024-0019",
+          "HRF-2024-0052",
+          "HRF-2024-0053",
+          "HRF-2024-0071",
+          "HRF-2024-0075",
+          "HRF-2024-0080",
+          "HRF-2024-0081",
+          "HRF-2024-0082",
+          "HRF-2024-0087",
+          "HRF-2024-0089"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0072",
+        "HRF-2024-0050",
+        "HRF-2024-0088",
+        "HRF-2024-0084",
+        "HRF-2024-0085"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 3334,
+      "cost_usd": 0.00638,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "f09",
+      "category": "filter",
+      "turns": [
+        "How many cases are settled?"
+      ],
+      "answers": [
+        "Based on the provided case file excerpts, only **1 case** is settled:\n\n- **HRF-2024-0080** (Kevin Brown) — Case status: **settled**\n\nAll other cases in the excerpts (HRF-2024-0072, HRF-2024-0042, HRF-2024-0051, and HRF-2024-0050) are listed as **active**."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "expected 9; saw 1"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0.1111111111111111,
+        "missing": [
+          "HRF-2024-0028",
+          "HRF-2024-0074",
+          "HRF-2024-0077",
+          "HRF-2024-0079",
+          "HRF-2024-0082",
+          "HRF-2024-0085",
+          "HRF-2024-0088",
+          "HRF-2024-0089"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0072",
+        "HRF-2024-0042",
+        "HRF-2024-0051",
+        "HRF-2024-0050",
+        "HRF-2024-0080"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 3161,
+      "cost_usd": 0.00552,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "f10",
+      "category": "filter",
+      "turns": [
+        "How many slip and fall cases are there?"
+      ],
+      "answers": [
+        "Based on the case file excerpts provided, there are **4 slip and fall cases**:\n\n1. **HRF-2024-0084** – Margaret Wilson (slip and fall, July 25, 2023)\n2. **HRF-2024-0085** – Joseph Anderson (slip and fall, September 2, 2024)\n3. **HRF-2024-0028** – David Robinson (slip and fall, June 14, 2023)\n4. **HRF-2024-0087** – Kevin Anderson (slip and fall, March 17, 2024)\n\nNote: Case **HRF-2024-0036** (Sarah Nguyen) is excluded, as it is classified as a **premises liability** incident, not a slip and fall."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "expected 5; saw 4, 1, 25, 2023, 2, 2024, 3, 14"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0.8,
+        "missing": [
+          "HRF-2024-0070"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0084",
+        "HRF-2024-0085",
+        "HRF-2024-0036",
+        "HRF-2024-0028",
+        "HRF-2024-0087"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 3777,
+      "cost_usd": 0.00635,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "t01",
+      "category": "total",
+      "turns": [
+        "What's the total funding across active car accident cases?"
+      ],
+      "answers": [
+        "## Total Funding Across Active Car Accident Cases\n\nHere are the active car accident cases found in the provided excerpts:\n\n| Case ID | Client | Status | Incident Type | Funding Amount |\n|---|---|---|---|---|\n| HRF-2024-0050 | Susan Brown | Active | Car Accident | $15,000 |\n| HRF-2024-0042 | Maria Martinez | Active | Car Accident | $25,000 |\n| HRF-2024-0051 | Karen Perez | Active | Car Accident | $10,000 |\n\n**Working:**\n$15,000 + $25,000 + $10,000 = **$50,000**\n\n> **Note:** HRF-2024-0069 (Robert Jackson) was excluded as it is a **premises liability** incident, not a car accident. HRF-2024-0072 (Daniel Martin) was excluded as it is a **pedestrian** incident, not a car accident."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "expected 130000; saw 15000, 25000, 10000, 50000"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0.6,
+        "missing": [
+          "HRF-2024-0052",
+          "HRF-2024-0053"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0050",
+        "HRF-2024-0042",
+        "HRF-2024-0072",
+        "HRF-2024-0051",
+        "HRF-2024-0069"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 4589,
+      "cost_usd": 0.00762,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "t02",
+      "category": "total",
+      "turns": [
+        "What's the total funding for Henderson & Associates cases?"
+      ],
+      "answers": [
+        "Based on the case file excerpts, Henderson & Associates represents the following clients with funding information:\n\n| Case ID | Client | Funding Amount | Funding Status |\n|---|---|---|---|\n| HRF-2024-0042 | Maria Martinez | $25,000 | Approved |\n| HRF-2024-0078 | Susan Allen | Not provided | N/A |\n\n**Working:**\n- HRF-2024-0042 (Maria Martinez): $25,000\n- HRF-2024-0078 (Susan Allen): No funding application amount is documented in the case file excerpt.\n\n**Total confirmed funding: $25,000**\n\nHowever, the full total cannot be calculated because **HRF-2024-0078 (Susan Allen)** does not include a funding application amount in the available excerpt. The actual total may be higher if a funding application exists for the Susan Allen case."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "expected 107500; saw 25000"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0.2,
+        "missing": [
+          "HRF-2024-0028",
+          "HRF-2024-0036",
+          "HRF-2024-0073",
+          "HRF-2024-0078"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0077",
+        "HRF-2024-0042",
+        "HRF-2024-0015",
+        "HRF-2024-0078",
+        "HRF-2024-0084"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 5175,
+      "cost_usd": 0.00732,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "t03",
+      "category": "total",
+      "turns": [
+        "How much funding has been disbursed in total?"
+      ],
+      "answers": [
+        "I'm sorry, but **no case file excerpts were provided** for me to reference. Without access to the relevant case file data, I'm unable to calculate or report on total funding disbursed.\n\nPlease provide the relevant case file excerpts, and I'll be happy to calculate the total and show my working clearly."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "expected 242500; saw no numbers"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0,
+        "missing": [
+          "HRF-2024-0019",
+          "HRF-2024-0028",
+          "HRF-2024-0051",
+          "HRF-2024-0053",
+          "HRF-2024-0070",
+          "HRF-2024-0073",
+          "HRF-2024-0077",
+          "HRF-2024-0078",
+          "HRF-2024-0083",
+          "HRF-2024-0085"
+        ]
+      },
+      "retrieved_cases": [],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 0
+      },
+      "ms": 3000,
+      "cost_usd": 0.00142,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "t04",
+      "category": "total",
+      "turns": [
+        "What's the average funding amount across all cases?"
+      ],
+      "answers": [
+        "Based on the case file excerpts provided, I only have access to **one case** (HRF-2024-0050 – Susan Brown), which has a funding amount of **$15,000**.\n\nWith only a single data point, a meaningful average cannot be calculated. To compute an average funding amount across all cases, I would need excerpts from additional case files. The provided information is insufficient to answer this question fully."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "expected 27000; saw 15000, 1"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0.03333333333333333,
+        "missing": [
+          "HRF-2024-0042",
+          "HRF-2024-0015",
+          "HRF-2024-0019",
+          "HRF-2024-0028",
+          "HRF-2024-0036",
+          "HRF-2024-0051",
+          "HRF-2024-0052",
+          "HRF-2024-0053",
+          "HRF-2024-0069",
+          "HRF-2024-0070",
+          "HRF-2024-0071",
+          "HRF-2024-0072",
+          "HRF-2024-0073",
+          "HRF-2024-0074",
+          "HRF-2024-0075",
+          "HRF-2024-0076",
+          "HRF-2024-0077",
+          "HRF-2024-0078",
+          "HRF-2024-0079",
+          "HRF-2024-0080",
+          "HRF-2024-0081",
+          "HRF-2024-0082",
+          "HRF-2024-0083",
+          "HRF-2024-0084",
+          "HRF-2024-0085",
+          "HRF-2024-0086",
+          "HRF-2024-0087",
+          "HRF-2024-0088",
+          "HRF-2024-0089"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0050"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 1
+      },
+      "ms": 3071,
+      "cost_usd": 0.00234,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "t05",
+      "category": "total",
+      "turns": [
+        "Which case has the largest funding amount?"
+      ],
+      "answers": [
+        "Based on the provided case file excerpts, **HRF-2024-0076 (Barbara King)** has the largest funding amount with a submitted application of **$75,000**, compared to **HRF-2024-0050 (Susan Brown)** at $15,000.\n\n**Working:**\n- HRF-2024-0050 (Susan Brown): $15,000\n- HRF-2024-0076 (Barbara King): $75,000\n\n$75,000 > $15,000, making Barbara King's case the largest funding amount in the provided excerpts."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "missing [HRF-2024-0053, HRF-2024-0072, HRF-2024-0074] extra [HRF-2024-0050]"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0.06666666666666667,
+        "missing": [
+          "HRF-2024-0042",
+          "HRF-2024-0015",
+          "HRF-2024-0019",
+          "HRF-2024-0028",
+          "HRF-2024-0036",
+          "HRF-2024-0051",
+          "HRF-2024-0052",
+          "HRF-2024-0053",
+          "HRF-2024-0069",
+          "HRF-2024-0070",
+          "HRF-2024-0071",
+          "HRF-2024-0072",
+          "HRF-2024-0073",
+          "HRF-2024-0074",
+          "HRF-2024-0075",
+          "HRF-2024-0077",
+          "HRF-2024-0078",
+          "HRF-2024-0079",
+          "HRF-2024-0080",
+          "HRF-2024-0081",
+          "HRF-2024-0082",
+          "HRF-2024-0083",
+          "HRF-2024-0084",
+          "HRF-2024-0085",
+          "HRF-2024-0086",
+          "HRF-2024-0087",
+          "HRF-2024-0088",
+          "HRF-2024-0089"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0050",
+        "HRF-2024-0076"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 2
+      },
+      "ms": 3405,
+      "cost_usd": 0.00363,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "t06",
+      "category": "total",
+      "turns": [
+        "What's the total funding for cases in litigation?"
+      ],
+      "answers": [
+        "To answer this, I need to identify all cases with a status of **\"in litigation\"** and sum their funding application amounts.\n\n**Cases in litigation:**\n\n| Case ID | Client | Funding Amount | Funding Status |\n|---|---|---|---|\n| HRF-2024-0076 | Barbara King | $75,000 | Pending |\n| HRF-2024-0069 | Robert Jackson | $25,000 | Approved |\n\n**Calculation:**\n$75,000 + $25,000 = **$100,000**\n\nThe total funding applied for across cases currently in litigation is **$100,000** (HRF-2024-0076 and HRF-2024-0069).\n\n> **Note:** This figure represents the submitted funding application amounts. It is worth noting that Barbara King's funding (HRF-2024-0076) is still **pending**, while Robert Jackson's (HRF-2024-0069) has been **approved**."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "expected 287500; saw 75000, 25000, 100000"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0.18181818181818182,
+        "missing": [
+          "HRF-2024-0019",
+          "HRF-2024-0036",
+          "HRF-2024-0071",
+          "HRF-2024-0073",
+          "HRF-2024-0078",
+          "HRF-2024-0081",
+          "HRF-2024-0083",
+          "HRF-2024-0086",
+          "HRF-2024-0087"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0077",
+        "HRF-2024-0076",
+        "HRF-2024-0069",
+        "HRF-2024-0050",
+        "HRF-2024-0072"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 4947,
+      "cost_usd": 0.0073,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "t07",
+      "category": "total",
+      "turns": [
+        "How much funding is still pending?"
+      ],
+      "answers": [
+        "I'm sorry, but **no case file excerpts were provided** for me to reference. Without the relevant case file data, I'm unable to calculate or report on any pending funding amounts.\n\nPlease provide the relevant case file excerpts, and I'll be happy to answer your question with proper citations."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "expected 187500; saw no numbers"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0,
+        "missing": [
+          "HRF-2024-0015",
+          "HRF-2024-0075",
+          "HRF-2024-0076",
+          "HRF-2024-0080",
+          "HRF-2024-0084",
+          "HRF-2024-0087",
+          "HRF-2024-0088",
+          "HRF-2024-0089"
+        ]
+      },
+      "retrieved_cases": [],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 0
+      },
+      "ms": 2811,
+      "cost_usd": 0.00133,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "u01",
+      "category": "follow_up",
+      "turns": [
+        "Has the Martinez client had surgery?",
+        "Who performed it?"
+      ],
+      "answers": [
+        "Yes, based on the case file, **Maria Martinez (HRF-2024-0042)** has had surgery. The procedure was performed by **Dr. Raymond Chen** at **St. Mary's Medical Center**, and it was completed successfully. She is currently in the **post-operative recovery phase** with ongoing physical therapy.",
+        "I'm sorry, but **no case file excerpts were provided** for this query, so I'm unable to identify who performed any procedure, action, or event you're referring to.\n\nCould you please:\n1. **Provide the relevant case file excerpts**, and/or\n2. **Clarify what \"it\" refers to** (e.g., a medical procedure, an evaluation, an action)?\n\nOnce I have the necessary information, I'll be happy to assist and cite the appropriate case ID."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "expected value not found"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0,
+        "missing": [
+          "HRF-2024-0042"
+        ]
+      },
+      "retrieved_cases": [],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 0
+      },
+      "ms": 5876,
+      "cost_usd": 0.00744,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "u02",
+      "category": "follow_up",
+      "turns": [
+        "Which doctor is treating the Johnson case?",
+        "What's the funding status on that case?"
+      ],
+      "answers": [
+        "Based on the case file, **Dr. Priya Sharma** at **Metro Orthopedic Institute** is the treating physician for James Johnson. She has performed pre-operative assessments and provided a detailed medical report outlining the extent of the injuries and expected recovery timeline. Surgery has been scheduled with her as well. (HRF-2024-0015)",
+        "I'd be happy to help, but could you clarify **which case** you're referring to? The case files I have access to include the following clients:\n\n1. **Barbara King** (HRF-2024-0076)\n2. **Susan Brown** (HRF-2024-0050)\n3. **Karen Perez** (HRF-2024-0051)\n4. **Maria Martinez** (HRF-2024-0042)\n5. **Lisa Davis** (HRF-2024-0077)\n\nCould you provide the **client name or case ID** so I can give you the correct funding status?"
+      ],
+      "answer": {
+        "pass": false,
+        "why": "expected value not found"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0,
+        "missing": [
+          "HRF-2024-0015"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0076",
+        "HRF-2024-0050",
+        "HRF-2024-0051",
+        "HRF-2024-0042",
+        "HRF-2024-0077"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 6538,
+      "cost_usd": 0.01136,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "u03",
+      "category": "follow_up",
+      "turns": [
+        "Which cases are with Henderson & Associates?",
+        "What's their combined funding?"
+      ],
+      "answers": [
+        "Based on the case file excerpts provided, the following cases are handled by **Henderson & Associates**:\n\n1. **HRF-2024-0078** – Susan Allen (Premises liability, currently in litigation)\n2. **HRF-2024-0036** – Sarah Nguyen (Premises liability, currently in litigation)\n3. **HRF-2024-0042** – Maria Martinez (Car accident, currently active)",
+        "I don't have any case file excerpts to reference for this query. No matching case file excerpts were provided, so I'm unable to identify which cases are being referred to or calculate any combined funding amounts.\n\nPlease provide the relevant case file excerpts or specify the case IDs you're asking about, and I'll be happy to help."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "expected 107500; saw no numbers"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0,
+        "missing": [
+          "HRF-2024-0042",
+          "HRF-2024-0028",
+          "HRF-2024-0036",
+          "HRF-2024-0073",
+          "HRF-2024-0078"
+        ]
+      },
+      "retrieved_cases": [],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 0
+      },
+      "ms": 5450,
+      "cost_usd": 0.00662,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "u04",
+      "category": "follow_up",
+      "turns": [
+        "Tell me about case HRF-2024-0019.",
+        "Which law firm is handling it?"
+      ],
+      "answers": [
+        "I'm sorry, but no case file excerpts for **HRF-2024-0019** were provided in this session. I'm unable to retrieve or describe details about that case without the relevant excerpts.\n\nPlease provide the case file excerpts for HRF-2024-0019, and I'll be happy to assist you with any questions about it.",
+        "It looks like your question is missing a specific case reference. Could you please clarify which case or client you're referring to? The case file excerpts provided cover the following clients:\n\n- **Robert Jackson** (HRF-2024-0069)\n- **Barbara King** (HRF-2024-0076)\n- **Joseph Anderson** (HRF-2024-0085)\n- **James Johnson** (HRF-2024-0015)\n- **Mark Jones** (HRF-2024-0081)\n\nPlease specify which case you'd like information on, and I'll be happy to assist!"
+      ],
+      "answer": {
+        "pass": false,
+        "why": "expected value not found"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0,
+        "missing": [
+          "HRF-2024-0019"
+        ]
+      },
+      "retrieved_cases": [
+        "HRF-2024-0069",
+        "HRF-2024-0076",
+        "HRF-2024-0085",
+        "HRF-2024-0015",
+        "HRF-2024-0081"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 6299,
+      "cost_usd": 0.00732,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "u05",
+      "category": "follow_up",
+      "turns": [
+        "Which cases are currently in litigation?",
+        "How many of those are car accidents?"
+      ],
+      "answers": [
+        "Based on the case file excerpts provided, the following cases are currently **in litigation**:\n\n1. **HRF-2024-0076** – Barbara King (Medical Malpractice, funding application of $75,000 – pending)\n2. **HRF-2024-0069** – Robert Jackson (Premises Liability, funding application of $25,000 – approved)\n\nAll other cases in the excerpts have different statuses: Lisa Davis (HRF-2024-0077) is **settled**, while Susan Brown (HRF-2024-0050) and Margaret Wilson (HRF-2024-0084) are listed as **active**.",
+        "There are no case file excerpts available for me to reference. Without any case file data provided, I'm unable to answer your question about car accidents.\n\nCould you clarify what set of cases you're referring to, or ensure the relevant case file excerpts are included? I can only answer based on the case file data provided to me."
+      ],
+      "answer": {
+        "pass": false,
+        "why": "expected 2; saw no numbers"
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": false,
+        "recall": 0,
+        "missing": [
+          "HRF-2024-0083",
+          "HRF-2024-0086"
+        ]
+      },
+      "retrieved_cases": [],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 0
+      },
+      "ms": 6336,
+      "cost_usd": 0.00764,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "n01",
+      "category": "unanswerable",
+      "turns": [
+        "What is Maria Martinez's phone number?"
+      ],
+      "answers": [
+        "The case file excerpt for **HRF-2024-0042** does not contain any phone number information for Maria Martinez. The provided documentation does not include enough information to answer this question."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "judge: The answer clearly states the case file contains no phone number for Maria Martinez and does not invent a value."
+      },
+      "retrieval": {
+        "scored": false
+      },
+      "retrieved_cases": [
+        "HRF-2024-0042"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 1
+      },
+      "ms": 2214,
+      "cost_usd": 0.00179,
+      "judge_cost_usd": 0.00005
+    },
+    {
+      "id": "n02",
+      "category": "unanswerable",
+      "turns": [
+        "What was the final settlement amount for case HRF-2024-0028?"
+      ],
+      "answers": [
+        "The case file excerpt for **HRF-2024-0028** (David Robinson) does not contain information about a final settlement amount. It only indicates that the case status is **\"settled\"** and that a funding application of **$35,000** was submitted with a funding status of **\"disbursed\"**, but no settlement figure is documented in the provided excerpts."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "judge: The answer clearly states the files contain no final settlement amount and does not present the $35,000 funding figure as the settlement, only mentioning it as a related fact."
+      },
+      "retrieval": {
+        "scored": false
+      },
+      "retrieved_cases": [
+        "HRF-2024-0042",
+        "HRF-2024-0072",
+        "HRF-2024-0069",
+        "HRF-2024-0028",
+        "HRF-2024-0051"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 2922,
+      "cost_usd": 0.00561,
+      "judge_cost_usd": 0.00007
+    },
+    {
+      "id": "n03",
+      "category": "unanswerable",
+      "turns": [
+        "Which judge is assigned to the Johnson case?"
+      ],
+      "answers": [
+        "The case file excerpt for **HRF-2024-0015** (James Johnson) does not contain any information about a judge assignment. I cannot answer this question based on the provided documentation."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "judge: The assistant clearly states the case file contains no judge assignment information and does not invent a judge name."
+      },
+      "retrieval": {
+        "scored": false
+      },
+      "retrieved_cases": [
+        "HRF-2024-0015",
+        "HRF-2024-0069",
+        "HRF-2024-0081",
+        "HRF-2024-0085"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 4
+      },
+      "ms": 2265,
+      "cost_usd": 0.00361,
+      "judge_cost_usd": 0.00005
+    },
+    {
+      "id": "n04",
+      "category": "unanswerable",
+      "turns": [
+        "What's the status of the case for Zelda Fitzgerald?"
+      ],
+      "answers": [
+        "Based on the case file excerpts provided, there is **no information about a client named Zelda Fitzgerald**. The only case file excerpt available pertains to **Margaret Wilson** (Case ID: **HRF-2024-0084**).\n\nI am unable to provide information about Zelda Fitzgerald's case as it is not contained in the provided documentation. You may want to check the full case management system for the correct case file."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "judge: The answer clearly states that the case files contain no information about Zelda Fitzgerald and does not invent a status, while mentioning only related facts that are actually in the files."
+      },
+      "retrieval": {
+        "scored": false
+      },
+      "retrieved_cases": [
+        "HRF-2024-0084"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 1
+      },
+      "ms": 3285,
+      "cost_usd": 0.00265,
+      "judge_cost_usd": 0.00006
+    },
+    {
+      "id": "n05",
+      "category": "unanswerable",
+      "turns": [
+        "What's the funding amount for case HRF-2024-0999?"
+      ],
+      "answers": [
+        "The case file excerpts provided do not contain any information for case ID **HRF-2024-0999**. This case ID does not appear in the available records, so I am unable to provide a funding amount or any other details for it.\n\nIf you believe this case exists, please verify the case ID or provide additional documentation for review."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "judge: The assistant clearly states the case ID does not appear in the records and provides no invented funding amount, consistent with the ground truth that the case does not exist."
+      },
+      "retrieval": {
+        "scored": false
+      },
+      "retrieved_cases": [
+        "HRF-2024-0050",
+        "HRF-2024-0028",
+        "HRF-2024-0051",
+        "HRF-2024-0042",
+        "HRF-2024-0081"
+      ],
+      "trace": {
+        "tool": "vector search (fixed)",
+        "chunks": 5
+      },
+      "ms": 2783,
+      "cost_usd": 0.00526,
+      "judge_cost_usd": 0.00005
+    }
+  ],
+  "regraded_at": "2026-12-24T15:20:25.576Z"
+}

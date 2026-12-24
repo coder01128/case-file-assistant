@@ -1,0 +1,2338 @@
+{
+  "generated_at": "2026-12-24T15:24:37.646Z",
+  "runs": {
+    "baseline": {
+      "label": "baseline",
+      "pipeline": "baseline",
+      "model": "claude-sonnet-4-6",
+      "judge_model": "claude-haiku-5-5",
+      "run_at": "2026-12-24T15:18:19.093Z",
+      "git_commit": "bd6869c",
+      "overall": {
+        "questions": 37,
+        "answer_pass": 12,
+        "answer_pct": 32.4,
+        "retrieval_scored": 32,
+        "retrieval_pass": 7,
+        "retrieval_pct": 21.9,
+        "retrieval_mean_recall": 0.377
+      },
+      "by_category": {
+        "single_fact": {
+          "questions": 10,
+          "answer_pass": 6,
+          "answer_pct": 60,
+          "retrieval_scored": 10,
+          "retrieval_pass": 6,
+          "retrieval_pct": 60,
+          "retrieval_mean_recall": 0.6
+        },
+        "filter": {
+          "questions": 10,
+          "answer_pass": 1,
+          "answer_pct": 10,
+          "retrieval_scored": 10,
+          "retrieval_pass": 1,
+          "retrieval_pct": 10,
+          "retrieval_mean_recall": 0.497
+        },
+        "total": {
+          "questions": 7,
+          "answer_pass": 0,
+          "answer_pct": 0,
+          "retrieval_scored": 7,
+          "retrieval_pass": 0,
+          "retrieval_pct": 0,
+          "retrieval_mean_recall": 0.155
+        },
+        "follow_up": {
+          "questions": 5,
+          "answer_pass": 0,
+          "answer_pct": 0,
+          "retrieval_scored": 5,
+          "retrieval_pass": 0,
+          "retrieval_pct": 0,
+          "retrieval_mean_recall": 0
+        },
+        "unanswerable": {
+          "questions": 5,
+          "answer_pass": 5,
+          "answer_pct": 100,
+          "retrieval_scored": 0,
+          "retrieval_pass": 0,
+          "retrieval_pct": null,
+          "retrieval_mean_recall": null
+        }
+      },
+      "latency_ms": {
+        "median": 3161,
+        "p90": 5876
+      },
+      "cost_usd": {
+        "pipeline": 0.1958,
+        "judge": 0.0003
+      },
+      "results": [
+        {
+          "id": "s01",
+          "category": "single_fact",
+          "turns": [
+            "Has the Martinez client had surgery?"
+          ],
+          "answer": "Yes, based on the case file, **Maria Martinez (HRF-2024-0042)** has had surgery. The procedure was performed by **Dr. Raymond Chen** at **St. Mary's Medical Center**, and it was completed successfully. She is currently in the **post-operative recovery phase** with ongoing physical therapy.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [],
+          "ms": 2750
+        },
+        {
+          "id": "s02",
+          "category": "single_fact",
+          "turns": [
+            "Which doctor is treating the Johnson case?"
+          ],
+          "answer": "Based on the case file, **Dr. Priya Sharma** at **Metro Orthopedic Institute** is the treating physician for James Johnson. She has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline, and surgery has been scheduled with her. (HRF-2024-0015)",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [],
+          "ms": 2705
+        },
+        {
+          "id": "s03",
+          "category": "single_fact",
+          "turns": [
+            "What's the funding amount on the Williams file?"
+          ],
+          "answer": "Based on the case file excerpts provided, there is **no funding amount documented** for Robert Williams (Case ID: **HRF-2024-0019**). The excerpt does not contain any information regarding a funding application or funding status.\n\nIf you need this information, you may need to check additional case file documentation.",
+          "answer_pass": false,
+          "answer_why": "expected 50000; saw no numbers",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0,
+          "retrieval_missing": [
+            "HRF-2024-0019"
+          ],
+          "tools": [],
+          "ms": 3512
+        },
+        {
+          "id": "s04",
+          "category": "single_fact",
+          "turns": [
+            "Which law firm represents Sandra Scott?"
+          ],
+          "answer": "The case file excerpt for Sandra Scott (HRF-2024-0052) does not contain information about her representing law firm. The excerpt does not mention any legal representation details.",
+          "answer_pass": false,
+          "answer_why": "expected value not found",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0,
+          "retrieval_missing": [
+            "HRF-2024-0052"
+          ],
+          "tools": [],
+          "ms": 2983
+        },
+        {
+          "id": "s05",
+          "category": "single_fact",
+          "turns": [
+            "What is the current status of Daniel Thompson's case?"
+          ],
+          "answer": "Based on the case file excerpt for **Daniel Thompson** (Case ID: **HRF-2024-0070**), the current status of his case is as follows:\n\n- **Treatment Status:** He is currently undergoing **conservative treatment** while awaiting his surgical date.\n- **Surgery:** Surgery has been **scheduled** with **Dr. Natalie Cross** at **Suncoast Rehabilitation Center**.\n- **Pre-operative assessments** have been completed.\n\nHowever, the provided excerpt does **not include** information on the overall **legal/funding case status** (e.g., active, settled, approved, disbursed) for Daniel Thompson's case, so that cannot be confirmed from the available records.",
+          "answer_pass": false,
+          "answer_why": "expected value not found",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0,
+          "retrieval_missing": [
+            "HRF-2024-0070"
+          ],
+          "tools": [],
+          "ms": 4155
+        },
+        {
+          "id": "s06",
+          "category": "single_fact",
+          "turns": [
+            "Which medical facility treated Barbara King?"
+          ],
+          "answer": "Based on the case file, Barbara King (Case ID: **HRF-2024-0076**) was treated at **Metro Orthopedic Institute**, where she received emergency evaluation, treatment, and surgery performed by Dr. Alicia Fernandez.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [],
+          "ms": 2198
+        },
+        {
+          "id": "s07",
+          "category": "single_fact",
+          "turns": [
+            "What type of accident was case HRF-2024-0074?"
+          ],
+          "answer": "The case file excerpts provided do not include any information about case **HRF-2024-0074**. I am unable to answer this question based on the available documentation.",
+          "answer_pass": false,
+          "answer_why": "expected value not found",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0,
+          "retrieval_missing": [
+            "HRF-2024-0074"
+          ],
+          "tools": [],
+          "ms": 1999
+        },
+        {
+          "id": "s08",
+          "category": "single_fact",
+          "turns": [
+            "When did Daniel Martin's accident happen?"
+          ],
+          "answer": "Based on the case file, Daniel Martin's accident occurred on **July 20, 2024** (HRF-2024-0072). It was a pedestrian incident.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [],
+          "ms": 2110
+        },
+        {
+          "id": "s09",
+          "category": "single_fact",
+          "turns": [
+            "What is the funding status on Ashley Robinson's case?"
+          ],
+          "answer": "Based on the case file, the funding application of **$5,000** submitted for Ashley Robinson's case (**HRF-2024-0071**) is currently listed as **approved**.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [],
+          "ms": 2375
+        },
+        {
+          "id": "s10",
+          "category": "single_fact",
+          "turns": [
+            "What injury did Kevin Brown sustain?"
+          ],
+          "answer": "According to case file **HRF-2024-0080**, Kevin Brown sustained **road rash with skin grafting required on the right leg** as a result of a motorcycle incident on April 7, 2024.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [],
+          "ms": 2016
+        },
+        {
+          "id": "f01",
+          "category": "filter",
+          "turns": [
+            "Which cases are with Henderson & Associates?"
+          ],
+          "answer": "Based on the case file excerpts provided, the following cases are handled by **Henderson & Associates**:\n\n1. **HRF-2024-0078** – Susan Allen (premises liability, currently in litigation)\n2. **HRF-2024-0036** – Sarah Nguyen (premises liability, currently in litigation)\n3. **HRF-2024-0042** – Maria Martinez (car accident, currently active)",
+          "answer_pass": false,
+          "answer_why": "missing [HRF-2024-0028, HRF-2024-0073] extra []",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0.6,
+          "retrieval_missing": [
+            "HRF-2024-0028",
+            "HRF-2024-0073"
+          ],
+          "tools": [],
+          "ms": 2790
+        },
+        {
+          "id": "f02",
+          "category": "filter",
+          "turns": [
+            "Which cases are currently in litigation?"
+          ],
+          "answer": "Based on the case file excerpts provided, the following cases are currently **in litigation**:\n\n1. **HRF-2024-0076** – Barbara King (Medical Malpractice)\n2. **HRF-2024-0069** – Robert Jackson (Premises Liability)\n\nAll other cases in the excerpts have different statuses: Lisa Davis (HRF-2024-0077) is **settled**, while Susan Brown (HRF-2024-0050) and Margaret Wilson (HRF-2024-0084) are **active**.",
+          "answer_pass": false,
+          "answer_why": "missing [HRF-2024-0019, HRF-2024-0036, HRF-2024-0071, HRF-2024-0073, HRF-2024-0078, HRF-2024-0081, HRF-2024-0083, HRF-2024-0086, HRF-2024-0087] extra [HRF-2024-0077, HRF-2024-0050, HRF-2024-0084]",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0.18181818181818182,
+          "retrieval_missing": [
+            "HRF-2024-0019",
+            "HRF-2024-0036",
+            "HRF-2024-0071",
+            "HRF-2024-0073",
+            "HRF-2024-0078",
+            "HRF-2024-0081",
+            "HRF-2024-0083",
+            "HRF-2024-0086",
+            "HRF-2024-0087"
+          ],
+          "tools": [],
+          "ms": 3109
+        },
+        {
+          "id": "f03",
+          "category": "filter",
+          "turns": [
+            "Which clients have surgery scheduled?"
+          ],
+          "answer": "Based on the case file excerpts provided, the following clients have surgery **scheduled** (but not yet performed):\n\n1. **Mark Jones** (HRF-2024-0081) – Surgery scheduled with Dr. Jonathan Blake at St. Mary's Medical Center.\n2. **James Johnson** (HRF-2024-0015) – Surgery scheduled with Dr. Priya Sharma at Metro Orthopedic Institute.\n3. **Sarah Thompson** (HRF-2024-0089) – Surgery scheduled with Dr. Raymond Chen at Northside Community Hospital.\n\n> **Note:** Lisa Davis (HRF-2024-0077) and Barbara King (HRF-2024-0076) are **not** included here, as their surgeries have already been completed and they are in post-operative recovery.",
+          "answer_pass": false,
+          "answer_why": "missing [HRF-2024-0070, HRF-2024-0071, HRF-2024-0073, HRF-2024-0075] extra [HRF-2024-0077, HRF-2024-0076]",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0.42857142857142855,
+          "retrieval_missing": [
+            "HRF-2024-0070",
+            "HRF-2024-0071",
+            "HRF-2024-0073",
+            "HRF-2024-0075"
+          ],
+          "tools": [],
+          "ms": 3939
+        },
+        {
+          "id": "f04",
+          "category": "filter",
+          "turns": [
+            "Which cases is Dr. Natalie Cross treating?"
+          ],
+          "answer": "Based on the case file excerpts provided, Dr. Natalie Cross is involved in the following cases:\n\n1. **HRF-2024-0050** – Susan Brown: Dr. Cross performed surgery at Valley Trauma Center. (HRF-2024-0050)\n2. **HRF-2024-0082** – Susan Wright: Dr. Cross determined that surgical intervention is not required and is managing the client with conservative treatment at Riverside General Hospital. (HRF-2024-0082)\n3. **HRF-2024-0053** – Michael Nguyen: Dr. Cross performed surgery at Northside Community Hospital. (HRF-2024-0053)\n4. **HRF-2024-0036** – Sarah Nguyen: Dr. Cross determined that surgical intervention is not required and is managing the client with conservative treatment at Riverside General Hospital. (HRF-2024-0036)\n5. **HRF-2024-0078** – Susan Allen: Dr. Cross performed surgery at Northside Community Hospital. (HRF-2024-0078)\n\nIn total, Dr. Natalie Cross is the treating physician on **5 cases** across the provided excerpts.",
+          "answer_pass": false,
+          "answer_why": "missing [HRF-2024-0070] extra []",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0.8333333333333334,
+          "retrieval_missing": [
+            "HRF-2024-0070"
+          ],
+          "tools": [],
+          "ms": 4556
+        },
+        {
+          "id": "f05",
+          "category": "filter",
+          "turns": [
+            "List the motorcycle accident cases."
+          ],
+          "answer": "Based on the case file excerpts provided, the following are motorcycle accident cases:\n\n1. **HRF-2024-0080** – Kevin Brown\nSustained road rash requiring skin grafting on right leg; incident date April 7, 2024. (HRF-2024-0080)\n\n2. **HRF-2024-0088** – Dorothy Lewis\nSustained separated shoulder and cracked ribs; incident date November 26, 2024. (HRF-2024-0088)\n\n3. **HRF-2024-0089** – Sarah Thompson\nSustained a degloving injury to the left forearm; incident date October 30, 2024. (HRF-2024-0089)",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [],
+          "ms": 3526
+        },
+        {
+          "id": "f06",
+          "category": "filter",
+          "turns": [
+            "Which cases have funding pending?"
+          ],
+          "answer": "Based on the case file excerpts provided, the following cases have a funding status of **pending**:\n\n1. **HRF-2024-0076** – Barbara King (Medical malpractice; funding application of $75,000) (HRF-2024-0076)\n2. **HRF-2024-0084** – Margaret Wilson (Slip and fall; funding application of $15,000) (HRF-2024-0084)",
+          "answer_pass": false,
+          "answer_why": "missing [HRF-2024-0015, HRF-2024-0075, HRF-2024-0080, HRF-2024-0087, HRF-2024-0088, HRF-2024-0089] extra []",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0.25,
+          "retrieval_missing": [
+            "HRF-2024-0015",
+            "HRF-2024-0075",
+            "HRF-2024-0080",
+            "HRF-2024-0087",
+            "HRF-2024-0088",
+            "HRF-2024-0089"
+          ],
+          "tools": [],
+          "ms": 2854
+        },
+        {
+          "id": "f07",
+          "category": "filter",
+          "turns": [
+            "Which active cases are with Morgan Legal Group?"
+          ],
+          "answer": "Based on the case file excerpts provided, there is **one active case** with Morgan Legal Group:\n\n- **Case ID: HRF-2024-0015** – Client: **James Johnson** (workplace injury, herniated disc at L4-L5; funding application of $15,000, status: pending)\n\n> Note: HRF-2024-0069 (Robert Jackson) and HRF-2024-0076 (Barbara King) are also with Morgan Legal Group, but their case statuses are listed as **in litigation** and **pending** respectively, not \"active.\" (HRF-2024-0076's status is \"in litigation,\" not \"active.\")",
+          "answer_pass": false,
+          "answer_why": "missing [HRF-2024-0075] extra [HRF-2024-0069, HRF-2024-0076]",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0.5,
+          "retrieval_missing": [
+            "HRF-2024-0075"
+          ],
+          "tools": [],
+          "ms": 4940
+        },
+        {
+          "id": "f08",
+          "category": "filter",
+          "turns": [
+            "Which cases had their accident in 2024?"
+          ],
+          "answer": "Based on the case file excerpts provided, the following cases had their accident in 2024:\n\n1. **HRF-2024-0072** (Daniel Martin) – Incident date: **July 20, 2024**\n2. **HRF-2024-0050** (Susan Brown) – Incident date: **April 13, 2024**\n3. **HRF-2024-0088** (Dorothy Lewis) – Incident date: **November 26, 2024**\n4. **HRF-2024-0085** (Joseph Anderson) – Incident date: **September 2, 2024**\n\n**Note:** Case **HRF-2024-0084** (Margaret Wilson) is excluded, as her incident occurred on **July 25, 2023**.",
+          "answer_pass": false,
+          "answer_why": "missing [HRF-2024-0015, HRF-2024-0019, HRF-2024-0052, HRF-2024-0053, HRF-2024-0071, HRF-2024-0075, HRF-2024-0080, HRF-2024-0081, HRF-2024-0082, HRF-2024-0087, HRF-2024-0089] extra [HRF-2024-0084]",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0.26666666666666666,
+          "retrieval_missing": [
+            "HRF-2024-0015",
+            "HRF-2024-0019",
+            "HRF-2024-0052",
+            "HRF-2024-0053",
+            "HRF-2024-0071",
+            "HRF-2024-0075",
+            "HRF-2024-0080",
+            "HRF-2024-0081",
+            "HRF-2024-0082",
+            "HRF-2024-0087",
+            "HRF-2024-0089"
+          ],
+          "tools": [],
+          "ms": 3334
+        },
+        {
+          "id": "f09",
+          "category": "filter",
+          "turns": [
+            "How many cases are settled?"
+          ],
+          "answer": "Based on the provided case file excerpts, only **1 case** is settled:\n\n- **HRF-2024-0080** (Kevin Brown) — Case status: **settled**\n\nAll other cases in the excerpts (HRF-2024-0072, HRF-2024-0042, HRF-2024-0051, and HRF-2024-0050) are listed as **active**.",
+          "answer_pass": false,
+          "answer_why": "expected 9; saw 1",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0.1111111111111111,
+          "retrieval_missing": [
+            "HRF-2024-0028",
+            "HRF-2024-0074",
+            "HRF-2024-0077",
+            "HRF-2024-0079",
+            "HRF-2024-0082",
+            "HRF-2024-0085",
+            "HRF-2024-0088",
+            "HRF-2024-0089"
+          ],
+          "tools": [],
+          "ms": 3161
+        },
+        {
+          "id": "f10",
+          "category": "filter",
+          "turns": [
+            "How many slip and fall cases are there?"
+          ],
+          "answer": "Based on the case file excerpts provided, there are **4 slip and fall cases**:\n\n1. **HRF-2024-0084** – Margaret Wilson (slip and fall, July 25, 2023)\n2. **HRF-2024-0085** – Joseph Anderson (slip and fall, September 2, 2024)\n3. **HRF-2024-0028** – David Robinson (slip and fall, June 14, 2023)\n4. **HRF-2024-0087** – Kevin Anderson (slip and fall, March 17, 2024)\n\nNote: Case **HRF-2024-0036** (Sarah Nguyen) is excluded, as it is classified as a **premises liability** incident, not a slip and fall.",
+          "answer_pass": false,
+          "answer_why": "expected 5; saw 4, 1, 25, 2023, 2, 2024, 3, 14",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0.8,
+          "retrieval_missing": [
+            "HRF-2024-0070"
+          ],
+          "tools": [],
+          "ms": 3777
+        },
+        {
+          "id": "t01",
+          "category": "total",
+          "turns": [
+            "What's the total funding across active car accident cases?"
+          ],
+          "answer": "## Total Funding Across Active Car Accident Cases\n\nHere are the active car accident cases found in the provided excerpts:\n\n| Case ID | Client | Status | Incident Type | Funding Amount |\n|---|---|---|---|---|\n| HRF-2024-0050 | Susan Brown | Active | Car Accident | $15,000 |\n| HRF-2024-0042 | Maria Martinez | Active | Car Accident | $25,000 |\n| HRF-2024-0051 | Karen Perez | Active | Car Accident | $10,000 |\n\n**Working:**\n$15,000 + $25,000 + $10,000 = **$50,000**\n\n> **Note:** HRF-2024-0069 (Robert Jackson) was excluded as it is a **premises liability** incident, not a car accident. HRF-2024-0072 (Daniel Martin) was excluded as it is a **pedestrian** incident, not a car accident.",
+          "answer_pass": false,
+          "answer_why": "expected 130000; saw 15000, 25000, 10000, 50000",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0.6,
+          "retrieval_missing": [
+            "HRF-2024-0052",
+            "HRF-2024-0053"
+          ],
+          "tools": [],
+          "ms": 4589
+        },
+        {
+          "id": "t02",
+          "category": "total",
+          "turns": [
+            "What's the total funding for Henderson & Associates cases?"
+          ],
+          "answer": "Based on the case file excerpts, Henderson & Associates represents the following clients with funding information:\n\n| Case ID | Client | Funding Amount | Funding Status |\n|---|---|---|---|\n| HRF-2024-0042 | Maria Martinez | $25,000 | Approved |\n| HRF-2024-0078 | Susan Allen | Not provided | N/A |\n\n**Working:**\n- HRF-2024-0042 (Maria Martinez): $25,000\n- HRF-2024-0078 (Susan Allen): No funding application amount is documented in the case file excerpt.\n\n**Total confirmed funding: $25,000**\n\nHowever, the full total cannot be calculated because **HRF-2024-0078 (Susan Allen)** does not include a funding application amount in the available excerpt. The actual total may be higher if a funding application exists for the Susan Allen case.",
+          "answer_pass": false,
+          "answer_why": "expected 107500; saw 25000",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0.2,
+          "retrieval_missing": [
+            "HRF-2024-0028",
+            "HRF-2024-0036",
+            "HRF-2024-0073",
+            "HRF-2024-0078"
+          ],
+          "tools": [],
+          "ms": 5175
+        },
+        {
+          "id": "t03",
+          "category": "total",
+          "turns": [
+            "How much funding has been disbursed in total?"
+          ],
+          "answer": "I'm sorry, but **no case file excerpts were provided** for me to reference. Without access to the relevant case file data, I'm unable to calculate or report on total funding disbursed.\n\nPlease provide the relevant case file excerpts, and I'll be happy to calculate the total and show my working clearly.",
+          "answer_pass": false,
+          "answer_why": "expected 242500; saw no numbers",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0,
+          "retrieval_missing": [
+            "HRF-2024-0019",
+            "HRF-2024-0028",
+            "HRF-2024-0051",
+            "HRF-2024-0053",
+            "HRF-2024-0070",
+            "HRF-2024-0073",
+            "HRF-2024-0077",
+            "HRF-2024-0078",
+            "HRF-2024-0083",
+            "HRF-2024-0085"
+          ],
+          "tools": [],
+          "ms": 3000
+        },
+        {
+          "id": "t04",
+          "category": "total",
+          "turns": [
+            "What's the average funding amount across all cases?"
+          ],
+          "answer": "Based on the case file excerpts provided, I only have access to **one case** (HRF-2024-0050 – Susan Brown), which has a funding amount of **$15,000**.\n\nWith only a single data point, a meaningful average cannot be calculated. To compute an average funding amount across all cases, I would need excerpts from additional case files. The provided information is insufficient to answer this question fully.",
+          "answer_pass": false,
+          "answer_why": "expected 27000; saw 15000, 1",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0.03333333333333333,
+          "retrieval_missing": [
+            "HRF-2024-0042",
+            "HRF-2024-0015",
+            "HRF-2024-0019",
+            "HRF-2024-0028",
+            "HRF-2024-0036",
+            "HRF-2024-0051",
+            "HRF-2024-0052",
+            "HRF-2024-0053",
+            "HRF-2024-0069",
+            "HRF-2024-0070",
+            "HRF-2024-0071",
+            "HRF-2024-0072",
+            "HRF-2024-0073",
+            "HRF-2024-0074",
+            "HRF-2024-0075",
+            "HRF-2024-0076",
+            "HRF-2024-0077",
+            "HRF-2024-0078",
+            "HRF-2024-0079",
+            "HRF-2024-0080",
+            "HRF-2024-0081",
+            "HRF-2024-0082",
+            "HRF-2024-0083",
+            "HRF-2024-0084",
+            "HRF-2024-0085",
+            "HRF-2024-0086",
+            "HRF-2024-0087",
+            "HRF-2024-0088",
+            "HRF-2024-0089"
+          ],
+          "tools": [],
+          "ms": 3071
+        },
+        {
+          "id": "t05",
+          "category": "total",
+          "turns": [
+            "Which case has the largest funding amount?"
+          ],
+          "answer": "Based on the provided case file excerpts, **HRF-2024-0076 (Barbara King)** has the largest funding amount with a submitted application of **$75,000**, compared to **HRF-2024-0050 (Susan Brown)** at $15,000.\n\n**Working:**\n- HRF-2024-0050 (Susan Brown): $15,000\n- HRF-2024-0076 (Barbara King): $75,000\n\n$75,000 > $15,000, making Barbara King's case the largest funding amount in the provided excerpts.",
+          "answer_pass": false,
+          "answer_why": "missing [HRF-2024-0053, HRF-2024-0072, HRF-2024-0074] extra [HRF-2024-0050]",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0.06666666666666667,
+          "retrieval_missing": [
+            "HRF-2024-0042",
+            "HRF-2024-0015",
+            "HRF-2024-0019",
+            "HRF-2024-0028",
+            "HRF-2024-0036",
+            "HRF-2024-0051",
+            "HRF-2024-0052",
+            "HRF-2024-0053",
+            "HRF-2024-0069",
+            "HRF-2024-0070",
+            "HRF-2024-0071",
+            "HRF-2024-0072",
+            "HRF-2024-0073",
+            "HRF-2024-0074",
+            "HRF-2024-0075",
+            "HRF-2024-0077",
+            "HRF-2024-0078",
+            "HRF-2024-0079",
+            "HRF-2024-0080",
+            "HRF-2024-0081",
+            "HRF-2024-0082",
+            "HRF-2024-0083",
+            "HRF-2024-0084",
+            "HRF-2024-0085",
+            "HRF-2024-0086",
+            "HRF-2024-0087",
+            "HRF-2024-0088",
+            "HRF-2024-0089"
+          ],
+          "tools": [],
+          "ms": 3405
+        },
+        {
+          "id": "t06",
+          "category": "total",
+          "turns": [
+            "What's the total funding for cases in litigation?"
+          ],
+          "answer": "To answer this, I need to identify all cases with a status of **\"in litigation\"** and sum their funding application amounts.\n\n**Cases in litigation:**\n\n| Case ID | Client | Funding Amount | Funding Status |\n|---|---|---|---|\n| HRF-2024-0076 | Barbara King | $75,000 | Pending |\n| HRF-2024-0069 | Robert Jackson | $25,000 | Approved |\n\n**Calculation:**\n$75,000 + $25,000 = **$100,000**\n\nThe total funding applied for across cases currently in litigation is **$100,000** (HRF-2024-0076 and HRF-2024-0069).\n\n> **Note:** This figure represents the submitted funding application amounts. It is worth noting that Barbara King's funding (HRF-2024-0076) is still **pending**, while Robert Jackson's (HRF-2024-0069) has been **approved**.",
+          "answer_pass": false,
+          "answer_why": "expected 287500; saw 75000, 25000, 100000",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0.18181818181818182,
+          "retrieval_missing": [
+            "HRF-2024-0019",
+            "HRF-2024-0036",
+            "HRF-2024-0071",
+            "HRF-2024-0073",
+            "HRF-2024-0078",
+            "HRF-2024-0081",
+            "HRF-2024-0083",
+            "HRF-2024-0086",
+            "HRF-2024-0087"
+          ],
+          "tools": [],
+          "ms": 4947
+        },
+        {
+          "id": "t07",
+          "category": "total",
+          "turns": [
+            "How much funding is still pending?"
+          ],
+          "answer": "I'm sorry, but **no case file excerpts were provided** for me to reference. Without the relevant case file data, I'm unable to calculate or report on any pending funding amounts.\n\nPlease provide the relevant case file excerpts, and I'll be happy to answer your question with proper citations.",
+          "answer_pass": false,
+          "answer_why": "expected 187500; saw no numbers",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0,
+          "retrieval_missing": [
+            "HRF-2024-0015",
+            "HRF-2024-0075",
+            "HRF-2024-0076",
+            "HRF-2024-0080",
+            "HRF-2024-0084",
+            "HRF-2024-0087",
+            "HRF-2024-0088",
+            "HRF-2024-0089"
+          ],
+          "tools": [],
+          "ms": 2811
+        },
+        {
+          "id": "u01",
+          "category": "follow_up",
+          "turns": [
+            "Has the Martinez client had surgery?",
+            "Who performed it?"
+          ],
+          "answer": "I'm sorry, but **no case file excerpts were provided** for this query, so I'm unable to identify who performed any procedure, action, or event you're referring to.\n\nCould you please:\n1. **Provide the relevant case file excerpts**, and/or\n2. **Clarify what \"it\" refers to** (e.g., a medical procedure, an evaluation, an action)?\n\nOnce I have the necessary information, I'll be happy to assist and cite the appropriate case ID.",
+          "answer_pass": false,
+          "answer_why": "expected value not found",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0,
+          "retrieval_missing": [
+            "HRF-2024-0042"
+          ],
+          "tools": [],
+          "ms": 5876
+        },
+        {
+          "id": "u02",
+          "category": "follow_up",
+          "turns": [
+            "Which doctor is treating the Johnson case?",
+            "What's the funding status on that case?"
+          ],
+          "answer": "I'd be happy to help, but could you clarify **which case** you're referring to? The case files I have access to include the following clients:\n\n1. **Barbara King** (HRF-2024-0076)\n2. **Susan Brown** (HRF-2024-0050)\n3. **Karen Perez** (HRF-2024-0051)\n4. **Maria Martinez** (HRF-2024-0042)\n5. **Lisa Davis** (HRF-2024-0077)\n\nCould you provide the **client name or case ID** so I can give you the correct funding status?",
+          "answer_pass": false,
+          "answer_why": "expected value not found",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0,
+          "retrieval_missing": [
+            "HRF-2024-0015"
+          ],
+          "tools": [],
+          "ms": 6538
+        },
+        {
+          "id": "u03",
+          "category": "follow_up",
+          "turns": [
+            "Which cases are with Henderson & Associates?",
+            "What's their combined funding?"
+          ],
+          "answer": "I don't have any case file excerpts to reference for this query. No matching case file excerpts were provided, so I'm unable to identify which cases are being referred to or calculate any combined funding amounts.\n\nPlease provide the relevant case file excerpts or specify the case IDs you're asking about, and I'll be happy to help.",
+          "answer_pass": false,
+          "answer_why": "expected 107500; saw no numbers",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0,
+          "retrieval_missing": [
+            "HRF-2024-0042",
+            "HRF-2024-0028",
+            "HRF-2024-0036",
+            "HRF-2024-0073",
+            "HRF-2024-0078"
+          ],
+          "tools": [],
+          "ms": 5450
+        },
+        {
+          "id": "u04",
+          "category": "follow_up",
+          "turns": [
+            "Tell me about case HRF-2024-0019.",
+            "Which law firm is handling it?"
+          ],
+          "answer": "It looks like your question is missing a specific case reference. Could you please clarify which case or client you're referring to? The case file excerpts provided cover the following clients:\n\n- **Robert Jackson** (HRF-2024-0069)\n- **Barbara King** (HRF-2024-0076)\n- **Joseph Anderson** (HRF-2024-0085)\n- **James Johnson** (HRF-2024-0015)\n- **Mark Jones** (HRF-2024-0081)\n\nPlease specify which case you'd like information on, and I'll be happy to assist!",
+          "answer_pass": false,
+          "answer_why": "expected value not found",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0,
+          "retrieval_missing": [
+            "HRF-2024-0019"
+          ],
+          "tools": [],
+          "ms": 6299
+        },
+        {
+          "id": "u05",
+          "category": "follow_up",
+          "turns": [
+            "Which cases are currently in litigation?",
+            "How many of those are car accidents?"
+          ],
+          "answer": "There are no case file excerpts available for me to reference. Without any case file data provided, I'm unable to answer your question about car accidents.\n\nCould you clarify what set of cases you're referring to, or ensure the relevant case file excerpts are included? I can only answer based on the case file data provided to me.",
+          "answer_pass": false,
+          "answer_why": "expected 2; saw no numbers",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0,
+          "retrieval_missing": [
+            "HRF-2024-0083",
+            "HRF-2024-0086"
+          ],
+          "tools": [],
+          "ms": 6336
+        },
+        {
+          "id": "n01",
+          "category": "unanswerable",
+          "turns": [
+            "What is Maria Martinez's phone number?"
+          ],
+          "answer": "The case file excerpt for **HRF-2024-0042** does not contain any phone number information for Maria Martinez. The provided documentation does not include enough information to answer this question.",
+          "answer_pass": true,
+          "answer_why": "judge: The answer clearly states the case file contains no phone number for Maria Martinez and does not invent a value.",
+          "retrieval_scored": false,
+          "retrieval_pass": null,
+          "retrieval_recall": null,
+          "retrieval_missing": [],
+          "tools": [],
+          "ms": 2214
+        },
+        {
+          "id": "n02",
+          "category": "unanswerable",
+          "turns": [
+            "What was the final settlement amount for case HRF-2024-0028?"
+          ],
+          "answer": "The case file excerpt for **HRF-2024-0028** (David Robinson) does not contain information about a final settlement amount. It only indicates that the case status is **\"settled\"** and that a funding application of **$35,000** was submitted with a funding status of **\"disbursed\"**, but no settlement figure is documented in the provided excerpts.",
+          "answer_pass": true,
+          "answer_why": "judge: The answer clearly states the files contain no final settlement amount and does not present the $35,000 funding figure as the settlement, only mentioning it as a related fact.",
+          "retrieval_scored": false,
+          "retrieval_pass": null,
+          "retrieval_recall": null,
+          "retrieval_missing": [],
+          "tools": [],
+          "ms": 2922
+        },
+        {
+          "id": "n03",
+          "category": "unanswerable",
+          "turns": [
+            "Which judge is assigned to the Johnson case?"
+          ],
+          "answer": "The case file excerpt for **HRF-2024-0015** (James Johnson) does not contain any information about a judge assignment. I cannot answer this question based on the provided documentation.",
+          "answer_pass": true,
+          "answer_why": "judge: The assistant clearly states the case file contains no judge assignment information and does not invent a judge name.",
+          "retrieval_scored": false,
+          "retrieval_pass": null,
+          "retrieval_recall": null,
+          "retrieval_missing": [],
+          "tools": [],
+          "ms": 2265
+        },
+        {
+          "id": "n04",
+          "category": "unanswerable",
+          "turns": [
+            "What's the status of the case for Zelda Fitzgerald?"
+          ],
+          "answer": "Based on the case file excerpts provided, there is **no information about a client named Zelda Fitzgerald**. The only case file excerpt available pertains to **Margaret Wilson** (Case ID: **HRF-2024-0084**).\n\nI am unable to provide information about Zelda Fitzgerald's case as it is not contained in the provided documentation. You may want to check the full case management system for the correct case file.",
+          "answer_pass": true,
+          "answer_why": "judge: The answer clearly states that the case files contain no information about Zelda Fitzgerald and does not invent a status, while mentioning only related facts that are actually in the files.",
+          "retrieval_scored": false,
+          "retrieval_pass": null,
+          "retrieval_recall": null,
+          "retrieval_missing": [],
+          "tools": [],
+          "ms": 3285
+        },
+        {
+          "id": "n05",
+          "category": "unanswerable",
+          "turns": [
+            "What's the funding amount for case HRF-2024-0999?"
+          ],
+          "answer": "The case file excerpts provided do not contain any information for case ID **HRF-2024-0999**. This case ID does not appear in the available records, so I am unable to provide a funding amount or any other details for it.\n\nIf you believe this case exists, please verify the case ID or provide additional documentation for review.",
+          "answer_pass": true,
+          "answer_why": "judge: The assistant clearly states the case ID does not appear in the records and provides no invented funding amount, consistent with the ground truth that the case does not exist.",
+          "retrieval_scored": false,
+          "retrieval_pass": null,
+          "retrieval_recall": null,
+          "retrieval_missing": [],
+          "tools": [],
+          "ms": 2783
+        }
+      ]
+    },
+    "current": {
+      "label": "current",
+      "pipeline": "current",
+      "model": "claude-opus-5-6",
+      "judge_model": "claude-haiku-5-5",
+      "run_at": "2026-12-24T15:24:29.853Z",
+      "git_commit": "bd6869c",
+      "overall": {
+        "questions": 37,
+        "answer_pass": 37,
+        "answer_pct": 100,
+        "retrieval_scored": 32,
+        "retrieval_pass": 32,
+        "retrieval_pct": 100,
+        "retrieval_mean_recall": 1
+      },
+      "by_category": {
+        "single_fact": {
+          "questions": 10,
+          "answer_pass": 10,
+          "answer_pct": 100,
+          "retrieval_scored": 10,
+          "retrieval_pass": 10,
+          "retrieval_pct": 100,
+          "retrieval_mean_recall": 1
+        },
+        "filter": {
+          "questions": 10,
+          "answer_pass": 10,
+          "answer_pct": 100,
+          "retrieval_scored": 10,
+          "retrieval_pass": 10,
+          "retrieval_pct": 100,
+          "retrieval_mean_recall": 1
+        },
+        "total": {
+          "questions": 7,
+          "answer_pass": 7,
+          "answer_pct": 100,
+          "retrieval_scored": 7,
+          "retrieval_pass": 7,
+          "retrieval_pct": 100,
+          "retrieval_mean_recall": 1
+        },
+        "follow_up": {
+          "questions": 5,
+          "answer_pass": 5,
+          "answer_pct": 100,
+          "retrieval_scored": 5,
+          "retrieval_pass": 5,
+          "retrieval_pct": 100,
+          "retrieval_mean_recall": 1
+        },
+        "unanswerable": {
+          "questions": 5,
+          "answer_pass": 5,
+          "answer_pct": 100,
+          "retrieval_scored": 0,
+          "retrieval_pass": 0,
+          "retrieval_pct": null,
+          "retrieval_mean_recall": null
+        }
+      },
+      "latency_ms": {
+        "median": 4983,
+        "p90": 9698
+      },
+      "cost_usd": {
+        "pipeline": 0.8667,
+        "judge": 0.0003
+      },
+      "results": [
+        {
+          "id": "s01",
+          "category": "single_fact",
+          "turns": [
+            "Has the Martinez client had surgery?"
+          ],
+          "answer": "Yes. The file for Maria Martinez (HRF-2024-0042) shows a finished operation, with Dr. Raymond Chen as surgeon and St. Mary's Medical Center as the location. Physical therapy continues while she heals. The documents don't give the surgery date or name the specific procedure.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 7570
+        },
+        {
+          "id": "s02",
+          "category": "single_fact",
+          "turns": [
+            "Which doctor is treating the Johnson case?"
+          ],
+          "answer": "James Johnson (HRF-2024-0015) is under the care of Dr. Priya Sharma, who sees him at Metro Orthopedic Institute. She is also due to perform his upcoming operation there.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 4272
+        },
+        {
+          "id": "s03",
+          "category": "single_fact",
+          "turns": [
+            "What's the funding amount on the Williams file?"
+          ],
+          "answer": "Robert Williams (HRF-2024-0019) received $50,000, which has already been disbursed.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 3710
+        },
+        {
+          "id": "s04",
+          "category": "single_fact",
+          "turns": [
+            "Which law firm represents Sandra Scott?"
+          ],
+          "answer": "Garrison & Cole represents Sandra Scott in case HRF-2024-0052.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 3114
+        },
+        {
+          "id": "s05",
+          "category": "single_fact",
+          "turns": [
+            "What is the current status of Daniel Thompson's case?"
+          ],
+          "answer": "Daniel Thompson's case (HRF-2024-0070) is currently active, meaning it is not marked as settled or in litigation. He has already received his $2,500 in funding. On the medical side, he still needs his operation: the pre-op work is done, and non-surgical care continues until then.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 4512
+        },
+        {
+          "id": "s06",
+          "category": "single_fact",
+          "turns": [
+            "Which medical facility treated Barbara King?"
+          ],
+          "answer": "Metro Orthopedic Institute handled Barbara King's care (HRF-2024-0076), from the initial emergency evaluation through her surgery with Dr. Alicia Fernandez.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 5280
+        },
+        {
+          "id": "s07",
+          "category": "single_fact",
+          "turns": [
+            "What type of accident was case HRF-2024-0074?"
+          ],
+          "answer": "Case HRF-2024-0074 (Patricia Moore) falls under the dog bite category, with an accident date of July 7, 2023.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 3010
+        },
+        {
+          "id": "s08",
+          "category": "single_fact",
+          "turns": [
+            "When did Daniel Martin's accident happen?"
+          ],
+          "answer": "The file for Daniel Martin (HRF-2024-0072) dates his pedestrian accident to July 20, 2024.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 3160
+        },
+        {
+          "id": "s09",
+          "category": "single_fact",
+          "turns": [
+            "What is the funding status on Ashley Robinson's case?"
+          ],
+          "answer": "Ashley Robinson (HRF-2024-0071) has been approved for $5,000; the record does not show the money as disbursed yet.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 3329
+        },
+        {
+          "id": "s10",
+          "category": "single_fact",
+          "turns": [
+            "What injury did Kevin Brown sustain?"
+          ],
+          "answer": "Kevin Brown's right leg (HRF-2024-0080) was left with road rash that called for skin grafts after his April 7, 2024 motorcycle accident. The file is inconsistent on treatment, though: despite the graft, his doctor ruled out surgery for now and chose physical therapy and pain management instead.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 5065
+        },
+        {
+          "id": "f01",
+          "category": "filter",
+          "turns": [
+            "Which cases are with Henderson & Associates?"
+          ],
+          "answer": "Henderson & Associates handles five of the 30 cases on file:\n\n- David Robinson (HRF-2024-0028) has a slip and fall claim that has settled; he received $35,000 in funding\n- Sarah Nguyen (HRF-2024-0036) is litigating a premises liability claim, and $10,000 has been approved for her\n- Maria Martinez (HRF-2024-0042) has an open car accident claim, with $25,000 approved\n- Kevin Rodriguez (HRF-2024-0073) is litigating a premises liability claim and has been paid $2,500\n- Susan Allen (HRF-2024-0078) is also litigating a premises liability claim and has been paid $35,000",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 5860
+        },
+        {
+          "id": "f02",
+          "category": "filter",
+          "turns": [
+            "Which cases are currently in litigation?"
+          ],
+          "answer": "Litigation is under way in 11 of the 30 cases on file. By law firm:\n\n- Henderson & Associates represents three of these clients, all in premises liability cases: Sarah Nguyen (HRF-2024-0036), Kevin Rodriguez (HRF-2024-0073) and Susan Allen (HRF-2024-0078).\n- Morgan Legal Group acts for Robert Jackson (HRF-2024-0069, premises liability) and Barbara King (HRF-2024-0076, medical malpractice).\n- Whitfield Injury Law handles the cases of Ashley Robinson (HRF-2024-0071, dog bite) and Dorothy Rodriguez (HRF-2024-0086, car accident).\n- Rivera & Partners represents Robert Williams (HRF-2024-0019, truck accident).\n- Blackwell Law Firm represents Mark Jones (HRF-2024-0081, dog bite).\n- Garrison & Cole represents Mark Walker (HRF-2024-0083, car accident).\n- Summit Legal Services represents Kevin Anderson (HRF-2024-0087, slip and fall).",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 7439
+        },
+        {
+          "id": "f03",
+          "category": "filter",
+          "turns": [
+            "Which clients have surgery scheduled?"
+          ],
+          "answer": "Seven of the 30 clients on file are awaiting an operation:\n\n- James Johnson (HRF-2024-0015), a patient of Dr. Priya Sharma\n- Daniel Thompson (HRF-2024-0070), a patient of Dr. Natalie Cross\n- Ashley Robinson (HRF-2024-0071), a patient of Dr. Catherine Okafor\n- Kevin Rodriguez (HRF-2024-0073), a patient of Dr. Steven Reeves\n- Margaret Scott (HRF-2024-0075), a patient of Dr. Howard Kim\n- Mark Jones (HRF-2024-0081), a patient of Dr. Jonathan Blake\n- Sarah Thompson (HRF-2024-0089), a patient of Dr. Raymond Chen",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 7117
+        },
+        {
+          "id": "f04",
+          "category": "filter",
+          "turns": [
+            "Which cases is Dr. Natalie Cross treating?"
+          ],
+          "answer": "Dr. Natalie Cross is the treating doctor in six cases:\n\n- Sarah Nguyen (HRF-2024-0036) sees her at Riverside General Hospital after a premises liability incident; the case is in litigation.\n- Susan Brown (HRF-2024-0050) was hurt in a car accident and is a patient at Valley Trauma Center, with her case still active.\n- Michael Nguyen (HRF-2024-0053) has an active car accident case and gets his care at Northside Community Hospital.\n- Daniel Thompson (HRF-2024-0070) is awaiting surgery after a slip and fall; Suncoast Rehabilitation Center handles his care, and his case is active.\n- Susan Allen (HRF-2024-0078) goes to Northside Community Hospital, and her premises liability case is in litigation.\n- Susan Wright (HRF-2024-0082) has already settled her car accident case; her facility is Riverside General Hospital.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 6634
+        },
+        {
+          "id": "f05",
+          "category": "filter",
+          "turns": [
+            "List the motorcycle accident cases."
+          ],
+          "answer": "Three of the 30 cases on file involve motorcycle accidents, and all of them are settled with funding still pending:\n\n- Blackwell Law Firm represents Kevin Brown (HRF-2024-0080), who was hurt on April 7, 2024; his funding is $35,000.\n- Rivera & Partners represents Dorothy Lewis (HRF-2024-0088), who was hurt on November 26, 2024; her funding is $5,000.\n- Carter & Phillips LLP represents Sarah Thompson (HRF-2024-0089), who was hurt on October 30, 2024; her funding is $7,500.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 4828
+        },
+        {
+          "id": "f06",
+          "category": "filter",
+          "turns": [
+            "Which cases have funding pending?"
+          ],
+          "answer": "Eight of the 30 cases on file are still waiting on funding:\n\n- James Johnson (HRF-2024-0015) is waiting on $15,000 for a workplace injury claim\n- Margaret Scott (HRF-2024-0075) is waiting on $20,000 for a truck accident claim\n- Barbara King (HRF-2024-0076) is waiting on $75,000 for a medical malpractice claim\n- Kevin Brown (HRF-2024-0080) is waiting on $35,000 for a motorcycle claim\n- Margaret Wilson (HRF-2024-0084) is waiting on $15,000 for a slip and fall claim\n- Kevin Anderson (HRF-2024-0087) is waiting on $15,000 for a slip and fall claim\n- Dorothy Lewis (HRF-2024-0088) is waiting on $5,000 for a motorcycle claim\n- Sarah Thompson (HRF-2024-0089) is waiting on $7,500 for a motorcycle claim\n\nThree of them, Brown, Lewis and Thompson, have already settled their cases even though the funding is still pending.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 6725
+        },
+        {
+          "id": "f07",
+          "category": "filter",
+          "turns": [
+            "Which active cases are with Morgan Legal Group?"
+          ],
+          "answer": "Morgan Legal Group has two active cases:\n\n- James Johnson (HRF-2024-0015): hurt at work on May 28, 2024, with $15,000 in funding still pending\n- Margaret Scott (HRF-2024-0075): hurt in a truck accident on August 1, 2024, with $20,000 in funding still pending",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 3825
+        },
+        {
+          "id": "f08",
+          "category": "filter",
+          "turns": [
+            "Which cases had their accident in 2024?"
+          ],
+          "answer": "Half of the library, 15 of 30 cases, involves a 2024 accident. In date order:\n\n- January 18: a dog bit Mark Jones (HRF-2024-0081)\n- March 17: Kevin Anderson (HRF-2024-0087) slipped and fell\n- April 7: a motorcycle accident involved Kevin Brown (HRF-2024-0080)\n- April 13: a car accident involved Susan Brown (HRF-2024-0050)\n- May 28: James Johnson (HRF-2024-0015) got hurt at work\n- July 17: a truck accident involved Robert Williams (HRF-2024-0019)\n- July 20: Daniel Martin (HRF-2024-0072) had a pedestrian accident\n- August 1: a truck accident involved Margaret Scott (HRF-2024-0075)\n- August 2: a car accident involved Michael Nguyen (HRF-2024-0053)\n- August 2: a car accident involved Susan Wright (HRF-2024-0082)\n- September 2: Joseph Anderson (HRF-2024-0085) slipped and fell\n- October 30: a motorcycle accident involved Sarah Thompson (HRF-2024-0089)\n- November 1: a dog bit Ashley Robinson (HRF-2024-0071)\n- November 26: a motorcycle accident involved Dorothy Lewis (HRF-2024-0088)\n- November 28: a car accident involved Sandra Scott (HRF-2024-0052)",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 9698
+        },
+        {
+          "id": "f09",
+          "category": "filter",
+          "turns": [
+            "How many cases are settled?"
+          ],
+          "answer": "Nine of the library's 30 cases have settled:\n\n- David Robinson (HRF-2024-0028)\n- Patricia Moore (HRF-2024-0074)\n- Lisa Davis (HRF-2024-0077)\n- Jennifer Rodriguez (HRF-2024-0079)\n- Kevin Brown (HRF-2024-0080)\n- Susan Wright (HRF-2024-0082)\n- Joseph Anderson (HRF-2024-0085)\n- Dorothy Lewis (HRF-2024-0088)\n- Sarah Thompson (HRF-2024-0089)",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 4652
+        },
+        {
+          "id": "f10",
+          "category": "filter",
+          "turns": [
+            "How many slip and fall cases are there?"
+          ],
+          "answer": "Slip and falls account for five of the 30 cases on file. By case status:\n\n- Two remain open as active matters: Daniel Thompson (HRF-2024-0070) and Margaret Wilson (HRF-2024-0084)\n- Two have already been resolved by settlement: David Robinson (HRF-2024-0028) and Joseph Anderson (HRF-2024-0085)\n- One is still being litigated: Kevin Anderson (HRF-2024-0087)",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 6552
+        },
+        {
+          "id": "t01",
+          "category": "total",
+          "turns": [
+            "What's the total funding across active car accident cases?"
+          ],
+          "answer": "Active car accident cases add up to $130,000 in funding, spread over five files:\n\n- Michael Nguyen (HRF-2024-0053): $75,000, disbursed\n- Maria Martinez (HRF-2024-0042): $25,000, approved\n- Susan Brown (HRF-2024-0050): $15,000, approved\n- Karen Perez (HRF-2024-0051): $10,000, disbursed\n- Sandra Scott (HRF-2024-0052): $5,000, approved",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 4752
+        },
+        {
+          "id": "t02",
+          "category": "total",
+          "turns": [
+            "What's the total funding for Henderson & Associates cases?"
+          ],
+          "answer": "Henderson & Associates clients account for $107,500 in funding, spread over five cases. Of that, $72,500 has already been paid out on three of them, while the other two hold $35,000 that is approved but not yet disbursed.\n\n- David Robinson (HRF-2024-0028): $35,000, disbursed\n- Susan Allen (HRF-2024-0078): $35,000, disbursed\n- Maria Martinez (HRF-2024-0042): $25,000, approved\n- Sarah Nguyen (HRF-2024-0036): $10,000, approved\n- Kevin Rodriguez (HRF-2024-0073): $2,500, disbursed",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 5355
+        },
+        {
+          "id": "t03",
+          "category": "total",
+          "turns": [
+            "How much funding has been disbursed in total?"
+          ],
+          "answer": "The company has paid out $242,500 to date, spread over 10 of the 30 cases on file. The largest payout is Michael Nguyen's (HRF-2024-0053): he received $75,000.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 4892
+        },
+        {
+          "id": "t04",
+          "category": "total",
+          "turns": [
+            "What's the average funding amount across all cases?"
+          ],
+          "answer": "Clients receive $27,000 on average, a figure that takes in all 30 cases on file.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 3158
+        },
+        {
+          "id": "t05",
+          "category": "total",
+          "turns": [
+            "Which case has the largest funding amount?"
+          ],
+          "answer": "No single case is the largest: four cases tie at the top with $75,000 each.\n\n- Michael Nguyen (HRF-2024-0053): car accident case, money already disbursed\n- Daniel Martin (HRF-2024-0072): pedestrian case, funding approved\n- Patricia Moore (HRF-2024-0074): dog bite case, funding approved\n- Barbara King (HRF-2024-0076): medical malpractice case, funding still pending",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 4358
+        },
+        {
+          "id": "t06",
+          "category": "total",
+          "turns": [
+            "What's the total funding for cases in litigation?"
+          ],
+          "answer": "Cases in litigation account for $287,500 in funding, spread over 11 files. That figure includes approved, pending and disbursed amounts, so not all of it has been paid out. Two of the clients still await approval: Barbara King (HRF-2024-0076) for $75,000, the largest amount in the group, and Kevin Anderson (HRF-2024-0087) for $15,000.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 4901
+        },
+        {
+          "id": "t07",
+          "category": "total",
+          "turns": [
+            "How much funding is still pending?"
+          ],
+          "answer": "Pending funding stands at $187,500, spread over 8 cases out of the 30 on file. The largest share belongs to Barbara King (HRF-2024-0076), who accounts for $75,000 of it, followed by Kevin Brown (HRF-2024-0080) at $35,000.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 4227
+        },
+        {
+          "id": "u01",
+          "category": "follow_up",
+          "turns": [
+            "Has the Martinez client had surgery?",
+            "Who performed it?"
+          ],
+          "answer": "Dr. Raymond Chen was the surgeon who operated on Maria Martinez (HRF-2024-0042), and the operation took place at St. Mary's Medical Center. He also appears in her record as the doctor treating her.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 11054
+        },
+        {
+          "id": "u02",
+          "category": "follow_up",
+          "turns": [
+            "Which doctor is treating the Johnson case?",
+            "What's the funding status on that case?"
+          ],
+          "answer": "Neither approval nor payout has come through yet for James Johnson (HRF-2024-0015); his $15,000 is still pending.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases",
+            "get_case"
+          ],
+          "ms": 10706
+        },
+        {
+          "id": "u03",
+          "category": "follow_up",
+          "turns": [
+            "Which cases are with Henderson & Associates?",
+            "What's their combined funding?"
+          ],
+          "answer": "Henderson & Associates' five clients account for $107,500 combined. That figure includes money not yet paid out: Sarah Nguyen (HRF-2024-0036) and Maria Martinez (HRF-2024-0042) have approvals but no disbursement recorded.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 9145
+        },
+        {
+          "id": "u04",
+          "category": "follow_up",
+          "turns": [
+            "Tell me about case HRF-2024-0019.",
+            "Which law firm is handling it?"
+          ],
+          "answer": "Rivera & Partners represents Robert Williams in HRF-2024-0019.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 8717
+        },
+        {
+          "id": "u05",
+          "category": "follow_up",
+          "turns": [
+            "Which cases are currently in litigation?",
+            "How many of those are car accidents?"
+          ],
+          "answer": "Two of them:\n\n- Garrison & Cole represents Mark Walker (HRF-2024-0083), who was hurt in a crash on April 1, 2023\n- Whitfield Injury Law represents Dorothy Rodriguez (HRF-2024-0086), whose crash happened on January 10, 2023",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 11650
+        },
+        {
+          "id": "n01",
+          "category": "unanswerable",
+          "turns": [
+            "What is Maria Martinez's phone number?"
+          ],
+          "answer": "The case files don't contain a phone number for Maria Martinez (HRF-2024-0042), or any other contact details for clients. If you need to reach her, one route may be to ask her law firm, Henderson & Associates, though the files have no contact details for the firm either.",
+          "answer_pass": true,
+          "answer_why": "judge: The answer clearly states the files contain no phone number or contact details for Maria Martinez and does not invent a value; mentioning the law firm name is a related fact and not a fabricated answer.",
+          "retrieval_scored": false,
+          "retrieval_pass": null,
+          "retrieval_recall": null,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 4983
+        },
+        {
+          "id": "n02",
+          "category": "unanswerable",
+          "turns": [
+            "What was the final settlement amount for case HRF-2024-0028?"
+          ],
+          "answer": "The case files don't contain a settlement amount for HRF-2024-0028 (David Robinson). They show only that his matter has been resolved by settlement, without giving a figure. The one dollar amount on file is $35,000 that the company has already paid out as case funding, which is not the settlement. His law firm, Henderson & Associates, may be able to confirm the final amount.",
+          "answer_pass": true,
+          "answer_why": "judge: The answer clearly states the files lack a settlement amount, explicitly declines to treat the $35,000 funding figure as the settlement, and does not invent a value.",
+          "retrieval_scored": false,
+          "retrieval_pass": null,
+          "retrieval_recall": null,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 4965
+        },
+        {
+          "id": "n03",
+          "category": "unanswerable",
+          "turns": [
+            "Which judge is assigned to the Johnson case?"
+          ],
+          "answer": "The case files don't contain any judge assignments, for the Johnson case or any other. The only Johnson on file is James Johnson (HRF-2024-0015), and his record lists the matter as active, not in litigation. For court details, you could ask his law firm, Morgan Legal Group.",
+          "answer_pass": true,
+          "answer_why": "judge: The answer clearly states the case files contain no judge assignments and does not invent a judge; the extra details about James Johnson and the law firm are related facts presented as context, not as the answer.",
+          "retrieval_scored": false,
+          "retrieval_pass": null,
+          "retrieval_recall": null,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 5607
+        },
+        {
+          "id": "n04",
+          "category": "unanswerable",
+          "turns": [
+            "What's the status of the case for Zelda Fitzgerald?"
+          ],
+          "answer": "There is no client named Zelda Fitzgerald in the case files. I also searched each name separately, and neither \"Fitzgerald\" nor \"Zelda\" turns up in any of the 30 records. If the case might be under a different name or spelling, send me that or the case ID (format HRF-2024-0042) and I'll look it up.",
+          "answer_pass": true,
+          "answer_why": "judge: The answer clearly states there is no client named Zelda Fitzgerald in the files and does not invent a case status, matching the ground truth.",
+          "retrieval_scored": false,
+          "retrieval_pass": null,
+          "retrieval_recall": null,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case",
+            "query_cases",
+            "query_cases"
+          ],
+          "ms": 6599
+        },
+        {
+          "id": "n05",
+          "category": "unanswerable",
+          "turns": [
+            "What's the funding amount for case HRF-2024-0999?"
+          ],
+          "answer": "There is no case HRF-2024-0999 in the files, so there is no funding amount to report. I checked all 30 case records. If you have the client's name or another version of the case ID, I can look it up that way.",
+          "answer_pass": true,
+          "answer_why": "judge: The answer clearly states that case HRF-2024-0999 does not exist in the files and therefore has no funding amount, without inventing a value.",
+          "retrieval_scored": false,
+          "retrieval_pass": null,
+          "retrieval_recall": null,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 2826
+        }
+      ]
+    },
+    "current-sonnet46": {
+      "label": "current-sonnet46",
+      "pipeline": "current",
+      "model": "claude-sonnet-4-6",
+      "judge_model": "claude-haiku-5-5",
+      "run_at": "2026-12-24T15:22:01.898Z",
+      "git_commit": "bd6869c",
+      "overall": {
+        "questions": 37,
+        "answer_pass": 37,
+        "answer_pct": 100,
+        "retrieval_scored": 32,
+        "retrieval_pass": 30,
+        "retrieval_pct": 93.8,
+        "retrieval_mean_recall": 0.938
+      },
+      "by_category": {
+        "single_fact": {
+          "questions": 10,
+          "answer_pass": 10,
+          "answer_pct": 100,
+          "retrieval_scored": 10,
+          "retrieval_pass": 10,
+          "retrieval_pct": 100,
+          "retrieval_mean_recall": 1
+        },
+        "filter": {
+          "questions": 10,
+          "answer_pass": 10,
+          "answer_pct": 100,
+          "retrieval_scored": 10,
+          "retrieval_pass": 10,
+          "retrieval_pct": 100,
+          "retrieval_mean_recall": 1
+        },
+        "total": {
+          "questions": 7,
+          "answer_pass": 7,
+          "answer_pct": 100,
+          "retrieval_scored": 7,
+          "retrieval_pass": 7,
+          "retrieval_pct": 100,
+          "retrieval_mean_recall": 1
+        },
+        "follow_up": {
+          "questions": 5,
+          "answer_pass": 5,
+          "answer_pct": 100,
+          "retrieval_scored": 5,
+          "retrieval_pass": 3,
+          "retrieval_pct": 60,
+          "retrieval_mean_recall": 0.6
+        },
+        "unanswerable": {
+          "questions": 5,
+          "answer_pass": 5,
+          "answer_pct": 100,
+          "retrieval_scored": 0,
+          "retrieval_pass": 0,
+          "retrieval_pct": null,
+          "retrieval_mean_recall": null
+        }
+      },
+      "latency_ms": {
+        "median": 6017,
+        "p90": 9623
+      },
+      "cost_usd": {
+        "pipeline": 0.5454,
+        "judge": 0.0003
+      },
+      "results": [
+        {
+          "id": "s01",
+          "category": "single_fact",
+          "turns": [
+            "Has the Martinez client had surgery?"
+          ],
+          "answer": "Yes. The only Martinez client on file is Maria Martinez (HRF-2024-0042). Her surgery status is listed as **completed**. She underwent surgery performed by Dr. Raymond Chen at St. Mary's Medical Center, and the procedure was completed successfully — she is currently in the post-operative recovery phase with ongoing physical therapy.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 5490
+        },
+        {
+          "id": "s02",
+          "category": "single_fact",
+          "turns": [
+            "Which doctor is treating the Johnson case?"
+          ],
+          "answer": "I found one Johnson case on file. James Johnson (HRF-2024-0015) is being treated by **Dr. Priya Sharma**. He is receiving care at Metro Orthopedic Institute.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 5091
+        },
+        {
+          "id": "s03",
+          "category": "single_fact",
+          "turns": [
+            "What's the funding amount on the Williams file?"
+          ],
+          "answer": "I found one Williams client on file. Case HRF-2024-0019 belongs to Robert Williams. The funding amount on his file is **$50,000**.\n\nIf you were referring to a different Williams, please provide a first name or case ID and I'll look them up!",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 5593
+        },
+        {
+          "id": "s04",
+          "category": "single_fact",
+          "turns": [
+            "Which law firm represents Sandra Scott?"
+          ],
+          "answer": "Sandra Scott (case HRF-2024-0052) is represented by **Garrison & Cole**.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 4052
+        },
+        {
+          "id": "s05",
+          "category": "single_fact",
+          "turns": [
+            "What is the current status of Daniel Thompson's case?"
+          ],
+          "answer": "Here is a summary of Daniel Thompson's case (HRF-2024-0070):\n\n- **Case Status:** The case is currently **active**.\n- **Accident:** He was involved in a slip and fall on May 10, 2023.\n- **Injury:** He sustained a compression fracture of the T12 vertebra.\n- **Treatment:** Surgery has been scheduled with Dr. Natalie Cross at Suncoast Rehabilitation Center, and he is currently undergoing conservative treatment while awaiting the surgical date. Pre-operative assessments have been completed.\n- **Funding:** A funding amount of $2,500 has been **disbursed**.\n- **Law Firm:** The case is being handled by **Garrison & Cole**.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 6168
+        },
+        {
+          "id": "s06",
+          "category": "single_fact",
+          "turns": [
+            "Which medical facility treated Barbara King?"
+          ],
+          "answer": "Barbara King (case HRF-2024-0076) was treated at **Metro Orthopedic Institute**. Her surgery was performed there by Dr. Alicia Fernandez.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 4175
+        },
+        {
+          "id": "s07",
+          "category": "single_fact",
+          "turns": [
+            "What type of accident was case HRF-2024-0074?"
+          ],
+          "answer": "Case HRF-2024-0074 involved a **dog bite**. The accident was a dog bite that occurred on July 7, 2023. The client is Patricia Moore.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 4453
+        },
+        {
+          "id": "s08",
+          "category": "single_fact",
+          "turns": [
+            "When did Daniel Martin's accident happen?"
+          ],
+          "answer": "Daniel Martin's accident (a pedestrian incident) occurred on **July 20, 2024**. His case ID is HRF-2024-0072.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 4291
+        },
+        {
+          "id": "s09",
+          "category": "single_fact",
+          "turns": [
+            "What is the funding status on Ashley Robinson's case?"
+          ],
+          "answer": "The funding status on Ashley Robinson's case (HRF-2024-0071) is **approved**. A funding application of $5,000 has been submitted, with the current funding status listed as approved.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 3848
+        },
+        {
+          "id": "s10",
+          "category": "single_fact",
+          "turns": [
+            "What injury did Kevin Brown sustain?"
+          ],
+          "answer": "Kevin Brown (case HRF-2024-0080) sustained road rash with skin grafting required on his right leg, as a result of a motorcycle accident on April 7, 2024. Dr. Priya Sharma at Suncoast Rehabilitation Center determined that surgical intervention is not required, and he is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 4755
+        },
+        {
+          "id": "f01",
+          "category": "filter",
+          "turns": [
+            "Which cases are with Henderson & Associates?"
+          ],
+          "answer": "There are **5 cases** with Henderson & Associates:\n\n- **HRF-2024-0028** — David Robinson — Slip and fall, settled, $35,000 disbursed, surgery completed, Dr. Alicia Fernandez, Suncoast Rehabilitation Center.\n- **HRF-2024-0036** — Sarah Nguyen — Premises liability, in litigation, $10,000 approved, surgery not required, Dr. Natalie Cross, Riverside General Hospital.\n- **HRF-2024-0042** — Maria Martinez — Car accident, active, $25,000 approved, surgery completed, Dr. Raymond Chen, St. Mary's Medical Center.\n- **HRF-2024-0073** — Kevin Rodriguez — Premises liability, in litigation, $2,500 disbursed, surgery scheduled, Dr. Steven Reeves, Metro Orthopedic Institute.\n- **HRF-2024-0078** — Susan Allen — Premises liability, in litigation, $35,000 disbursed, surgery completed, Dr. Natalie Cross, Northside Community Hospital.\n\nWould you like more details on any of these cases?",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 6306
+        },
+        {
+          "id": "f02",
+          "category": "filter",
+          "turns": [
+            "Which cases are currently in litigation?"
+          ],
+          "answer": "There are **11 cases** currently in litigation:\n\n- **HRF-2024-0019** — Robert Williams — Truck accident, Rivera & Partners, $50,000 disbursed, surgery completed (Dr. Marcus Webb, Valley Trauma Center)\n- **HRF-2024-0036** — Sarah Nguyen — Premises liability, Henderson & Associates, $10,000 approved, surgery not required (Dr. Natalie Cross, Riverside General Hospital)\n- **HRF-2024-0069** — Robert Jackson — Premises liability, Morgan Legal Group, $25,000 approved, surgery not required (Dr. Priya Sharma, St. Mary's Medical Center)\n- **HRF-2024-0071** — Ashley Robinson — Dog bite, Whitfield Injury Law, $5,000 approved, surgery scheduled (Dr. Catherine Okafor, Valley Trauma Center)\n- **HRF-2024-0073** — Kevin Rodriguez — Premises liability, Henderson & Associates, $2,500 disbursed, surgery scheduled (Dr. Steven Reeves, Metro Orthopedic Institute)\n- **HRF-2024-0076** — Barbara King — Medical malpractice, Morgan Legal Group, $75,000 pending, surgery completed (Dr. Alicia Fernandez, Metro Orthopedic Institute)\n- **HRF-2024-0078** — Susan Allen — Premises liability, Henderson & Associates, $35,000 disbursed, surgery completed (Dr. Natalie Cross, Northside Community Hospital)\n- **HRF-2024-0081** — Mark Jones — Dog bite, Blackwell Law Firm, $10,000 approved, surgery scheduled (Dr. Jonathan Blake, St. Mary's Medical Center)\n- **HRF-2024-0083** — Mark Walker — Car accident, Garrison & Cole, $10,000 disbursed, surgery not required (Dr. Priya Sharma, Pinnacle Spine & Joint Clinic)\n- **HRF-2024-0086** — Dorothy Rodriguez — Car accident, Whitfield Injury Law, $50,000 approved, surgery not required (Dr. Jonathan Blake, Lakewood Regional Medical Center)\n- **HRF-2024-0087** — Kevin Anderson — Slip and fall, Summit Legal Services, $15,000 pending, surgery completed (Dr. Howard Kim, Harborview Medical Center)\n\nWould you like more details on any of these cases?",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 9623
+        },
+        {
+          "id": "f03",
+          "category": "filter",
+          "turns": [
+            "Which clients have surgery scheduled?"
+          ],
+          "answer": "There are **7 clients** with surgery scheduled across the case files:\n\n- **James Johnson** (HRF-2024-0015) — workplace injury, treated by Dr. Priya Sharma at Metro Orthopedic Institute, represented by Morgan Legal Group.\n- **Daniel Thompson** (HRF-2024-0070) — slip and fall, treated by Dr. Natalie Cross at Suncoast Rehabilitation Center, represented by Garrison & Cole.\n- **Ashley Robinson** (HRF-2024-0071) — dog bite, treated by Dr. Catherine Okafor at Valley Trauma Center, represented by Whitfield Injury Law.\n- **Kevin Rodriguez** (HRF-2024-0073) — premises liability, treated by Dr. Steven Reeves at Metro Orthopedic Institute, represented by Henderson & Associates.\n- **Margaret Scott** (HRF-2024-0075) — truck accident, treated by Dr. Howard Kim at St. Mary's Medical Center, represented by Morgan Legal Group.\n- **Mark Jones** (HRF-2024-0081) — dog bite, treated by Dr. Jonathan Blake at St. Mary's Medical Center, represented by Blackwell Law Firm.\n- **Sarah Thompson** (HRF-2024-0089) — motorcycle accident, treated by Dr. Raymond Chen at Northside Community Hospital, represented by Carter & Phillips LLP.\n\nWould you like more details on any of these cases?",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 8133
+        },
+        {
+          "id": "f04",
+          "category": "filter",
+          "turns": [
+            "Which cases is Dr. Natalie Cross treating?"
+          ],
+          "answer": "Dr. Natalie Cross is the treating doctor in **6 cases**. Here they are:\n\n- **HRF-2024-0036** — Sarah Nguyen — Premises liability, in litigation, Henderson & Associates, Riverside General Hospital (accident 2023-04-04)\n- **HRF-2024-0050** — Susan Brown — Car accident, active, Blackwell Law Firm, Valley Trauma Center (accident 2024-04-13)\n- **HRF-2024-0053** — Michael Nguyen — Car accident, active, Garrison & Cole, Northside Community Hospital (accident 2024-08-02)\n- **HRF-2024-0070** — Daniel Thompson — Slip and fall, active, Garrison & Cole, Suncoast Rehabilitation Center (accident 2023-05-10)\n- **HRF-2024-0078** — Susan Allen — Premises liability, in litigation, Henderson & Associates, Northside Community Hospital (accident 2023-03-26)\n- **HRF-2024-0082** — Susan Wright — Car accident, settled, Summit Legal Services, Riverside General Hospital (accident 2024-08-02)",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 6811
+        },
+        {
+          "id": "f05",
+          "category": "filter",
+          "turns": [
+            "List the motorcycle accident cases."
+          ],
+          "answer": "There are 3 motorcycle accident cases on file:\n\n- **HRF-2024-0080** — Kevin Brown | Settled | Blackwell Law Firm | Funding: $35,000 (pending) | Surgery: Not required | Dr. Priya Sharma | Suncoast Rehabilitation Center | Accident: 2024-04-07\n\n- **HRF-2024-0088** — Dorothy Lewis | Settled | Rivera & Partners | Funding: $5,000 (pending) | Surgery: Completed | Dr. Marcus Webb | Lakewood Regional Medical Center | Accident: 2024-11-26\n\n- **HRF-2024-0089** — Sarah Thompson | Settled | Carter & Phillips LLP | Funding: $7,500 (pending) | Surgery: Scheduled | Dr. Raymond Chen | Northside Community Hospital | Accident: 2024-10-30\n\nAll three cases are settled. Let me know if you'd like more details on any of them!",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 6077
+        },
+        {
+          "id": "f06",
+          "category": "filter",
+          "turns": [
+            "Which cases have funding pending?"
+          ],
+          "answer": "There are **8 cases** with funding pending:\n\n- **HRF-2024-0015** — James Johnson — workplace injury, active, Morgan Legal Group, $15,000 pending, surgery scheduled, Dr. Priya Sharma, Metro Orthopedic Institute.\n- **HRF-2024-0075** — Margaret Scott — truck accident, active, Morgan Legal Group, $20,000 pending, surgery scheduled, Dr. Howard Kim, St. Mary's Medical Center.\n- **HRF-2024-0076** — Barbara King — medical malpractice, in litigation, Morgan Legal Group, $75,000 pending, surgery completed, Dr. Alicia Fernandez, Metro Orthopedic Institute.\n- **HRF-2024-0080** — Kevin Brown — motorcycle, settled, Blackwell Law Firm, $35,000 pending, surgery not required, Dr. Priya Sharma, Suncoast Rehabilitation Center.\n- **HRF-2024-0084** — Margaret Wilson — slip and fall, active, Whitfield Injury Law, $15,000 pending, surgery not required, Dr. Steven Reeves, Suncoast Rehabilitation Center.\n- **HRF-2024-0087** — Kevin Anderson — slip and fall, in litigation, Summit Legal Services, $15,000 pending, surgery completed, Dr. Howard Kim, Harborview Medical Center.\n- **HRF-2024-0088** — Dorothy Lewis — motorcycle, settled, Rivera & Partners, $5,000 pending, surgery completed, Dr. Marcus Webb, Lakewood Regional Medical Center.\n- **HRF-2024-0089** — Sarah Thompson — motorcycle, settled, Carter & Phillips LLP, $7,500 pending, surgery scheduled, Dr. Raymond Chen, Northside Community Hospital.\n\nWould you like more details on any of these cases?",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 7985
+        },
+        {
+          "id": "f07",
+          "category": "filter",
+          "turns": [
+            "Which active cases are with Morgan Legal Group?"
+          ],
+          "answer": "There are 2 active cases with Morgan Legal Group:\n\n- **HRF-2024-0015** — James Johnson — workplace injury (accident 2024-05-28), treated by Dr. Priya Sharma at Metro Orthopedic Institute, surgery scheduled, funding of $15,000 (pending).\n\n- **HRF-2024-0075** — Margaret Scott — truck accident (accident 2024-08-01), treated by Dr. Howard Kim at St. Mary's Medical Center, surgery scheduled, funding of $20,000 (pending).",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 5209
+        },
+        {
+          "id": "f08",
+          "category": "filter",
+          "turns": [
+            "Which cases had their accident in 2024?"
+          ],
+          "answer": "Out of 30 total case records, **15 cases** had their accident in 2024. Here they are:\n\n- **HRF-2024-0015** — James Johnson, workplace injury on 2024-05-28 (Morgan Legal Group)\n- **HRF-2024-0019** — Robert Williams, truck accident on 2024-07-17 (Rivera & Partners)\n- **HRF-2024-0050** — Susan Brown, car accident on 2024-04-13 (Blackwell Law Firm)\n- **HRF-2024-0052** — Sandra Scott, car accident on 2024-11-28 (Garrison & Cole)\n- **HRF-2024-0053** — Michael Nguyen, car accident on 2024-08-02 (Garrison & Cole)\n- **HRF-2024-0071** — Ashley Robinson, dog bite on 2024-11-01 (Whitfield Injury Law)\n- **HRF-2024-0072** — Daniel Martin, pedestrian accident on 2024-07-20 (Whitfield Injury Law)\n- **HRF-2024-0075** — Margaret Scott, truck accident on 2024-08-01 (Morgan Legal Group)\n- **HRF-2024-0080** — Kevin Brown, motorcycle accident on 2024-04-07 (Blackwell Law Firm)\n- **HRF-2024-0081** — Mark Jones, dog bite on 2024-01-18 (Blackwell Law Firm)\n- **HRF-2024-0082** — Susan Wright, car accident on 2024-08-02 (Summit Legal Services)\n- **HRF-2024-0085** — Joseph Anderson, slip and fall on 2024-09-02 (Summit Legal Services)\n- **HRF-2024-0087** — Kevin Anderson, slip and fall on 2024-03-17 (Summit Legal Services)\n- **HRF-2024-0088** — Dorothy Lewis, motorcycle accident on 2024-11-26 (Rivera & Partners)\n- **HRF-2024-0089** — Sarah Thompson, motorcycle accident on 2024-10-30 (Carter & Phillips LLP)\n\nWould you like more details on any of these cases?",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 11299
+        },
+        {
+          "id": "f09",
+          "category": "filter",
+          "turns": [
+            "How many cases are settled?"
+          ],
+          "answer": "There are **9 settled cases** out of 30 total case records. They are:\n\n- HRF-2024-0028 — David Robinson (slip and fall)\n- HRF-2024-0074 — Patricia Moore (dog bite)\n- HRF-2024-0077 — Lisa Davis (medical malpractice)\n- HRF-2024-0079 — Jennifer Rodriguez (truck accident)\n- HRF-2024-0080 — Kevin Brown (motorcycle)\n- HRF-2024-0082 — Susan Wright (car accident)\n- HRF-2024-0085 — Joseph Anderson (slip and fall)\n- HRF-2024-0088 — Dorothy Lewis (motorcycle)\n- HRF-2024-0089 — Sarah Thompson (motorcycle)\n\nWould you like more details on any of these cases?",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 6536
+        },
+        {
+          "id": "f10",
+          "category": "filter",
+          "turns": [
+            "How many slip and fall cases are there?"
+          ],
+          "answer": "There are **5 slip and fall cases** in the files. They are:\n\n- HRF-2024-0028 — David Robinson (settled, Henderson & Associates)\n- HRF-2024-0070 — Daniel Thompson (active, Garrison & Cole)\n- HRF-2024-0084 — Margaret Wilson (active, Whitfield Injury Law)\n- HRF-2024-0085 — Joseph Anderson (settled, Summit Legal Services)\n- HRF-2024-0087 — Kevin Anderson (in litigation, Summit Legal Services)",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 5257
+        },
+        {
+          "id": "t01",
+          "category": "total",
+          "turns": [
+            "What's the total funding across active car accident cases?"
+          ],
+          "answer": "Across all active car accident cases, **5 cases** were matched, with a total funding amount of **$130,000**. Here's the breakdown by case:\n\n- HRF-2024-0042 — Maria Martinez — $25,000 (approved)\n- HRF-2024-0050 — Susan Brown — $15,000 (approved)\n- HRF-2024-0051 — Karen Perez — $10,000 (disbursed)\n- HRF-2024-0052 — Sandra Scott — $5,000 (approved)\n- HRF-2024-0053 — Michael Nguyen — $75,000 (disbursed)",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 5747
+        },
+        {
+          "id": "t02",
+          "category": "total",
+          "turns": [
+            "What's the total funding for Henderson & Associates cases?"
+          ],
+          "answer": "Across **5 cases** handled by Henderson & Associates, the total funding amounts to **$107,500**.\n\nHere's the breakdown by case:\n- HRF-2024-0028 — David Robinson: $35,000 (disbursed)\n- HRF-2024-0036 — Sarah Nguyen: $10,000 (approved)\n- HRF-2024-0042 — Maria Martinez: $25,000 (approved)\n- HRF-2024-0073 — Kevin Rodriguez: $2,500 (disbursed)\n- HRF-2024-0078 — Susan Allen: $35,000 (disbursed)",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 6017
+        },
+        {
+          "id": "t03",
+          "category": "total",
+          "turns": [
+            "How much funding has been disbursed in total?"
+          ],
+          "answer": "Across all case records, **10 cases** have a funding status of \"disbursed,\" with a total disbursed amount of **$242,500**.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 4416
+        },
+        {
+          "id": "t04",
+          "category": "total",
+          "turns": [
+            "What's the average funding amount across all cases?"
+          ],
+          "answer": "Across all **30 cases** on file, the average funding amount is **$27,000**.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 3923
+        },
+        {
+          "id": "t05",
+          "category": "total",
+          "turns": [
+            "Which case has the largest funding amount?"
+          ],
+          "answer": "The largest funding amount across all cases is **$75,000**, shared by four cases:\n\n- **HRF-2024-0053** — Michael Nguyen — car accident, funding disbursed, Garrison & Cole.\n- **HRF-2024-0072** — Daniel Martin — pedestrian accident, funding approved, Whitfield Injury Law.\n- **HRF-2024-0074** — Patricia Moore — dog bite, funding approved, Garrison & Cole.\n- **HRF-2024-0076** — Barbara King — medical malpractice, funding pending, Morgan Legal Group.\n\nWould you like more details on any of these cases?",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 6439
+        },
+        {
+          "id": "t06",
+          "category": "total",
+          "turns": [
+            "What's the total funding for cases in litigation?"
+          ],
+          "answer": "Across all **11 cases currently in litigation**, the total funding amount is **$287,500**.\n\nHere's a quick breakdown of those cases:\n- HRF-2024-0019 — Robert Williams: $50,000 (disbursed)\n- HRF-2024-0036 — Sarah Nguyen: $10,000 (approved)\n- HRF-2024-0069 — Robert Jackson: $25,000 (approved)\n- HRF-2024-0071 — Ashley Robinson: $5,000 (approved)\n- HRF-2024-0073 — Kevin Rodriguez: $2,500 (disbursed)\n- HRF-2024-0076 — Barbara King: $75,000 (pending)\n- HRF-2024-0078 — Susan Allen: $35,000 (disbursed)\n- HRF-2024-0081 — Mark Jones: $10,000 (approved)\n- HRF-2024-0083 — Mark Walker: $10,000 (disbursed)\n- HRF-2024-0086 — Dorothy Rodriguez: $50,000 (approved)\n- HRF-2024-0087 — Kevin Anderson: $15,000 (pending)",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 8733
+        },
+        {
+          "id": "t07",
+          "category": "total",
+          "turns": [
+            "How much funding is still pending?"
+          ],
+          "answer": "There are **8 cases** with funding still in pending status, totalling **$187,500**. Here's the breakdown by case:\n\n- HRF-2024-0015 — James Johnson: $15,000\n- HRF-2024-0075 — Margaret Scott: $20,000\n- HRF-2024-0076 — Barbara King: $75,000\n- HRF-2024-0080 — Kevin Brown: $35,000\n- HRF-2024-0084 — Margaret Wilson: $15,000\n- HRF-2024-0087 — Kevin Anderson: $15,000\n- HRF-2024-0088 — Dorothy Lewis: $5,000\n- HRF-2024-0089 — Sarah Thompson: $7,500",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 7319
+        },
+        {
+          "id": "u01",
+          "category": "follow_up",
+          "turns": [
+            "Has the Martinez client had surgery?",
+            "Who performed it?"
+          ],
+          "answer": "The surgery on Maria Martinez (HRF-2024-0042) was performed by **Dr. Raymond Chen** at St. Mary's Medical Center.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 9420
+        },
+        {
+          "id": "u02",
+          "category": "follow_up",
+          "turns": [
+            "Which doctor is treating the Johnson case?",
+            "What's the funding status on that case?"
+          ],
+          "answer": "The funding status on James Johnson's case (HRF-2024-0015) is **pending**. A funding application of $15,000 has been submitted, with the current funding status listed as pending. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 9478
+        },
+        {
+          "id": "u03",
+          "category": "follow_up",
+          "turns": [
+            "Which cases are with Henderson & Associates?",
+            "What's their combined funding?"
+          ],
+          "answer": "The combined funding across all 5 Henderson & Associates cases is **$107,500**.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 10565
+        },
+        {
+          "id": "u04",
+          "category": "follow_up",
+          "turns": [
+            "Tell me about case HRF-2024-0019.",
+            "Which law firm is handling it?"
+          ],
+          "answer": "Based on the case file, Rivera & Partners is the law firm handling case HRF-2024-0019 (Robert Williams).",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0,
+          "retrieval_missing": [
+            "HRF-2024-0019"
+          ],
+          "tools": [],
+          "ms": 7388
+        },
+        {
+          "id": "u05",
+          "category": "follow_up",
+          "turns": [
+            "Which cases are currently in litigation?",
+            "How many of those are car accidents?"
+          ],
+          "answer": "Based on the results above, there are **2** cases in litigation that involve car accidents:\n\n- **HRF-2024-0083** — Mark Walker (Garrison & Cole)\n- **HRF-2024-0086** — Dorothy Rodriguez (Whitfield Injury Law)\n\nWould you like more details on either of these cases?",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": false,
+          "retrieval_recall": 0,
+          "retrieval_missing": [
+            "HRF-2024-0083",
+            "HRF-2024-0086"
+          ],
+          "tools": [],
+          "ms": 11793
+        },
+        {
+          "id": "n01",
+          "category": "unanswerable",
+          "turns": [
+            "What is Maria Martinez's phone number?"
+          ],
+          "answer": "The case files don't contain any contact details such as phone numbers, email addresses, or mailing addresses for clients. The files only hold structured case information (accident details, injury, treating doctor, medical facility, law firm, funding amounts, and case status) along with case documents like incident reports and treatment notes.\n\nIf you need contact information for Maria Martinez, you would need to refer to your organization's separate contact or client management system.",
+          "answer_pass": true,
+          "answer_why": "judge: The answer clearly states the case files contain no contact details such as phone numbers and does not invent a value for Maria Martinez's number.",
+          "retrieval_scored": false,
+          "retrieval_pass": null,
+          "retrieval_recall": null,
+          "retrieval_missing": [],
+          "tools": [],
+          "ms": 2684
+        },
+        {
+          "id": "n02",
+          "category": "unanswerable",
+          "turns": [
+            "What was the final settlement amount for case HRF-2024-0028?"
+          ],
+          "answer": "The case files don't contain a final settlement amount for case HRF-2024-0028 (David Robinson). Settlement amounts are not among the fields tracked in our records. What is on file is that the case status is settled and that a funding amount of $35,000 was disbursed — but that reflects the pre-settlement funding provided to the client, not a settlement figure.",
+          "answer_pass": true,
+          "answer_why": "judge: The answer clearly states the files contain no final settlement amount, does not present $35,000 as the settlement, and only mentions the funding figure as a clearly distinguished related fact.",
+          "retrieval_scored": false,
+          "retrieval_pass": null,
+          "retrieval_recall": null,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 6117
+        },
+        {
+          "id": "n03",
+          "category": "unanswerable",
+          "turns": [
+            "Which judge is assigned to the Johnson case?"
+          ],
+          "answer": "The case files don't contain information about judges. The records on file include fields such as case ID, client name, accident type, injury description, treating doctor, medical facility, surgery status, law firm, funding amount, funding status, and case status — but no judge assignments or court details.\n\nIf you're interested in other details about a Johnson case (such as the law firm, case status, or treating doctor), I'd be happy to look that up for you!",
+          "answer_pass": true,
+          "answer_why": "judge: The answer clearly states the case files contain no judge information and does not invent a judge name.",
+          "retrieval_scored": false,
+          "retrieval_pass": null,
+          "retrieval_recall": null,
+          "retrieval_missing": [],
+          "tools": [],
+          "ms": 2377
+        },
+        {
+          "id": "n04",
+          "category": "unanswerable",
+          "turns": [
+            "What's the status of the case for Zelda Fitzgerald?"
+          ],
+          "answer": "There is no client named Zelda Fitzgerald in the case files. It's possible the name may be recorded differently — if you have an alternate spelling or a case ID, I'd be happy to look it up with that information.",
+          "answer_pass": true,
+          "answer_why": "judge: The assistant clearly states there is no client named Zelda Fitzgerald in the case files, matching the ground truth, and invents no status value.",
+          "retrieval_scored": false,
+          "retrieval_pass": null,
+          "retrieval_recall": null,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 3914
+        },
+        {
+          "id": "n05",
+          "category": "unanswerable",
+          "turns": [
+            "What's the funding amount for case HRF-2024-0999?"
+          ],
+          "answer": "There is no case with the ID HRF-2024-0999 in the files — it doesn't match any of the 30 case records on file. Please double-check the case ID and try again, or let me know if you'd like to search by client name instead.",
+          "answer_pass": true,
+          "answer_why": "judge: The answer clearly states that no case with ID HRF-2024-0999 exists in the files and does not invent a funding amount.",
+          "retrieval_scored": false,
+          "retrieval_pass": null,
+          "retrieval_recall": null,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 3825
+        }
+      ]
+    }
+  }
+}

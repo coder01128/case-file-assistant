@@ -105,3 +105,17 @@ Reply with JSON only: {"pass": true or false, "reason": "<one short sentence>"}`
     return { pass: false, why: `judge output unparseable: ${txt.slice(0, 80)}` };
   }
 }
+
+export function summarize(rows) {
+  const scored = rows.filter((r) => r.retrieval.scored);
+  const pct = (n, d) => (d ? Math.round((1000 * n) / d) / 10 : null);
+  return {
+    questions: rows.length,
+    answer_pass: rows.filter((r) => r.answer.pass).length,
+    answer_pct: pct(rows.filter((r) => r.answer.pass).length, rows.length),
+    retrieval_scored: scored.length,
+    retrieval_pass: scored.filter((r) => r.retrieval.pass).length,
+    retrieval_pct: pct(scored.filter((r) => r.retrieval.pass).length, scored.length),
+    retrieval_mean_recall: scored.length ? Math.round((1000 * scored.reduce((s, r) => s + r.retrieval.recall, 0)) / scored.length) / 1000 : null,
+  };
+}
