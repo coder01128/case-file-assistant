@@ -19,6 +19,7 @@ import { fileURLToPath } from 'url';
 import { createClient } from '@supabase/supabase-js';
 import OpenAI from 'openai';
 import { DOC_TYPE_LABELS } from '../lib/vocab.js';
+import { redact } from '../lib/redact.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const LEGACY = process.argv.includes('--legacy');
@@ -149,4 +150,4 @@ async function main() {
   console.log(`chunks: ${want.length} wanted, ${changed.length} (re)embedded, ${want.length - changed.length} unchanged, ${stale.length} removed, ${count} in table`);
 }
 
-main().catch((err) => { console.error('Seed failed:', err.message); process.exit(1); });
+main().catch((err) => { console.error('Seed failed:', redact(err.message)); process.exit(1); });

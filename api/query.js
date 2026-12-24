@@ -8,6 +8,7 @@ import { answerQuestion } from '../lib/pipeline.js';
 import {
   ALLOWED_ORIGINS, LIMITS, visitorKey, checkRateLimit, reserveSpend, settleSpend,
 } from '../lib/guard.js';
+import { redact } from '../lib/redact.js';
 
 export default async function handler(req, res) {
   const origin = req.headers.origin;
@@ -60,7 +61,7 @@ export default async function handler(req, res) {
       trace: result.trace,
     });
   } catch (err) {
-    console.error('Query pipeline error:', err.message);
+    console.error('Query pipeline error:', redact(err.message));
     cost = LIMITS.reserveUsd; // usage of a failed run is unknown: keep the full reservation
     return res.status(500).json({ error: 'Failed to process the question. Please try again.' });
   } finally {

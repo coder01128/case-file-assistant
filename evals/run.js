@@ -14,6 +14,7 @@ import { fileURLToPath } from 'url';
 import { QUESTIONS } from './questions.js';
 import { gradeAnswer, gradeRetrieval, JUDGE_MODEL } from './grade.js';
 import { totalCost, addUsage } from '../lib/pricing.js';
+import { redact } from '../lib/redact.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const arg = (name, dflt) => { const i = process.argv.indexOf(`--${name}`); return i > -1 ? process.argv[i + 1] : dflt; };
@@ -43,8 +44,8 @@ async function runOne(q) {
       history.push({ role: 'user', content: turn }, { role: 'assistant', content: last.answer_text });
     }
   } catch (err) {
-    return { id: q.id, category: q.category, turns: q.turns, answers, error: err.message,
-      answer: { pass: false, why: `error: ${err.message}` }, retrieval: { scored: !!q.required_cases?.length, pass: false, recall: 0 } };
+    return { id: q.id, category: q.category, turns: q.turns, answers, error: redact(err.message),
+      answer: { pass: false, why: `error: ${redact(err.message)}` }, retrieval: { scored: !!q.required_cases?.length, pass: false, recall: 0 } };
   }
   const retrieval = gradeRetrieval(q, last.retrieved);
   const judgeUsage = {};
