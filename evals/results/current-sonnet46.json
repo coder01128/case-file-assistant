@@ -2667,7 +2667,7 @@
       ],
       "answer": {
         "pass": true,
-        "why": "judge: The answer clearly states the files contain no final settlement amount, does not present $35,000 as the settlement, and only mentions the funding figure as a clearly distinguished related fact."
+        "why": "judge: The answer clearly states the files contain no final settlement amount and does not present the $35,000 funding figure as the settlement, only mentioning it as a distinct related fact."
       },
       "retrieval": {
         "scored": false
@@ -2736,7 +2736,7 @@
       ],
       "answer": {
         "pass": true,
-        "why": "judge: The answer clearly states the case files contain no judge information and does not invent a judge name."
+        "why": "judge: The answer clearly states the files contain no judge information and does not invent a judge name, and the listed fields are related facts that are acceptable to mention."
       },
       "retrieval": {
         "scored": false
@@ -2778,7 +2778,7 @@
       ],
       "answer": {
         "pass": true,
-        "why": "judge: The assistant clearly states there is no client named Zelda Fitzgerald in the case files, matching the ground truth, and invents no status value."
+        "why": "judge: The answer clearly states there is no client named Zelda Fitzgerald in the case files and does not invent any status or value."
       },
       "retrieval": {
         "scored": false
@@ -2899,5 +2899,6 @@
       "cost_usd": 0.00574,
       "judge_cost_usd": 0.00005
     }
-  ]
+  ],
+  "regraded_at": "2026-12-24T19:04:15.641Z"
 }

@@ -10,7 +10,7 @@ Portfolio evidence for job applications — not a production system. Pragmatic c
 
 - **Supabase** — Postgres + pgvector (exact cosine search, no ANN index), plus rate-limit and spend tables
 - **OpenAI `text-embedding-3-small`** — embeddings (1536 dims)
-- **Claude API (`claude-opus-5-6`, effort `low`)** — tool routing + answer with `search_result` citations. Override with `CLAUDE_MODEL`.
+- **Claude API (`claude-haiku-5-5`, effort `low`)** — tool routing + answer with `search_result` citations. Override with `CLAUDE_MODEL`. Same eval score as Opus 5.6 at ~1/30th the cost (~$0.0008/question).
 - **Vanilla HTML/JS** — `index.html` (chat) and `evals.html` (scores), no build step
 - **Vercel** — static hosting + serverless function `api/query.js`
 
@@ -68,7 +68,7 @@ POST /api/query { question, history? }  (history = last 3 Q/A pairs, in memory o
 - No localStorage — conversation history lives in page memory only.
 - 4.5:1 contrast minimum, 13px minimum font, hover state on everything clickable, stable `data-testid`s on input, send button, answer, panel.
 - **Deploy via `git push` to main only.** NEVER run any `vercel` CLI command.
-- After changing data, prompt or tools: re-run `node evals/run.js --pipeline current`, then `node evals/summarize.js current-sonnet46`, and update the README table.
+- After changing data, prompt or tools: re-run `node evals/run.js --pipeline current`, then `node evals/summarize.js current-sonnet46 current-opus56`, and update the README table.
 
 ## Environment variables
 

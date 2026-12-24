@@ -24,7 +24,7 @@
 --   RATE_LIMIT_PER_MINUTE  optional  default 6   (per visitor)
 --   RATE_LIMIT_PER_DAY     optional  default 60  (per visitor)
 --   RATE_LIMIT_SALT        optional  salt for hashing visitor IPs
---   CLAUDE_MODEL           optional  default claude-opus-5-6
+--   CLAUDE_MODEL           optional  default claude-haiku-5-5
 -- Used in: lib/*.js, api/query.js, scripts/*.js, evals/*.js.
 -- ============================================================
 

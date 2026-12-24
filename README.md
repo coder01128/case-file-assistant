@@ -12,21 +12,22 @@ A retrieval-augmented generation (RAG) demo: ask natural-language questions abou
 - **Answer** passes when the final answer is right. Values, numbers and case lists are checked exactly; a small LLM judge (`claude-haiku-5-5`) is used only for "the files don't hold this" questions.
 
 <!-- EVAL_TABLE_START -->
-| Metric | Before: original pipeline | After: new pipeline | New pipeline, original model |
-|---|---|---|---|
-| **Answer correct** | 12/37 (32.4%) | 37/37 (100%) | 37/37 (100%) |
-| **Retrieval (evidence reached the model)** | 7/32 (21.9%) | 32/32 (100%) | 30/32 (93.8%) |
-| single facts: answer / retrieval | 6/10 (60%) / 6/10 (60%) | 10/10 (100%) / 10/10 (100%) | 10/10 (100%) / 10/10 (100%) |
-| filters: answer / retrieval | 1/10 (10%) / 1/10 (10%) | 10/10 (100%) / 10/10 (100%) | 10/10 (100%) / 10/10 (100%) |
-| totals: answer / retrieval | 0/7 (0%) / 0/7 (0%) | 7/7 (100%) / 7/7 (100%) | 7/7 (100%) / 7/7 (100%) |
-| follow-ups: answer / retrieval | 0/5 (0%) / 0/5 (0%) | 5/5 (100%) / 5/5 (100%) | 5/5 (100%) / 3/5 (60%) |
-| unanswerable: answer / retrieval | 5/5 (100%) / n/a | 5/5 (100%) / n/a | 5/5 (100%) / n/a |
-| Median latency | 3.2 s | 5.0 s | 6.0 s |
-| Eval run cost (pipeline) | $0.1958 | $0.8667 | $0.5454 |
-| Model | `claude-sonnet-4-6` | `claude-opus-5-6` | `claude-sonnet-4-6` |
+| Metric | Before: original pipeline | After: new pipeline (live) | New pipeline, original model | New pipeline, Opus |
+|---|---|---|---|---|
+| **Answer correct** | 12/37 (32.4%) | 37/37 (100%) | 37/37 (100%) | 37/37 (100%) |
+| **Retrieval (evidence reached the model)** | 7/32 (21.9%) | 32/32 (100%) | 30/32 (93.8%) | 32/32 (100%) |
+| single facts: answer / retrieval | 6/10 (60%) / 6/10 (60%) | 10/10 (100%) / 10/10 (100%) | 10/10 (100%) / 10/10 (100%) | 10/10 (100%) / 10/10 (100%) |
+| filters: answer / retrieval | 1/10 (10%) / 1/10 (10%) | 10/10 (100%) / 10/10 (100%) | 10/10 (100%) / 10/10 (100%) | 10/10 (100%) / 10/10 (100%) |
+| totals: answer / retrieval | 0/7 (0%) / 0/7 (0%) | 7/7 (100%) / 7/7 (100%) | 7/7 (100%) / 7/7 (100%) | 7/7 (100%) / 7/7 (100%) |
+| follow-ups: answer / retrieval | 0/5 (0%) / 0/5 (0%) | 5/5 (100%) / 5/5 (100%) | 5/5 (100%) / 3/5 (60%) | 5/5 (100%) / 5/5 (100%) |
+| unanswerable: answer / retrieval | 5/5 (100%) / n/a | 5/5 (100%) / n/a | 5/5 (100%) / n/a | 5/5 (100%) / n/a |
+| Median latency | 3.2 s | 4.6 s | 6.0 s | 5.0 s |
+| Eval run cost (pipeline) | $0.1958 | $0.0293 | $0.5454 | $0.8667 |
+| Average cost per question | $0.0053 | $0.0008 | $0.0147 | $0.0234 |
+| Model | `claude-sonnet-4-6` | `claude-haiku-5-5` | `claude-sonnet-4-6` | `claude-opus-5-6` |
 <!-- EVAL_TABLE_END -->
 
-**Design or model?** The new pipeline run on the *original* model scores the same on answers (third column), so the gain comes from the design (tool routing, structured records, exact search), not from the model upgrade. `claude-opus-5-6` is kept because it is faster here and re-checked follow-ups with tools every time. Retrieval had no misses after the change, so hybrid search and re-ranking were not added.
+**Design or model?** The new pipeline scores 37/37 on three different models: the original `claude-sonnet-4-6`, `claude-opus-5-6` and the small `claude-haiku-5-5`. So the gain comes from the design (tool routing, structured records, exact search), not from the model. The live site runs `claude-haiku-5-5`: same score as Opus, slightly faster, at about 1/30th of the cost (under a tenth of a cent per question). Retrieval had no misses after the change, so hybrid search and re-ranking were not added.
 
 ### Why the original pipeline failed
 
@@ -46,7 +47,7 @@ Browser ──POST /api/query { question, history }──▶ Vercel function
    CORS allowlist → length check → rate limit (Supabase) → reserve spend (Supabase)
                                    │
                                    ▼
-                        Claude (claude-opus-5-6) chooses tools
+                        Claude (claude-haiku-5-5) chooses tools
         ┌───────────────────────┬──────────────────────┬─────────────────────────┐
         │ query_cases           │ get_case             │ search_documents        │
         │ fixed filters +       │ one case: record +   │ embed (OpenAI) → exact  │
@@ -69,7 +70,7 @@ Browser ──POST /api/query { question, history }──▶ Vercel function
 |---|---|
 | Data | Supabase Postgres: `cases` (structured), `case_documents` (chunks + pgvector) |
 | Embeddings | OpenAI `text-embedding-3-small` (1536 dims) |
-| Generation and routing | Claude `claude-opus-5-6` with tool use and search-result citations |
+| Generation and routing | Claude `claude-haiku-5-5` with tool use and search-result citations (any Claude model via `CLAUDE_MODEL`) |
 | Abuse controls | Supabase tables + functions: rate limits, daily spend cap |
 | Front end | Vanilla HTML/JS, single files, no build step |
 | Hosting | Vercel (static + one serverless function), auto-deployed from GitHub |

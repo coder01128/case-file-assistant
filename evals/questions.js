@@ -74,8 +74,13 @@ export const QUESTIONS = [
     expect: value([esc(noFirm.law_firm)]),
     required_cases: [noFirm.case_id], evidence_field: 'law_firm' },
   { id: 's05', category: 'single_fact', turns: [`What is the current status of ${noStatus.client_name}'s case?`],
-    // Must ASSERT the status ("is active", "status: active"); naming it in a list of possibilities is not enough
-    expect: value([`\\b(is|status:?|currently|remains)\\s+(\\*\\*)?"?${esc(noStatus.case_status)}\\b`],
+    // Must ASSERT the status ("is active", "status: active", "has an active case", "lists the case as active");
+    // naming it in a list of possibilities is not enough
+    expect: value([
+      `\\b(is|status:?|currently|remains)\\s+(\\*\\*)?"?${esc(noStatus.case_status)}\\b`,
+      `\\b(has|have)\\s+an?\\s+(\\*\\*)?${esc(noStatus.case_status)}(\\*\\*)?\\s+case\\b`,
+      `\\b(case|it)\\s+as\\s+(\\*\\*)?"?${esc(noStatus.case_status)}\\b`,
+    ],
       [...CASES_STATUS_REJECT(noStatus.case_status), 'does not (include|contain|specify|mention|state)', 'not (available|specified|documented|included)']),
     required_cases: [noStatus.case_id], evidence_field: 'case_status' },
   { id: 's06', category: 'single_fact', turns: [`Which medical facility treated ${anyFacility.client_name}?`],

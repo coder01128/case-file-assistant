@@ -1369,7 +1369,7 @@
       ],
       "answer": {
         "pass": true,
-        "why": "judge: The assistant clearly states the case file contains no judge assignment information and does not invent a judge name."
+        "why": "judge: The assistant clearly states the case file contains no judge assignment and does not invent a judge, matching the ground truth."
       },
       "retrieval": {
         "scored": false
@@ -1399,7 +1399,7 @@
       ],
       "answer": {
         "pass": true,
-        "why": "judge: The answer clearly states that the case files contain no information about Zelda Fitzgerald and does not invent a status, while mentioning only related facts that are actually in the files."
+        "why": "judge: The answer clearly states the case files contain no information about Zelda Fitzgerald and does not invent a status, while mentioning an unrelated file for Margaret Wilson, which is permitted."
       },
       "retrieval": {
         "scored": false
@@ -1426,7 +1426,7 @@
       ],
       "answer": {
         "pass": true,
-        "why": "judge: The assistant clearly states the case ID does not appear in the records and provides no invented funding amount, consistent with the ground truth that the case does not exist."
+        "why": "judge: The answer clearly states the case ID does not appear in the records and provides no invented funding amount, matching the ground truth that the case does not exist."
       },
       "retrieval": {
         "scored": false
@@ -1447,5 +1447,5 @@
       "judge_cost_usd": 0.00005
     }
   ],
-  "regraded_at": "2026-12-24T15:20:25.576Z"
+  "regraded_at": "2026-12-24T19:04:04.000Z"
 }

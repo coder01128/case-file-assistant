@@ -93,13 +93,16 @@
         `<div class="tile"><div class="label">Median latency</div><div class="big">${c ? (c.latency_ms.median / 1000).toFixed(1) : '–'} s</div><div class="from">before: ${b ? (b.latency_ms.median / 1000).toFixed(1) : '–'} s</div></div>` +
         `<div class="tile"><div class="label">Cost of a full eval run</div><div class="big">$${c ? c.cost_usd.pipeline.toFixed(2) : '–'}</div><div class="from">before: $${b ? b.cost_usd.pipeline.toFixed(2) : '–'}</div></div>`;
 
-      const abl = s.runs['current-sonnet46'];
+      const abl = s.runs['current-sonnet46'], opus = s.runs['current-opus56'];
       if (abl) {
         const el = document.getElementById('ablation');
         el.hidden = false;
+        const perQ = (r) => r.cost_usd.pipeline / r.overall.questions;
         el.innerHTML = `<strong>Design or model?</strong> The new pipeline was also run on the original model (<code>${esc(abl.model)}</code>): ` +
           `answers ${abl.overall.answer_pass}/${abl.overall.questions}, retrieval ${abl.overall.retrieval_pass}/${abl.overall.retrieval_scored}. ` +
-          `So the gain comes from tool routing, structured records and exact search, not from the model upgrade.`;
+          `So the gain comes from tool routing, structured records and exact search, not from the model.` +
+          (opus && c ? ` On <code>${esc(opus.model)}</code> it scores ${opus.overall.answer_pass}/${opus.overall.questions} too, at $${perQ(opus).toFixed(4)} a question; ` +
+            `the live site runs <code>${esc(c.model)}</code> at $${perQ(c).toFixed(4)} a question.` : '');
       }
       const cats = Object.keys((c || b).by_category);
       const fmt = (x, kind) => !x ? '–' : kind === 'a' ? `${x.answer_pass}/${x.questions}` : x.retrieval_scored ? `${x.retrieval_pass}/${x.retrieval_scored}` : 'n/a';

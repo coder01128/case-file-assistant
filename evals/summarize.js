@@ -1,7 +1,7 @@
 // Combines evals/results/baseline.json and current.json into
 // evals/results/summary.json (read by /evals.html) and prints a Markdown
 // table for the README.
-//   node evals/summarize.js
+//   node evals/summarize.js [extra-run ...]
 
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
@@ -13,8 +13,8 @@ const load = (name) => {
   return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null;
 };
 const runs = { baseline: load('baseline'), current: load('current') };
-const extraName = process.argv[2]; // optional extra run, e.g. "current-hybrid"
-if (extraName) runs[extraName] = load(extraName);
+// optional extra runs, e.g. "current-sonnet46 current-opus56"
+for (const extraName of process.argv.slice(2)) runs[extraName] = load(extraName);
 
 const slim = (run) => run && {
   label: run.label, pipeline: run.pipeline, model: run.model, judge_model: run.judge_model,
