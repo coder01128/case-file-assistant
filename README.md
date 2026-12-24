@@ -29,6 +29,25 @@ A retrieval-augmented generation (RAG) demo: ask natural-language questions abou
 
 **Design or model?** The new pipeline scores 37/37 on three different models: the original `claude-sonnet-4-6`, `claude-opus-5-6` and the small `claude-haiku-5-5`. So the gain comes from the design (tool routing, structured records, exact search), not from the model. The live site runs `claude-haiku-5-5`: same score as Opus, slightly faster, at about 1/30th of the cost (under a tenth of a cent per question). Retrieval had no misses after the change, so hybrid search and re-ranking were not added.
 
+### Beyond the main eval: document search, citations, overfitting
+
+The main set mostly exercises the record tools: only 1 of its 37 questions needed document search. Three further checks were added afterwards, without changing the pipeline:
+
+| Check | `claude-haiku-5-5` (live) | `claude-opus-5-5` |
+|---|---|---|
+| **Document-only set** (13 questions whose answers exist only in the documents, including meaning matches such as "neck" for "cervical"): retrieval | 13/13 | 13/13 |
+| Document-only set: every needed case cited with a passage holding the fact | 13/13 | 12/13 |
+| **Citation coverage on the main set** (every case or total in the answer cited with supporting text) | 26/32 | 32/32 |
+| Citations pointing at a case the question is about | 100% main, 96% documents | 100% main, 93% documents |
+| Cost per question, main / documents | $0.0007 / $0.0019 | $0.023 / $0.045 |
+
+- **Citations:** no citation on either model pointed at the wrong case; the off-target ones are cases an answer mentions on purpose ("Joseph Anderson: wrist, not forearm, so left off"). Haiku's weak spot is coverage: of its 6 automatic fails, one is a grader miss (a correct citation phrased differently), and on the other 5 answers some claims carry no citation (mostly totals and follow-ups). When an answer has none, the UI says so.
+- **Document-only answers:** 9/13 on the automatic check for both models, 13/13 on manual review. The four automatic fails are correct answers that also mention other cases as context, which the strict list grader counts as wrong. The grader was left strict rather than loosened after seeing results.
+- **Held-out check for overfitting** ([`evals/holdout.js`](evals/holdout.js)): 25 questions written after the build (synonyms, typos, ambiguous names, thresholds, rankings, a median, a false premise, a document-only ranking). Haiku: 25/25 on manual review, 22/25 automatic (same grader issue).
+- **Limits:** 30 synthetic cases with templated documents, one run per question, and the extra questions were written and reviewed by the same author. This is a demo-scale check, not a benchmark.
+
+Results: `evals/results/docs-*.json`, `current-citations.json`, `current-opus55.json`, `holdout-*.json`.
+
 ### Why the original pipeline failed
 
 | Problem (confirmed in code) | Effect | Fix |
@@ -97,7 +116,9 @@ Browser ──POST /api/query { question, history }──▶ Vercel function
    ```
    node scripts/seed-database.js --legacy && node evals/run.js --pipeline baseline
    node scripts/seed-database.js && node evals/run.js --pipeline current
-   node evals/summarize.js
+   node evals/run.js --set docs        # document-only questions
+   node evals/holdout.js               # held-out questions
+   node evals/summarize.js current-sonnet46 current-opus56
    ```
 5. Deploy: import the repo in Vercel, set the environment variables, and push to `main`. Don't use the Vercel CLI.
 

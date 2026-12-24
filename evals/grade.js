@@ -34,13 +34,19 @@ function mentionedIds(text) {
 }
 const idsInText = (text) => new Set(text.match(ID_RE) || []);
 
+// Text that counts as evidence for case `id` in question q (lowercase)
+function evidenceFor(q, id) {
+  const c = CASES.find((x) => x.case_id === id);
+  const pats = q.evidence ? q.evidence(c) : evidencePatterns(c, q.evidence_field);
+  return pats.map((p) => p.toLowerCase());
+}
+
 export function gradeRetrieval(q, retrieved) {
   if (!q.required_cases?.length) return { scored: false };
   const found = [];
   const missing = [];
   for (const id of q.required_cases) {
-    const c = CASES.find((x) => x.case_id === id);
-    const pats = evidencePatterns(c, q.evidence_field).map((p) => p.toLowerCase());
+    const pats = evidenceFor(q, id);
     const hit = retrieved.some((r) => r.case_id === id && pats.some((p) => r.text.toLowerCase().includes(p)));
     (hit ? found : missing).push(id);
   }
@@ -106,10 +112,67 @@ Reply with JSON only: {"pass": true or false, "reason": "<one short sentence>"}`
   }
 }
 
+// Which case a citation points at: a record or document passage belongs to
+// one case; in a query result, row lines map to cases and the summary lines
+// (counts, totals) belong to none.
+function citationCase(cit, source) {
+  if (!source) return null;
+  if (source.case_id) return source.case_id;
+  if (source.row_case_ids && cit.start >= source.row_offset) return source.row_case_ids[cit.start - source.row_offset] ?? null;
+  return null;
+}
+
+// Pulls the citations out of a pipeline result, with the case each points at.
+export function extractCitations(result) {
+  const sources = new Map((result.sources || []).map((s) => [s.id, s]));
+  return (result.answer_blocks || []).flatMap((b) => (b.citations || []).map((c) => {
+    const s = sources.get(c.source);
+    return { source: c.source, kind: s?.kind ?? null, case_id: citationCase(c, s), cited_text: c.cited_text };
+  }));
+}
+
+// Citation check, separate from answer correctness:
+//   support   — for every case the answer must cover, at least one citation
+//               points at that case AND its cited text holds the evidence
+//               (for counts and totals: a citation whose text holds the
+//               expected number). Pass = every case supported.
+//   precision — share of case-bound citations that point at a case the
+//               question is about (reported, not pass/fail: answers may
+//               rightly cite a neighbouring case, e.g. to disambiguate).
+// Unanswerable questions and runs without citations data are not scored.
+export function gradeCitations(q, citations) {
+  if (!citations || q.expect.type === 'unanswerable') return { scored: false };
+  const relevant = new Set([...(q.required_cases || []), ...(q.expect.ids || [])]);
+  const bound = citations.filter((c) => c.case_id);
+  const onTarget = bound.filter((c) => relevant.has(c.case_id)).length;
+  const base = { scored: true, count: citations.length, bound: bound.length, on_target: onTarget,
+    off_target: [...new Set(bound.filter((c) => !relevant.has(c.case_id)).map((c) => c.case_id))] };
+  if (q.expect.type === 'number') {
+    const ok = citations.some((c) => q.expect.values.some((v) => numbersIn(c.cited_text || '').some((n) => Math.abs(n - v) <= (q.expect.tolerance ?? 0.001))));
+    return { ...base, pass: ok, recall: ok ? 1 : 0, unsupported: ok ? [] : ['(number)'] };
+  }
+  const need = q.expect.ids || q.required_cases || [];
+  if (!need.length) return { scored: false };
+  const unsupported = need.filter((id) => {
+    const pats = evidenceFor(q, id);
+    return !citations.some((c) => c.case_id === id && pats.some((p) => (c.cited_text || '').toLowerCase().includes(p)));
+  });
+  return { ...base, pass: unsupported.length === 0, recall: (need.length - unsupported.length) / need.length, unsupported };
+}
+
 export function summarize(rows) {
   const scored = rows.filter((r) => r.retrieval.scored);
   const pct = (n, d) => (d ? Math.round((1000 * n) / d) / 10 : null);
+  const cit = rows.filter((r) => r.citations_grade?.scored);
+  const bound = cit.reduce((s, r) => s + r.citations_grade.bound, 0);
+  const onTarget = cit.reduce((s, r) => s + r.citations_grade.on_target, 0);
   return {
+    citation_scored: cit.length,
+    citation_pass: cit.filter((r) => r.citations_grade.pass).length,
+    citation_pct: pct(cit.filter((r) => r.citations_grade.pass).length, cit.length),
+    citation_mean_recall: cit.length ? Math.round((1000 * cit.reduce((s, r) => s + r.citations_grade.recall, 0)) / cit.length) / 1000 : null,
+    citation_precision: bound ? Math.round((1000 * onTarget) / bound) / 1000 : null,
+    citations_total: cit.reduce((s, r) => s + r.citations_grade.count, 0),
     questions: rows.length,
     answer_pass: rows.filter((r) => r.answer.pass).length,
     answer_pct: pct(rows.filter((r) => r.answer.pass).length, rows.length),

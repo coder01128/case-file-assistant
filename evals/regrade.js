@@ -4,18 +4,19 @@ import 'dotenv/config';
 import { readFileSync, writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { QUESTIONS } from './questions.js';
-import { gradeAnswer, summarize } from './grade.js';
+import { QUESTIONS, DOC_QUESTIONS } from './questions.js';
+import { gradeAnswer, gradeCitations, summarize } from './grade.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const label = process.argv[2] || 'current';
 const file = join(here, 'results', `${label}.json`);
 const run = JSON.parse(readFileSync(file, 'utf8'));
 for (const r of run.results) {
-  const q = QUESTIONS.find((x) => x.id === r.id);
+  const q = [...QUESTIONS, ...DOC_QUESTIONS].find((x) => x.id === r.id);
   if (!q || r.error) continue;
   const before = r.answer.pass;
   r.answer = await gradeAnswer(q, r.answers.at(-1), {});
+  if (r.citations) r.citations_grade = gradeCitations(q, r.citations);
   if (before !== r.answer.pass) console.log(`${r.id}: ${before ? 'PASS' : 'FAIL'} → ${r.answer.pass ? 'PASS' : 'FAIL'} (${r.answer.why})`);
 }
 run.overall = summarize(run.results);

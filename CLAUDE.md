@@ -33,9 +33,10 @@ scripts/
   seed-database.js        ← idempotent seed (--legacy = original chunking, for the baseline eval)
   local-server.js         ← local UI testing only (not the Vercel CLI)
 evals/
-  questions.js            ← 37 questions, expected answers computed from cases.json
-  grade.js                ← retrieval and answer graders (LLM judge only for unanswerable)
-  run.js                  ← node evals/run.js --pipeline baseline|current [--label x]
+  questions.js            ← 37 main questions + 13 document-only (DOC_QUESTIONS), expected answers computed from cases.json
+  grade.js                ← retrieval, answer and citation graders (LLM judge only for unanswerable)
+  run.js                  ← node evals/run.js --pipeline baseline|current [--set main|docs] [--label x]
+  holdout.js              ← 25 held-out questions written after the build (overfitting check)
   regrade.js              ← re-score saved answers after a grader fix
   summarize.js            ← writes evals/results/summary.json + README table
   baseline-pipeline.js    ← the original pipeline, frozen, for the "before" score

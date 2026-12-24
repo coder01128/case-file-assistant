@@ -7,6 +7,7 @@
 //   expect             how the answer is graded (see grade.js)
 //   required_cases     case ids whose evidence must reach the model (retrieval score)
 //   evidence_field     the field whose value must be visible for each required case
+//   evidence           (document set) c => patterns that count as evidence for case c
 
 import { readFileSync } from 'fs';
 import { join, dirname } from 'path';
@@ -162,6 +163,61 @@ export const QUESTIONS = [
     expect: { type: 'unanswerable', note: 'There is no client named Zelda Fitzgerald.' }, required_cases: [] },
   { id: 'n05', category: 'unanswerable', turns: ["What's the funding amount for case HRF-2024-0999?"],
     expect: { type: 'unanswerable', note: 'There is no case HRF-2024-0999.' }, required_cases: [] },
+];
+
+// ---------- document-only set ----------
+// Facts that exist ONLY in the documents (prognosis reports, treatment notes,
+// legal memos), or that need the injury text read for meaning ("neck" vs
+// "cervical"). None of these can be answered from a structured record field,
+// so they test the search_documents path (pgvector) and its citations.
+// Added after the main set; run with: node evals/run.js --set docs
+const docText = (c, type) => c.documents.filter((d) => !type || d.doc_type === type).map((d) => d.text).join(' ');
+const prognosisMonths = (c) => { const m = docText(c, 'prognosis').match(/estimated (\d+) months/); return m ? Number(m[1]) : null; };
+const withPrognosis = where((c) => prognosisMonths(c) != null);
+const minMonths = Math.min(...withPrognosis.map(prognosisMonths));
+const recordsRequested = where((c) => docText(c, 'legal_funding').includes('requested updated medical records'));
+const cantWork = where((c) => docText(c, 'prognosis').includes('unable to return to work'));
+const overYear = withPrognosis.filter((c) => prognosisMonths(c) > 12);
+const shortest = withPrognosis.filter((c) => prognosisMonths(c) === minMonths);
+const robinson = byName('David Robinson');
+const thompson = byName('Daniel Thompson');
+const conservative = where((c) => docText(c, 'treatment').includes('pain management'));
+const injury = (re) => where((c) => re.test(c.injury_description));
+const head = injury(/head|brain|concussion/i);
+const neck = injury(/cervical|whiplash/i);
+const lung = injury(/respiratory|lung/i);
+const knee = injury(/knee|ACL/i);
+const forearm = injury(/forearm/i);
+const injuryEvidence = (c) => [c.injury_description];
+
+export const DOC_QUESTIONS = [
+  { id: 'd01', category: 'document', turns: ['In which cases has counsel asked for updated medical records?'],
+    expect: { type: 'set', ids: ids(recordsRequested) }, required_cases: ids(recordsRequested), evidence: () => ['requested updated medical records'] },
+  { id: 'd02', category: 'document', turns: ['Which clients are still too injured to go back to their jobs?'],
+    expect: { type: 'set', ids: ids(cantWork) }, required_cases: ids(cantWork), evidence: () => ['unable to return to work'] },
+  { id: 'd03', category: 'document', turns: [`How many months of treatment is ${robinson.client_name} expected to need?`],
+    expect: value([`\\b${prognosisMonths(robinson)}\\s+months\\b`]), required_cases: [robinson.case_id], evidence: (c) => [`estimated ${prognosisMonths(c)} months`] },
+  { id: 'd04', category: 'document', turns: ['Which clients are expected to need more than a year of ongoing treatment?'],
+    expect: { type: 'set', ids: ids(overYear) }, required_cases: ids(overYear), evidence: (c) => [`estimated ${prognosisMonths(c)} months`] },
+  { id: 'd05', category: 'document', turns: ['According to the prognosis reports, who has the shortest expected recovery?'],
+    expect: { type: 'number_and_set', values: [minMonths], ids: ids(shortest) }, required_cases: ids(shortest), evidence: (c) => [`estimated ${prognosisMonths(c)} months`] },
+  { id: 'd06', category: 'document', turns: [`What does ${martinez.client_name}'s prognosis say about her ability to work?`],
+    expect: value(["(unable|not been able|hasn't been able|can't|cannot|has not returned|hasn't returned)[^.]{0,40}\\bwork"]),
+    required_cases: [martinez.case_id], evidence: () => ['unable to return to work'] },
+  { id: 'd07', category: 'document', turns: [`What treatment is ${thompson.client_name} getting while he waits for surgery?`],
+    expect: value(['conservative']), required_cases: [thompson.case_id], evidence: () => ['conservative treatment while awaiting'] },
+  { id: 'd08', category: 'document', turns: ['Which clients hurt their head?'],
+    expect: { type: 'set', ids: ids(head) }, required_cases: ids(head), evidence: injuryEvidence },
+  { id: 'd09', category: 'document', turns: ['Which clients have neck injuries?'],
+    expect: { type: 'set', ids: ids(neck) }, required_cases: ids(neck), evidence: injuryEvidence },
+  { id: 'd10', category: 'document', turns: ['Who has breathing or lung problems from their accident?'],
+    expect: { type: 'set', ids: ids(lung) }, required_cases: ids(lung), evidence: injuryEvidence },
+  { id: 'd11', category: 'document', turns: ['Which clients injured a knee?'],
+    expect: { type: 'set', ids: ids(knee) }, required_cases: ids(knee), evidence: injuryEvidence },
+  { id: 'd12', category: 'document', turns: ['Which clients have forearm injuries?'],
+    expect: { type: 'set', ids: ids(forearm) }, required_cases: ids(forearm), evidence: injuryEvidence },
+  { id: 'd13', category: 'document', turns: ['Which clients are being treated with pain management instead of surgery?'],
+    expect: { type: 'set', ids: ids(conservative) }, required_cases: ids(conservative), evidence: () => ['pain management', 'not required'] },
 ];
 
 function CASES_STATUS_REJECT(status) {
