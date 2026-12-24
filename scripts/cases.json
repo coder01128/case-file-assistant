@@ -1,0 +1,890 @@
+[
+  {
+    "accident_date": "2023-06-28",
+    "case_id": "HRF-2024-0042",
+    "client_name": "Maria Martinez",
+    "accident_type": "car accident",
+    "injury_description": "cervical herniated disc at C5-C6 with radiculopathy",
+    "treating_doctor": "Dr. Raymond Chen",
+    "medical_facility": "St. Mary's Medical Center",
+    "surgery_status": "completed",
+    "law_firm": "Henderson & Associates",
+    "funding_amount": 25000,
+    "funding_status": "approved",
+    "case_status": "active",
+    "detail_level": "full",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On June 28, 2023, Maria Martinez was involved in a car accident incident. The client sustained cervical herniated disc at C5-C6 with radiculopathy. Following the incident, Maria Martinez was transported to St. Mary's Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Maria Martinez underwent surgery performed by Dr. Raymond Chen at St. Mary's Medical Center. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "The Maria Martinez case is being handled by Henderson & Associates. Current case status is active. A funding application of $25,000 has been submitted, with the current funding status listed as approved. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+      },
+      {
+        "doc_type": "prognosis",
+        "text": "Dr. Raymond Chen has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline. The prognosis indicates that Maria Martinez will require ongoing medical treatment for an estimated 6 months. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+      }
+    ],
+    "narrative": "On June 28, 2023, Maria Martinez was involved in a car accident incident. The client sustained cervical herniated disc at C5-C6 with radiculopathy. Following the incident, Maria Martinez was transported to St. Mary's Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nMaria Martinez underwent surgery performed by Dr. Raymond Chen at St. Mary's Medical Center. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy.\n\nThe Maria Martinez case is being handled by Henderson & Associates. Current case status is active. A funding application of $25,000 has been submitted, with the current funding status listed as approved. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs.\n\nDr. Raymond Chen has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline. The prognosis indicates that Maria Martinez will require ongoing medical treatment for an estimated 6 months. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+  },
+  {
+    "accident_date": "2024-05-28",
+    "case_id": "HRF-2024-0015",
+    "client_name": "James Johnson",
+    "accident_type": "workplace injury",
+    "injury_description": "herniated disc at L4-L5 from heavy lifting",
+    "treating_doctor": "Dr. Priya Sharma",
+    "medical_facility": "Metro Orthopedic Institute",
+    "surgery_status": "scheduled",
+    "law_firm": "Morgan Legal Group",
+    "funding_amount": 15000,
+    "funding_status": "pending",
+    "case_status": "active",
+    "detail_level": "full",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On May 28, 2024, James Johnson was involved in a workplace injury incident. The client sustained herniated disc at L4-L5 from heavy lifting. Following the incident, James Johnson was transported to Metro Orthopedic Institute for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Surgery for James Johnson has been scheduled with Dr. Priya Sharma at Metro Orthopedic Institute. The client is currently undergoing conservative treatment while awaiting the surgical date. Pre-operative assessments have been completed."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "The James Johnson case is being handled by Morgan Legal Group. Current case status is active. A funding application of $15,000 has been submitted, with the current funding status listed as pending. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+      },
+      {
+        "doc_type": "prognosis",
+        "text": "Dr. Priya Sharma has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline. The prognosis indicates that James Johnson will require ongoing medical treatment for an estimated 10 months. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+      }
+    ],
+    "narrative": "On May 28, 2024, James Johnson was involved in a workplace injury incident. The client sustained herniated disc at L4-L5 from heavy lifting. Following the incident, James Johnson was transported to Metro Orthopedic Institute for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nSurgery for James Johnson has been scheduled with Dr. Priya Sharma at Metro Orthopedic Institute. The client is currently undergoing conservative treatment while awaiting the surgical date. Pre-operative assessments have been completed.\n\nThe James Johnson case is being handled by Morgan Legal Group. Current case status is active. A funding application of $15,000 has been submitted, with the current funding status listed as pending. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs.\n\nDr. Priya Sharma has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline. The prognosis indicates that James Johnson will require ongoing medical treatment for an estimated 10 months. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+  },
+  {
+    "accident_date": "2024-07-17",
+    "case_id": "HRF-2024-0019",
+    "client_name": "Robert Williams",
+    "accident_type": "truck accident",
+    "injury_description": "crushed femur with compartment syndrome",
+    "treating_doctor": "Dr. Marcus Webb",
+    "medical_facility": "Valley Trauma Center",
+    "surgery_status": "completed",
+    "law_firm": "Rivera & Partners",
+    "funding_amount": 50000,
+    "funding_status": "disbursed",
+    "case_status": "in litigation",
+    "detail_level": "minimal",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On July 17, 2024, Robert Williams was involved in a truck accident incident. The client sustained crushed femur with compartment syndrome. Following the incident, Robert Williams was transported to Valley Trauma Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Robert Williams underwent surgery performed by Dr. Marcus Webb at Valley Trauma Center. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+      }
+    ],
+    "narrative": "On July 17, 2024, Robert Williams was involved in a truck accident incident. The client sustained crushed femur with compartment syndrome. Following the incident, Robert Williams was transported to Valley Trauma Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nRobert Williams underwent surgery performed by Dr. Marcus Webb at Valley Trauma Center. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+  },
+  {
+    "accident_date": "2023-06-14",
+    "case_id": "HRF-2024-0028",
+    "client_name": "David Robinson",
+    "accident_type": "slip and fall",
+    "injury_description": "fractured right hip requiring surgical repair",
+    "treating_doctor": "Dr. Alicia Fernandez",
+    "medical_facility": "Suncoast Rehabilitation Center",
+    "surgery_status": "completed",
+    "law_firm": "Henderson & Associates",
+    "funding_amount": 35000,
+    "funding_status": "disbursed",
+    "case_status": "settled",
+    "detail_level": "full",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On June 14, 2023, David Robinson was involved in a slip and fall incident. The client sustained fractured right hip requiring surgical repair. Following the incident, David Robinson was transported to Suncoast Rehabilitation Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "David Robinson underwent surgery performed by Dr. Alicia Fernandez at Suncoast Rehabilitation Center. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "The David Robinson case is being handled by Henderson & Associates. Current case status is settled. A funding application of $35,000 has been submitted, with the current funding status listed as disbursed. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+      },
+      {
+        "doc_type": "prognosis",
+        "text": "Dr. Alicia Fernandez has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline. The prognosis indicates that David Robinson will require ongoing medical treatment for an estimated 23 months. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+      }
+    ],
+    "narrative": "On June 14, 2023, David Robinson was involved in a slip and fall incident. The client sustained fractured right hip requiring surgical repair. Following the incident, David Robinson was transported to Suncoast Rehabilitation Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nDavid Robinson underwent surgery performed by Dr. Alicia Fernandez at Suncoast Rehabilitation Center. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy.\n\nThe David Robinson case is being handled by Henderson & Associates. Current case status is settled. A funding application of $35,000 has been submitted, with the current funding status listed as disbursed. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs.\n\nDr. Alicia Fernandez has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline. The prognosis indicates that David Robinson will require ongoing medical treatment for an estimated 23 months. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+  },
+  {
+    "accident_date": "2023-04-04",
+    "case_id": "HRF-2024-0036",
+    "client_name": "Sarah Nguyen",
+    "accident_type": "premises liability",
+    "injury_description": "head trauma from falling ceiling fixture",
+    "treating_doctor": "Dr. Natalie Cross",
+    "medical_facility": "Riverside General Hospital",
+    "surgery_status": "not required",
+    "law_firm": "Henderson & Associates",
+    "funding_amount": 10000,
+    "funding_status": "approved",
+    "case_status": "in litigation",
+    "detail_level": "partial",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On April 4, 2023, Sarah Nguyen was involved in a premises liability incident. The client sustained head trauma from falling ceiling fixture. Following the incident, Sarah Nguyen was transported to Riverside General Hospital for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Dr. Natalie Cross at Riverside General Hospital determined that surgical intervention is not required for Sarah Nguyen at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "Henderson & Associates represents Sarah Nguyen in this matter. The case is currently in litigation. Counsel has requested updated medical records before the next review."
+      }
+    ],
+    "narrative": "On April 4, 2023, Sarah Nguyen was involved in a premises liability incident. The client sustained head trauma from falling ceiling fixture. Following the incident, Sarah Nguyen was transported to Riverside General Hospital for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nDr. Natalie Cross at Riverside General Hospital determined that surgical intervention is not required for Sarah Nguyen at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments.\n\nHenderson & Associates represents Sarah Nguyen in this matter. The case is currently in litigation. Counsel has requested updated medical records before the next review."
+  },
+  {
+    "accident_date": "2024-04-13",
+    "case_id": "HRF-2024-0050",
+    "client_name": "Susan Brown",
+    "accident_type": "car accident",
+    "injury_description": "traumatic brain injury with post-concussion syndrome",
+    "treating_doctor": "Dr. Natalie Cross",
+    "medical_facility": "Valley Trauma Center",
+    "surgery_status": "completed",
+    "law_firm": "Blackwell Law Firm",
+    "funding_amount": 15000,
+    "funding_status": "approved",
+    "case_status": "active",
+    "detail_level": "full",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On April 13, 2024, Susan Brown was involved in a car accident incident. The client sustained traumatic brain injury with post-concussion syndrome. Following the incident, Susan Brown was transported to Valley Trauma Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Susan Brown underwent surgery performed by Dr. Natalie Cross at Valley Trauma Center. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "The Susan Brown case is being handled by Blackwell Law Firm. Current case status is active. A funding application of $15,000 has been submitted, with the current funding status listed as approved. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+      }
+    ],
+    "narrative": "On April 13, 2024, Susan Brown was involved in a car accident incident. The client sustained traumatic brain injury with post-concussion syndrome. Following the incident, Susan Brown was transported to Valley Trauma Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nSusan Brown underwent surgery performed by Dr. Natalie Cross at Valley Trauma Center. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy.\n\nThe Susan Brown case is being handled by Blackwell Law Firm. Current case status is active. A funding application of $15,000 has been submitted, with the current funding status listed as approved. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+  },
+  {
+    "accident_date": "2023-09-07",
+    "case_id": "HRF-2024-0051",
+    "client_name": "Karen Perez",
+    "accident_type": "car accident",
+    "injury_description": "lumbar fracture at L3 with chronic pain syndrome",
+    "treating_doctor": "Dr. Raymond Chen",
+    "medical_facility": "St. Mary's Medical Center",
+    "surgery_status": "not required",
+    "law_firm": "Summit Legal Services",
+    "funding_amount": 10000,
+    "funding_status": "disbursed",
+    "case_status": "active",
+    "detail_level": "full",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On September 7, 2023, Karen Perez was involved in a car accident incident. The client sustained lumbar fracture at L3 with chronic pain syndrome. Following the incident, Karen Perez was transported to St. Mary's Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Dr. Raymond Chen at St. Mary's Medical Center determined that surgical intervention is not required for Karen Perez at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "The Karen Perez case is being handled by Summit Legal Services. Current case status is active. A funding application of $10,000 has been submitted, with the current funding status listed as disbursed. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+      },
+      {
+        "doc_type": "prognosis",
+        "text": "Dr. Raymond Chen has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline. The prognosis indicates that Karen Perez will require ongoing medical treatment for an estimated 10 months. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+      }
+    ],
+    "narrative": "On September 7, 2023, Karen Perez was involved in a car accident incident. The client sustained lumbar fracture at L3 with chronic pain syndrome. Following the incident, Karen Perez was transported to St. Mary's Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nDr. Raymond Chen at St. Mary's Medical Center determined that surgical intervention is not required for Karen Perez at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments.\n\nThe Karen Perez case is being handled by Summit Legal Services. Current case status is active. A funding application of $10,000 has been submitted, with the current funding status listed as disbursed. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs.\n\nDr. Raymond Chen has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline. The prognosis indicates that Karen Perez will require ongoing medical treatment for an estimated 10 months. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+  },
+  {
+    "accident_date": "2024-11-28",
+    "case_id": "HRF-2024-0052",
+    "client_name": "Sandra Scott",
+    "accident_type": "car accident",
+    "injury_description": "cervical herniated disc at C5-C6 with radiculopathy",
+    "treating_doctor": "Dr. Catherine Okafor",
+    "medical_facility": "Riverside General Hospital",
+    "surgery_status": "completed",
+    "law_firm": "Garrison & Cole",
+    "funding_amount": 5000,
+    "funding_status": "approved",
+    "case_status": "active",
+    "detail_level": "minimal",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On November 28, 2024, Sandra Scott was involved in a car accident incident. The client sustained cervical herniated disc at C5-C6 with radiculopathy. Following the incident, Sandra Scott was transported to Riverside General Hospital for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Sandra Scott underwent surgery performed by Dr. Catherine Okafor at Riverside General Hospital. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+      }
+    ],
+    "narrative": "On November 28, 2024, Sandra Scott was involved in a car accident incident. The client sustained cervical herniated disc at C5-C6 with radiculopathy. Following the incident, Sandra Scott was transported to Riverside General Hospital for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nSandra Scott underwent surgery performed by Dr. Catherine Okafor at Riverside General Hospital. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+  },
+  {
+    "accident_date": "2024-08-02",
+    "case_id": "HRF-2024-0053",
+    "client_name": "Michael Nguyen",
+    "accident_type": "car accident",
+    "injury_description": "whiplash with cervical strain and thoracic spine compression",
+    "treating_doctor": "Dr. Natalie Cross",
+    "medical_facility": "Northside Community Hospital",
+    "surgery_status": "completed",
+    "law_firm": "Garrison & Cole",
+    "funding_amount": 75000,
+    "funding_status": "disbursed",
+    "case_status": "active",
+    "detail_level": "full",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On August 2, 2024, Michael Nguyen was involved in a car accident incident. The client sustained whiplash with cervical strain and thoracic spine compression. Following the incident, Michael Nguyen was transported to Northside Community Hospital for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Michael Nguyen underwent surgery performed by Dr. Natalie Cross at Northside Community Hospital. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "The Michael Nguyen case is being handled by Garrison & Cole. Current case status is active. A funding application of $75,000 has been submitted, with the current funding status listed as disbursed. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+      }
+    ],
+    "narrative": "On August 2, 2024, Michael Nguyen was involved in a car accident incident. The client sustained whiplash with cervical strain and thoracic spine compression. Following the incident, Michael Nguyen was transported to Northside Community Hospital for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nMichael Nguyen underwent surgery performed by Dr. Natalie Cross at Northside Community Hospital. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy.\n\nThe Michael Nguyen case is being handled by Garrison & Cole. Current case status is active. A funding application of $75,000 has been submitted, with the current funding status listed as disbursed. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+  },
+  {
+    "accident_date": "2023-06-17",
+    "case_id": "HRF-2024-0069",
+    "client_name": "Robert Jackson",
+    "accident_type": "premises liability",
+    "injury_description": "fractured vertebrae from structural collapse",
+    "treating_doctor": "Dr. Priya Sharma",
+    "medical_facility": "St. Mary's Medical Center",
+    "surgery_status": "not required",
+    "law_firm": "Morgan Legal Group",
+    "funding_amount": 25000,
+    "funding_status": "approved",
+    "case_status": "in litigation",
+    "detail_level": "full",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On June 17, 2023, Robert Jackson was involved in a premises liability incident. The client sustained fractured vertebrae from structural collapse. Following the incident, Robert Jackson was transported to St. Mary's Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Dr. Priya Sharma at St. Mary's Medical Center determined that surgical intervention is not required for Robert Jackson at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "The Robert Jackson case is being handled by Morgan Legal Group. Current case status is in litigation. A funding application of $25,000 has been submitted, with the current funding status listed as approved. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+      }
+    ],
+    "narrative": "On June 17, 2023, Robert Jackson was involved in a premises liability incident. The client sustained fractured vertebrae from structural collapse. Following the incident, Robert Jackson was transported to St. Mary's Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nDr. Priya Sharma at St. Mary's Medical Center determined that surgical intervention is not required for Robert Jackson at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments.\n\nThe Robert Jackson case is being handled by Morgan Legal Group. Current case status is in litigation. A funding application of $25,000 has been submitted, with the current funding status listed as approved. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+  },
+  {
+    "accident_date": "2023-05-10",
+    "case_id": "HRF-2024-0070",
+    "client_name": "Daniel Thompson",
+    "accident_type": "slip and fall",
+    "injury_description": "compression fracture of T12 vertebra",
+    "treating_doctor": "Dr. Natalie Cross",
+    "medical_facility": "Suncoast Rehabilitation Center",
+    "surgery_status": "scheduled",
+    "law_firm": "Garrison & Cole",
+    "funding_amount": 2500,
+    "funding_status": "disbursed",
+    "case_status": "active",
+    "detail_level": "minimal",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On May 10, 2023, Daniel Thompson was involved in a slip and fall incident. The client sustained compression fracture of T12 vertebra. Following the incident, Daniel Thompson was transported to Suncoast Rehabilitation Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Surgery for Daniel Thompson has been scheduled with Dr. Natalie Cross at Suncoast Rehabilitation Center. The client is currently undergoing conservative treatment while awaiting the surgical date. Pre-operative assessments have been completed."
+      }
+    ],
+    "narrative": "On May 10, 2023, Daniel Thompson was involved in a slip and fall incident. The client sustained compression fracture of T12 vertebra. Following the incident, Daniel Thompson was transported to Suncoast Rehabilitation Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nSurgery for Daniel Thompson has been scheduled with Dr. Natalie Cross at Suncoast Rehabilitation Center. The client is currently undergoing conservative treatment while awaiting the surgical date. Pre-operative assessments have been completed."
+  },
+  {
+    "accident_date": "2024-11-01",
+    "case_id": "HRF-2024-0071",
+    "client_name": "Ashley Robinson",
+    "accident_type": "dog bite",
+    "injury_description": "infected bite wound on left thigh",
+    "treating_doctor": "Dr. Catherine Okafor",
+    "medical_facility": "Valley Trauma Center",
+    "surgery_status": "scheduled",
+    "law_firm": "Whitfield Injury Law",
+    "funding_amount": 5000,
+    "funding_status": "approved",
+    "case_status": "in litigation",
+    "detail_level": "full",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On November 1, 2024, Ashley Robinson was involved in a dog bite incident. The client sustained infected bite wound on left thigh. Following the incident, Ashley Robinson was transported to Valley Trauma Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Surgery for Ashley Robinson has been scheduled with Dr. Catherine Okafor at Valley Trauma Center. The client is currently undergoing conservative treatment while awaiting the surgical date. Pre-operative assessments have been completed."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "The Ashley Robinson case is being handled by Whitfield Injury Law. Current case status is in litigation. A funding application of $5,000 has been submitted, with the current funding status listed as approved. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+      }
+    ],
+    "narrative": "On November 1, 2024, Ashley Robinson was involved in a dog bite incident. The client sustained infected bite wound on left thigh. Following the incident, Ashley Robinson was transported to Valley Trauma Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nSurgery for Ashley Robinson has been scheduled with Dr. Catherine Okafor at Valley Trauma Center. The client is currently undergoing conservative treatment while awaiting the surgical date. Pre-operative assessments have been completed.\n\nThe Ashley Robinson case is being handled by Whitfield Injury Law. Current case status is in litigation. A funding application of $5,000 has been submitted, with the current funding status listed as approved. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+  },
+  {
+    "accident_date": "2024-07-20",
+    "case_id": "HRF-2024-0072",
+    "client_name": "Daniel Martin",
+    "accident_type": "pedestrian",
+    "injury_description": "multiple rib fractures and collapsed lung",
+    "treating_doctor": "Dr. Steven Reeves",
+    "medical_facility": "St. Mary's Medical Center",
+    "surgery_status": "not required",
+    "law_firm": "Whitfield Injury Law",
+    "funding_amount": 75000,
+    "funding_status": "approved",
+    "case_status": "active",
+    "detail_level": "full",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On July 20, 2024, Daniel Martin was involved in a pedestrian incident. The client sustained multiple rib fractures and collapsed lung. Following the incident, Daniel Martin was transported to St. Mary's Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Dr. Steven Reeves at St. Mary's Medical Center determined that surgical intervention is not required for Daniel Martin at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "The Daniel Martin case is being handled by Whitfield Injury Law. Current case status is active. A funding application of $75,000 has been submitted, with the current funding status listed as approved. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+      },
+      {
+        "doc_type": "prognosis",
+        "text": "Dr. Steven Reeves has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline. The prognosis indicates that Daniel Martin will require ongoing medical treatment for an estimated 21 months. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+      }
+    ],
+    "narrative": "On July 20, 2024, Daniel Martin was involved in a pedestrian incident. The client sustained multiple rib fractures and collapsed lung. Following the incident, Daniel Martin was transported to St. Mary's Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nDr. Steven Reeves at St. Mary's Medical Center determined that surgical intervention is not required for Daniel Martin at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments.\n\nThe Daniel Martin case is being handled by Whitfield Injury Law. Current case status is active. A funding application of $75,000 has been submitted, with the current funding status listed as approved. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs.\n\nDr. Steven Reeves has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline. The prognosis indicates that Daniel Martin will require ongoing medical treatment for an estimated 21 months. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+  },
+  {
+    "accident_date": "2023-07-21",
+    "case_id": "HRF-2024-0073",
+    "client_name": "Kevin Rodriguez",
+    "accident_type": "premises liability",
+    "injury_description": "chemical inhalation causing respiratory damage",
+    "treating_doctor": "Dr. Steven Reeves",
+    "medical_facility": "Metro Orthopedic Institute",
+    "surgery_status": "scheduled",
+    "law_firm": "Henderson & Associates",
+    "funding_amount": 2500,
+    "funding_status": "disbursed",
+    "case_status": "in litigation",
+    "detail_level": "minimal",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On July 21, 2023, Kevin Rodriguez was involved in a premises liability incident. The client sustained chemical inhalation causing respiratory damage. Following the incident, Kevin Rodriguez was transported to Metro Orthopedic Institute for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Surgery for Kevin Rodriguez has been scheduled with Dr. Steven Reeves at Metro Orthopedic Institute. The client is currently undergoing conservative treatment while awaiting the surgical date. Pre-operative assessments have been completed."
+      }
+    ],
+    "narrative": "On July 21, 2023, Kevin Rodriguez was involved in a premises liability incident. The client sustained chemical inhalation causing respiratory damage. Following the incident, Kevin Rodriguez was transported to Metro Orthopedic Institute for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nSurgery for Kevin Rodriguez has been scheduled with Dr. Steven Reeves at Metro Orthopedic Institute. The client is currently undergoing conservative treatment while awaiting the surgical date. Pre-operative assessments have been completed."
+  },
+  {
+    "accident_date": "2023-07-07",
+    "case_id": "HRF-2024-0074",
+    "client_name": "Patricia Moore",
+    "accident_type": "dog bite",
+    "injury_description": "infected bite wound on left thigh",
+    "treating_doctor": "Dr. Marcus Webb",
+    "medical_facility": "Lakewood Regional Medical Center",
+    "surgery_status": "completed",
+    "law_firm": "Garrison & Cole",
+    "funding_amount": 75000,
+    "funding_status": "approved",
+    "case_status": "settled",
+    "detail_level": "minimal",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On July 7, 2023, Patricia Moore was involved in a dog bite incident. The client sustained infected bite wound on left thigh. Following the incident, Patricia Moore was transported to Lakewood Regional Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Patricia Moore underwent surgery performed by Dr. Marcus Webb at Lakewood Regional Medical Center. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+      }
+    ],
+    "narrative": "On July 7, 2023, Patricia Moore was involved in a dog bite incident. The client sustained infected bite wound on left thigh. Following the incident, Patricia Moore was transported to Lakewood Regional Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nPatricia Moore underwent surgery performed by Dr. Marcus Webb at Lakewood Regional Medical Center. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+  },
+  {
+    "accident_date": "2024-08-01",
+    "case_id": "HRF-2024-0075",
+    "client_name": "Margaret Scott",
+    "accident_type": "truck accident",
+    "injury_description": "traumatic amputation of left lower leg",
+    "treating_doctor": "Dr. Howard Kim",
+    "medical_facility": "St. Mary's Medical Center",
+    "surgery_status": "scheduled",
+    "law_firm": "Morgan Legal Group",
+    "funding_amount": 20000,
+    "funding_status": "pending",
+    "case_status": "active",
+    "detail_level": "minimal",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On August 1, 2024, Margaret Scott was involved in a truck accident incident. The client sustained traumatic amputation of left lower leg. Following the incident, Margaret Scott was transported to St. Mary's Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Surgery for Margaret Scott has been scheduled with Dr. Howard Kim at St. Mary's Medical Center. The client is currently undergoing conservative treatment while awaiting the surgical date. Pre-operative assessments have been completed."
+      }
+    ],
+    "narrative": "On August 1, 2024, Margaret Scott was involved in a truck accident incident. The client sustained traumatic amputation of left lower leg. Following the incident, Margaret Scott was transported to St. Mary's Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nSurgery for Margaret Scott has been scheduled with Dr. Howard Kim at St. Mary's Medical Center. The client is currently undergoing conservative treatment while awaiting the surgical date. Pre-operative assessments have been completed."
+  },
+  {
+    "accident_date": "2023-11-05",
+    "case_id": "HRF-2024-0076",
+    "client_name": "Barbara King",
+    "accident_type": "medical malpractice",
+    "injury_description": "delayed diagnosis of spinal compression",
+    "treating_doctor": "Dr. Alicia Fernandez",
+    "medical_facility": "Metro Orthopedic Institute",
+    "surgery_status": "completed",
+    "law_firm": "Morgan Legal Group",
+    "funding_amount": 75000,
+    "funding_status": "pending",
+    "case_status": "in litigation",
+    "detail_level": "full",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On November 5, 2023, Barbara King was involved in a medical malpractice incident. The client sustained delayed diagnosis of spinal compression. Following the incident, Barbara King was transported to Metro Orthopedic Institute for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Barbara King underwent surgery performed by Dr. Alicia Fernandez at Metro Orthopedic Institute. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "The Barbara King case is being handled by Morgan Legal Group. Current case status is in litigation. A funding application of $75,000 has been submitted, with the current funding status listed as pending. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+      }
+    ],
+    "narrative": "On November 5, 2023, Barbara King was involved in a medical malpractice incident. The client sustained delayed diagnosis of spinal compression. Following the incident, Barbara King was transported to Metro Orthopedic Institute for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nBarbara King underwent surgery performed by Dr. Alicia Fernandez at Metro Orthopedic Institute. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy.\n\nThe Barbara King case is being handled by Morgan Legal Group. Current case status is in litigation. A funding application of $75,000 has been submitted, with the current funding status listed as pending. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+  },
+  {
+    "accident_date": "2023-01-16",
+    "case_id": "HRF-2024-0077",
+    "client_name": "Lisa Davis",
+    "accident_type": "medical malpractice",
+    "injury_description": "delayed diagnosis of spinal compression",
+    "treating_doctor": "Dr. Marcus Webb",
+    "medical_facility": "Pinnacle Spine & Joint Clinic",
+    "surgery_status": "completed",
+    "law_firm": "Garrison & Cole",
+    "funding_amount": 7500,
+    "funding_status": "disbursed",
+    "case_status": "settled",
+    "detail_level": "full",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On January 16, 2023, Lisa Davis was involved in a medical malpractice incident. The client sustained delayed diagnosis of spinal compression. Following the incident, Lisa Davis was transported to Pinnacle Spine & Joint Clinic for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Lisa Davis underwent surgery performed by Dr. Marcus Webb at Pinnacle Spine & Joint Clinic. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "The Lisa Davis case is being handled by Garrison & Cole. Current case status is settled. A funding application of $7,500 has been submitted, with the current funding status listed as disbursed. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+      },
+      {
+        "doc_type": "prognosis",
+        "text": "Dr. Marcus Webb has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline. The prognosis indicates that Lisa Davis will require ongoing medical treatment for an estimated 11 months. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+      }
+    ],
+    "narrative": "On January 16, 2023, Lisa Davis was involved in a medical malpractice incident. The client sustained delayed diagnosis of spinal compression. Following the incident, Lisa Davis was transported to Pinnacle Spine & Joint Clinic for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nLisa Davis underwent surgery performed by Dr. Marcus Webb at Pinnacle Spine & Joint Clinic. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy.\n\nThe Lisa Davis case is being handled by Garrison & Cole. Current case status is settled. A funding application of $7,500 has been submitted, with the current funding status listed as disbursed. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs.\n\nDr. Marcus Webb has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline. The prognosis indicates that Lisa Davis will require ongoing medical treatment for an estimated 11 months. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+  },
+  {
+    "accident_date": "2023-03-26",
+    "case_id": "HRF-2024-0078",
+    "client_name": "Susan Allen",
+    "accident_type": "premises liability",
+    "injury_description": "chemical inhalation causing respiratory damage",
+    "treating_doctor": "Dr. Natalie Cross",
+    "medical_facility": "Northside Community Hospital",
+    "surgery_status": "completed",
+    "law_firm": "Henderson & Associates",
+    "funding_amount": 35000,
+    "funding_status": "disbursed",
+    "case_status": "in litigation",
+    "detail_level": "partial",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On March 26, 2023, Susan Allen was involved in a premises liability incident. The client sustained chemical inhalation causing respiratory damage. Following the incident, Susan Allen was transported to Northside Community Hospital for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Susan Allen underwent surgery performed by Dr. Natalie Cross at Northside Community Hospital. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "Henderson & Associates represents Susan Allen in this matter. The case is currently in litigation. Counsel has requested updated medical records before the next review."
+      }
+    ],
+    "narrative": "On March 26, 2023, Susan Allen was involved in a premises liability incident. The client sustained chemical inhalation causing respiratory damage. Following the incident, Susan Allen was transported to Northside Community Hospital for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nSusan Allen underwent surgery performed by Dr. Natalie Cross at Northside Community Hospital. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy.\n\nHenderson & Associates represents Susan Allen in this matter. The case is currently in litigation. Counsel has requested updated medical records before the next review."
+  },
+  {
+    "accident_date": "2023-02-02",
+    "case_id": "HRF-2024-0079",
+    "client_name": "Jennifer Rodriguez",
+    "accident_type": "truck accident",
+    "injury_description": "cervical disc herniation at C4-C5 and C5-C6",
+    "treating_doctor": "Dr. Howard Kim",
+    "medical_facility": "Pacific Coast Medical Group",
+    "surgery_status": "not required",
+    "law_firm": "Morgan Legal Group",
+    "funding_amount": 50000,
+    "funding_status": "approved",
+    "case_status": "settled",
+    "detail_level": "minimal",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On February 2, 2023, Jennifer Rodriguez was involved in a truck accident incident. The client sustained cervical disc herniation at C4-C5 and C5-C6. Following the incident, Jennifer Rodriguez was transported to Pacific Coast Medical Group for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Dr. Howard Kim at Pacific Coast Medical Group determined that surgical intervention is not required for Jennifer Rodriguez at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments."
+      }
+    ],
+    "narrative": "On February 2, 2023, Jennifer Rodriguez was involved in a truck accident incident. The client sustained cervical disc herniation at C4-C5 and C5-C6. Following the incident, Jennifer Rodriguez was transported to Pacific Coast Medical Group for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nDr. Howard Kim at Pacific Coast Medical Group determined that surgical intervention is not required for Jennifer Rodriguez at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments."
+  },
+  {
+    "accident_date": "2024-04-07",
+    "case_id": "HRF-2024-0080",
+    "client_name": "Kevin Brown",
+    "accident_type": "motorcycle",
+    "injury_description": "road rash with skin grafting required on right leg",
+    "treating_doctor": "Dr. Priya Sharma",
+    "medical_facility": "Suncoast Rehabilitation Center",
+    "surgery_status": "not required",
+    "law_firm": "Blackwell Law Firm",
+    "funding_amount": 35000,
+    "funding_status": "pending",
+    "case_status": "settled",
+    "detail_level": "partial",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On April 7, 2024, Kevin Brown was involved in a motorcycle incident. The client sustained road rash with skin grafting required on right leg. Following the incident, Kevin Brown was transported to Suncoast Rehabilitation Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Dr. Priya Sharma at Suncoast Rehabilitation Center determined that surgical intervention is not required for Kevin Brown at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "Blackwell Law Firm represents Kevin Brown in this matter. The case is currently settled. Counsel has requested updated medical records before the next review."
+      }
+    ],
+    "narrative": "On April 7, 2024, Kevin Brown was involved in a motorcycle incident. The client sustained road rash with skin grafting required on right leg. Following the incident, Kevin Brown was transported to Suncoast Rehabilitation Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nDr. Priya Sharma at Suncoast Rehabilitation Center determined that surgical intervention is not required for Kevin Brown at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments.\n\nBlackwell Law Firm represents Kevin Brown in this matter. The case is currently settled. Counsel has requested updated medical records before the next review."
+  },
+  {
+    "accident_date": "2024-01-18",
+    "case_id": "HRF-2024-0081",
+    "client_name": "Mark Jones",
+    "accident_type": "dog bite",
+    "injury_description": "deep lacerations to right forearm requiring reconstructive surgery",
+    "treating_doctor": "Dr. Jonathan Blake",
+    "medical_facility": "St. Mary's Medical Center",
+    "surgery_status": "scheduled",
+    "law_firm": "Blackwell Law Firm",
+    "funding_amount": 10000,
+    "funding_status": "approved",
+    "case_status": "in litigation",
+    "detail_level": "full",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On January 18, 2024, Mark Jones was involved in a dog bite incident. The client sustained deep lacerations to right forearm requiring reconstructive surgery. Following the incident, Mark Jones was transported to St. Mary's Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Surgery for Mark Jones has been scheduled with Dr. Jonathan Blake at St. Mary's Medical Center. The client is currently undergoing conservative treatment while awaiting the surgical date. Pre-operative assessments have been completed."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "The Mark Jones case is being handled by Blackwell Law Firm. Current case status is in litigation. A funding application of $10,000 has been submitted, with the current funding status listed as approved. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+      }
+    ],
+    "narrative": "On January 18, 2024, Mark Jones was involved in a dog bite incident. The client sustained deep lacerations to right forearm requiring reconstructive surgery. Following the incident, Mark Jones was transported to St. Mary's Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nSurgery for Mark Jones has been scheduled with Dr. Jonathan Blake at St. Mary's Medical Center. The client is currently undergoing conservative treatment while awaiting the surgical date. Pre-operative assessments have been completed.\n\nThe Mark Jones case is being handled by Blackwell Law Firm. Current case status is in litigation. A funding application of $10,000 has been submitted, with the current funding status listed as approved. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+  },
+  {
+    "accident_date": "2024-08-02",
+    "case_id": "HRF-2024-0082",
+    "client_name": "Susan Wright",
+    "accident_type": "car accident",
+    "injury_description": "traumatic brain injury with post-concussion syndrome",
+    "treating_doctor": "Dr. Natalie Cross",
+    "medical_facility": "Riverside General Hospital",
+    "surgery_status": "not required",
+    "law_firm": "Summit Legal Services",
+    "funding_amount": 35000,
+    "funding_status": "approved",
+    "case_status": "settled",
+    "detail_level": "minimal",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On August 2, 2024, Susan Wright was involved in a car accident incident. The client sustained traumatic brain injury with post-concussion syndrome. Following the incident, Susan Wright was transported to Riverside General Hospital for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Dr. Natalie Cross at Riverside General Hospital determined that surgical intervention is not required for Susan Wright at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments."
+      }
+    ],
+    "narrative": "On August 2, 2024, Susan Wright was involved in a car accident incident. The client sustained traumatic brain injury with post-concussion syndrome. Following the incident, Susan Wright was transported to Riverside General Hospital for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nDr. Natalie Cross at Riverside General Hospital determined that surgical intervention is not required for Susan Wright at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments."
+  },
+  {
+    "accident_date": "2023-04-01",
+    "case_id": "HRF-2024-0083",
+    "client_name": "Mark Walker",
+    "accident_type": "car accident",
+    "injury_description": "lumbar fracture at L3 with chronic pain syndrome",
+    "treating_doctor": "Dr. Priya Sharma",
+    "medical_facility": "Pinnacle Spine & Joint Clinic",
+    "surgery_status": "not required",
+    "law_firm": "Garrison & Cole",
+    "funding_amount": 10000,
+    "funding_status": "disbursed",
+    "case_status": "in litigation",
+    "detail_level": "minimal",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On April 1, 2023, Mark Walker was involved in a car accident incident. The client sustained lumbar fracture at L3 with chronic pain syndrome. Following the incident, Mark Walker was transported to Pinnacle Spine & Joint Clinic for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Dr. Priya Sharma at Pinnacle Spine & Joint Clinic determined that surgical intervention is not required for Mark Walker at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments."
+      }
+    ],
+    "narrative": "On April 1, 2023, Mark Walker was involved in a car accident incident. The client sustained lumbar fracture at L3 with chronic pain syndrome. Following the incident, Mark Walker was transported to Pinnacle Spine & Joint Clinic for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nDr. Priya Sharma at Pinnacle Spine & Joint Clinic determined that surgical intervention is not required for Mark Walker at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments."
+  },
+  {
+    "accident_date": "2023-07-25",
+    "case_id": "HRF-2024-0084",
+    "client_name": "Margaret Wilson",
+    "accident_type": "slip and fall",
+    "injury_description": "concussion and cervical sprain",
+    "treating_doctor": "Dr. Steven Reeves",
+    "medical_facility": "Suncoast Rehabilitation Center",
+    "surgery_status": "not required",
+    "law_firm": "Whitfield Injury Law",
+    "funding_amount": 15000,
+    "funding_status": "pending",
+    "case_status": "active",
+    "detail_level": "full",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On July 25, 2023, Margaret Wilson was involved in a slip and fall incident. The client sustained concussion and cervical sprain. Following the incident, Margaret Wilson was transported to Suncoast Rehabilitation Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Dr. Steven Reeves at Suncoast Rehabilitation Center determined that surgical intervention is not required for Margaret Wilson at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "The Margaret Wilson case is being handled by Whitfield Injury Law. Current case status is active. A funding application of $15,000 has been submitted, with the current funding status listed as pending. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+      },
+      {
+        "doc_type": "prognosis",
+        "text": "Dr. Steven Reeves has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline. The prognosis indicates that Margaret Wilson will require ongoing medical treatment for an estimated 6 months. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+      }
+    ],
+    "narrative": "On July 25, 2023, Margaret Wilson was involved in a slip and fall incident. The client sustained concussion and cervical sprain. Following the incident, Margaret Wilson was transported to Suncoast Rehabilitation Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nDr. Steven Reeves at Suncoast Rehabilitation Center determined that surgical intervention is not required for Margaret Wilson at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments.\n\nThe Margaret Wilson case is being handled by Whitfield Injury Law. Current case status is active. A funding application of $15,000 has been submitted, with the current funding status listed as pending. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs.\n\nDr. Steven Reeves has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline. The prognosis indicates that Margaret Wilson will require ongoing medical treatment for an estimated 6 months. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+  },
+  {
+    "accident_date": "2024-09-02",
+    "case_id": "HRF-2024-0085",
+    "client_name": "Joseph Anderson",
+    "accident_type": "slip and fall",
+    "injury_description": "fractured left wrist and elbow dislocation",
+    "treating_doctor": "Dr. Priya Sharma",
+    "medical_facility": "Pinnacle Spine & Joint Clinic",
+    "surgery_status": "completed",
+    "law_firm": "Summit Legal Services",
+    "funding_amount": 15000,
+    "funding_status": "disbursed",
+    "case_status": "settled",
+    "detail_level": "partial",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On September 2, 2024, Joseph Anderson was involved in a slip and fall incident. The client sustained fractured left wrist and elbow dislocation. Following the incident, Joseph Anderson was transported to Pinnacle Spine & Joint Clinic for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Joseph Anderson underwent surgery performed by Dr. Priya Sharma at Pinnacle Spine & Joint Clinic. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "Summit Legal Services represents Joseph Anderson in this matter. The case is currently settled. Counsel has requested updated medical records before the next review."
+      }
+    ],
+    "narrative": "On September 2, 2024, Joseph Anderson was involved in a slip and fall incident. The client sustained fractured left wrist and elbow dislocation. Following the incident, Joseph Anderson was transported to Pinnacle Spine & Joint Clinic for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nJoseph Anderson underwent surgery performed by Dr. Priya Sharma at Pinnacle Spine & Joint Clinic. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy.\n\nSummit Legal Services represents Joseph Anderson in this matter. The case is currently settled. Counsel has requested updated medical records before the next review."
+  },
+  {
+    "accident_date": "2023-01-10",
+    "case_id": "HRF-2024-0086",
+    "client_name": "Dorothy Rodriguez",
+    "accident_type": "car accident",
+    "injury_description": "torn rotator cuff and bilateral knee contusions",
+    "treating_doctor": "Dr. Jonathan Blake",
+    "medical_facility": "Lakewood Regional Medical Center",
+    "surgery_status": "not required",
+    "law_firm": "Whitfield Injury Law",
+    "funding_amount": 50000,
+    "funding_status": "approved",
+    "case_status": "in litigation",
+    "detail_level": "full",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On January 10, 2023, Dorothy Rodriguez was involved in a car accident incident. The client sustained torn rotator cuff and bilateral knee contusions. Following the incident, Dorothy Rodriguez was transported to Lakewood Regional Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Dr. Jonathan Blake at Lakewood Regional Medical Center determined that surgical intervention is not required for Dorothy Rodriguez at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "The Dorothy Rodriguez case is being handled by Whitfield Injury Law. Current case status is in litigation. A funding application of $50,000 has been submitted, with the current funding status listed as approved. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs."
+      },
+      {
+        "doc_type": "prognosis",
+        "text": "Dr. Jonathan Blake has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline. The prognosis indicates that Dorothy Rodriguez will require ongoing medical treatment for an estimated 23 months. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+      }
+    ],
+    "narrative": "On January 10, 2023, Dorothy Rodriguez was involved in a car accident incident. The client sustained torn rotator cuff and bilateral knee contusions. Following the incident, Dorothy Rodriguez was transported to Lakewood Regional Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nDr. Jonathan Blake at Lakewood Regional Medical Center determined that surgical intervention is not required for Dorothy Rodriguez at this time. The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments.\n\nThe Dorothy Rodriguez case is being handled by Whitfield Injury Law. Current case status is in litigation. A funding application of $50,000 has been submitted, with the current funding status listed as approved. The legal team is coordinating with medical providers to compile documentation of all treatment received and projected future medical needs.\n\nDr. Jonathan Blake has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline. The prognosis indicates that Dorothy Rodriguez will require ongoing medical treatment for an estimated 23 months. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+  },
+  {
+    "accident_date": "2024-03-17",
+    "case_id": "HRF-2024-0087",
+    "client_name": "Kevin Anderson",
+    "accident_type": "slip and fall",
+    "injury_description": "torn ACL and meniscus in left knee",
+    "treating_doctor": "Dr. Howard Kim",
+    "medical_facility": "Harborview Medical Center",
+    "surgery_status": "completed",
+    "law_firm": "Summit Legal Services",
+    "funding_amount": 15000,
+    "funding_status": "pending",
+    "case_status": "in litigation",
+    "detail_level": "partial",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On March 17, 2024, Kevin Anderson was involved in a slip and fall incident. The client sustained torn ACL and meniscus in left knee. Following the incident, Kevin Anderson was transported to Harborview Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Kevin Anderson underwent surgery performed by Dr. Howard Kim at Harborview Medical Center. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+      },
+      {
+        "doc_type": "legal_funding",
+        "text": "Summit Legal Services represents Kevin Anderson in this matter. The case is currently in litigation. Counsel has requested updated medical records before the next review."
+      }
+    ],
+    "narrative": "On March 17, 2024, Kevin Anderson was involved in a slip and fall incident. The client sustained torn ACL and meniscus in left knee. Following the incident, Kevin Anderson was transported to Harborview Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nKevin Anderson underwent surgery performed by Dr. Howard Kim at Harborview Medical Center. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy.\n\nSummit Legal Services represents Kevin Anderson in this matter. The case is currently in litigation. Counsel has requested updated medical records before the next review."
+  },
+  {
+    "accident_date": "2024-11-26",
+    "case_id": "HRF-2024-0088",
+    "client_name": "Dorothy Lewis",
+    "accident_type": "motorcycle",
+    "injury_description": "separated shoulder and cracked ribs",
+    "treating_doctor": "Dr. Marcus Webb",
+    "medical_facility": "Lakewood Regional Medical Center",
+    "surgery_status": "completed",
+    "law_firm": "Rivera & Partners",
+    "funding_amount": 5000,
+    "funding_status": "pending",
+    "case_status": "settled",
+    "detail_level": "minimal",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On November 26, 2024, Dorothy Lewis was involved in a motorcycle incident. The client sustained separated shoulder and cracked ribs. Following the incident, Dorothy Lewis was transported to Lakewood Regional Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Dorothy Lewis underwent surgery performed by Dr. Marcus Webb at Lakewood Regional Medical Center. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+      }
+    ],
+    "narrative": "On November 26, 2024, Dorothy Lewis was involved in a motorcycle incident. The client sustained separated shoulder and cracked ribs. Following the incident, Dorothy Lewis was transported to Lakewood Regional Medical Center for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nDorothy Lewis underwent surgery performed by Dr. Marcus Webb at Lakewood Regional Medical Center. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+  },
+  {
+    "accident_date": "2024-10-30",
+    "case_id": "HRF-2024-0089",
+    "client_name": "Sarah Thompson",
+    "accident_type": "motorcycle",
+    "injury_description": "degloving injury to left forearm",
+    "treating_doctor": "Dr. Raymond Chen",
+    "medical_facility": "Northside Community Hospital",
+    "surgery_status": "scheduled",
+    "law_firm": "Carter & Phillips LLP",
+    "funding_amount": 7500,
+    "funding_status": "pending",
+    "case_status": "settled",
+    "detail_level": "minimal",
+    "documents": [
+      {
+        "doc_type": "incident",
+        "text": "On October 30, 2024, Sarah Thompson was involved in a motorcycle incident. The client sustained degloving injury to left forearm. Following the incident, Sarah Thompson was transported to Northside Community Hospital for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan."
+      },
+      {
+        "doc_type": "treatment",
+        "text": "Surgery for Sarah Thompson has been scheduled with Dr. Raymond Chen at Northside Community Hospital. The client is currently undergoing conservative treatment while awaiting the surgical date. Pre-operative assessments have been completed."
+      }
+    ],
+    "narrative": "On October 30, 2024, Sarah Thompson was involved in a motorcycle incident. The client sustained degloving injury to left forearm. Following the incident, Sarah Thompson was transported to Northside Community Hospital for emergency evaluation and treatment. The attending physician documented the injuries and initiated a treatment plan.\n\nSurgery for Sarah Thompson has been scheduled with Dr. Raymond Chen at Northside Community Hospital. The client is currently undergoing conservative treatment while awaiting the surgical date. Pre-operative assessments have been completed."
+  }
+]

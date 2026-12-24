@@ -4,461 +4,429 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Case File Assistant</title>
+  <meta name="description" content="RAG demo: ask questions about synthetic personal injury case files and see exactly how each answer was found.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
+    /* Palette (all text ≥ 4.5:1 on its background):
+       bg #0d0d0d · surface #151515 · text #e6e6e6 (15.6:1) · muted #a8a8a8 (8.4:1)
+       accent #79b0ff (8.6:1) · ok #8fd88f · warn #f0c674 · error #f2a0a0 */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+    :root {
+      --bg: #0d0d0d; --surface: #151515; --surface-2: #1c1c1c; --line: #2c2c2c; --line-hover: #4a4a4a;
+      --text: #e6e6e6; --muted: #a8a8a8; --accent: #79b0ff; --accent-strong: #5b9cf5;
+      --ok: #8fd88f; --warn: #f0c674; --error: #f2a0a0;
+      --mark-bg: #4a3f0f; --mark-text: #fff4cc;
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
     body {
-      background: #0d0d0d;
-      color: #e0e0e0;
+      background: var(--bg); color: var(--text);
       font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 15px;
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      font-size: 15px; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column;
     }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: #a9ccff; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-    .container {
-      max-width: 800px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0 20px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
+    .container { max-width: 860px; width: 100%; margin: 0 auto; padding: 0 20px; flex: 1; display: flex; flex-direction: column; }
+    header { padding: 32px 0 20px; border-bottom: 1px solid var(--line); margin-bottom: 24px; display: flex; gap: 16px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+    header h1 { font-size: 24px; font-weight: 600; margin-bottom: 4px; }
+    header p { color: var(--muted); font-size: 14px; }
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+    .btn-ghost {
+      background: transparent; color: var(--text); border: 1px solid var(--line); border-radius: 6px;
+      padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer; text-decoration: none; transition: border-color .15s, background .15s;
     }
+    .btn-ghost:hover { border-color: var(--line-hover); background: var(--surface-2); color: var(--text); }
 
-    header {
-      padding: 40px 0 24px;
-      border-bottom: 1px solid #2a2a2a;
-      margin-bottom: 24px;
+    .chat-area { flex: 1; padding-bottom: 24px; }
+    .turn { margin-bottom: 28px; }
+    .question {
+      background: #16182a; border: 1px solid #2d3152; border-radius: 6px; padding: 12px 16px; margin-bottom: 10px; color: #dcdcf2; font-size: 15px;
     }
+    .role { display: block; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
 
-    header h1 {
-      font-size: 24px;
-      font-weight: 600;
-      color: #f5f5f5;
-      margin-bottom: 6px;
+    .answer { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px; }
+    .answer-body { font-size: 15px; line-height: 1.7; }
+    .answer-body .claim { border-bottom: 1px dotted #5a5a5a; }
+    .cite {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 20px; padding: 0 5px; margin: 0 2px;
+      font-family: var(--mono); font-size: 13px; line-height: 1; vertical-align: 2px;
+      color: #0d0d0d; background: var(--accent); border: 0; border-radius: 4px; cursor: pointer; transition: background .15s;
     }
-
-    header p {
-      color: #888;
-      font-size: 14px;
+    .cite:hover { background: #b3d1ff; }
+    .cite.active { background: var(--warn); }
+    .notice {
+      margin-top: 12px; padding: 9px 12px; border-left: 3px solid var(--warn); background: #1d1a10; color: #f3dfae; font-size: 14px; border-radius: 0 4px 4px 0;
     }
+    .error-box { border-color: #4a2a2a; background: #1a1010; color: var(--error); }
 
-    .chat-area {
-      flex: 1;
-      overflow-y: auto;
-      padding-bottom: 24px;
+    .section-title { font-family: var(--mono); font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 16px 0 8px; }
+
+    /* How this was answered */
+    .how { margin-top: 14px; border: 1px solid var(--line); border-radius: 6px; background: #111; }
+    .how > summary {
+      cursor: pointer; padding: 10px 14px; font-size: 14px; font-weight: 600; color: var(--text); list-style: none; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+      border-radius: 6px; transition: background .15s;
     }
+    .how > summary::-webkit-details-marker { display: none; }
+    .how > summary::before { content: '▸'; color: var(--muted); transition: transform .15s; }
+    .how[open] > summary::before { transform: rotate(90deg); }
+    .how > summary:hover { background: var(--surface-2); }
+    .how-meta { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+    .how-body { padding: 4px 14px 14px; font-size: 14px; }
+    .step { border-top: 1px solid var(--line); padding: 10px 0; }
+    .step:first-child { border-top: 0; }
+    .step-head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+    .tool-name { font-family: var(--mono); font-size: 13px; color: #0d0d0d; background: #b7d3ff; padding: 1px 7px; border-radius: 4px; }
+    .tool-name.err { background: var(--error); }
+    .step-reason { color: var(--text); }
+    .kv { display: grid; grid-template-columns: 150px 1fr; gap: 3px 12px; margin-top: 6px; color: var(--muted); }
+    .kv dt { color: var(--muted); }
+    .kv dd { color: var(--text); font-family: var(--mono); font-size: 13px; word-break: break-word; }
+    table.chunks { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+    table.chunks th, table.chunks td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+    table.chunks th { color: var(--muted); font-weight: 500; }
+    table.chunks td { font-family: var(--mono); color: var(--text); }
+    .chunk-link { background: none; border: 0; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
+    .chunk-link:hover { color: #a9ccff; }
+    .sim { color: var(--ok); }
 
-    .message {
-      margin-bottom: 20px;
+    /* Sources */
+    .source-card { background: #111; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 8px; transition: border-color .15s; }
+    .source-card:hover { border-color: var(--line-hover); }
+    .source-card.flash { border-color: var(--warn); }
+    .source-head {
+      width: 100%; display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 12px;
+      background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 6px;
     }
+    .source-head:hover { background: var(--surface-2); }
+    .source-title { font-size: 14px; color: var(--text); }
+    .source-num { font-family: var(--mono); font-size: 13px; color: #0d0d0d; background: var(--accent); border-radius: 4px; padding: 0 6px; margin-right: 8px; }
+    .badge { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+    .source-body { padding: 0 12px 12px; font-size: 14px; color: #cfcfcf; line-height: 1.65; }
+    .source-body.rows { max-height: 260px; overflow-y: auto; }
+    .source-body.rows .blk { display: block; padding: 2px 0; font-family: var(--mono); font-size: 13px; }
+    .source-card:not(.open) .source-body { display: none; }
+    .blk.hl { background: var(--mark-bg); color: var(--mark-text); border-radius: 3px; box-shadow: 0 0 0 2px var(--mark-bg); }
+    .also { margin-top: 4px; }
+    .also > summary { cursor: pointer; color: var(--muted); font-size: 13px; padding: 4px 0; border-radius: 4px; }
+    .also > summary:hover { color: var(--text); }
 
-    .message-question {
-      background: #1a1a2e;
-      border: 1px solid #2a2a4a;
-      border-radius: 6px;
-      padding: 14px 18px;
-      margin-bottom: 12px;
-      color: #c8c8e0;
-      font-size: 14px;
+    .loading { display: flex; align-items: center; gap: 10px; padding: 14px 4px; color: var(--muted); font-size: 14px; }
+    .loading-dot { width: 8px; height: 8px; background: var(--accent-strong); border-radius: 50%; animation: pulse 1.2s ease-in-out infinite; }
+    .loading-dot:nth-child(2) { animation-delay: .2s; } .loading-dot:nth-child(3) { animation-delay: .4s; }
+    @keyframes pulse { 0%, 100% { opacity: .3; transform: scale(.8); } 50% { opacity: 1; transform: scale(1); } }
+
+    .empty-state { text-align: center; padding: 56px 12px; color: var(--muted); }
+    .empty-state h2 { font-size: 17px; font-weight: 500; color: var(--text); margin-bottom: 14px; }
+    .examples { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+    .example {
+      background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px;
+      font: inherit; font-size: 14px; cursor: pointer; transition: border-color .15s, background .15s;
     }
+    .example:hover { border-color: var(--accent); background: var(--surface-2); }
+    .empty-state p.small { font-size: 13px; margin-top: 18px; }
 
-    .message-question::before {
-      content: 'You';
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #5b9cf5;
-      margin-bottom: 6px;
-      font-family: 'IBM Plex Mono', monospace;
-    }
-
-    .message-answer {
-      background: #161616;
-      border: 1px solid #2a2a2a;
-      border-radius: 6px;
-      padding: 14px 18px;
-      color: #e0e0e0;
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    .message-answer::before {
-      content: 'Assistant';
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #5b9cf5;
-      margin-bottom: 6px;
-      font-family: 'IBM Plex Mono', monospace;
-    }
-
-    .message-error {
-      background: #1a1010;
-      border: 1px solid #3a2020;
-      color: #e08080;
-    }
-
-    .sources-panel {
-      margin-top: 12px;
-    }
-
-    .sources-header {
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #888;
-      margin-bottom: 8px;
-      font-family: 'IBM Plex Mono', monospace;
-    }
-
-    .source-card {
-      background: #111;
-      border: 1px solid #222;
-      border-radius: 6px;
-      padding: 12px 14px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      transition: border-color 0.15s;
-    }
-
-    .source-card:hover {
-      border-color: #3a3a3a;
-    }
-
-    .source-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .source-case-id {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 13px;
-      font-weight: 500;
-      color: #5b9cf5;
-    }
-
-    .source-similarity {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      color: #6a6;
-      background: #0a1a0a;
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
-    .source-client {
-      font-size: 13px;
-      color: #aaa;
-      margin-bottom: 6px;
-    }
-
-    .source-text {
-      font-size: 13px;
-      color: #999;
-      line-height: 1.5;
-    }
-
-    .source-text.truncated {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .source-expand {
-      font-size: 12px;
-      color: #5b9cf5;
-      margin-top: 4px;
-      cursor: pointer;
-    }
-
-    .input-area {
-      position: sticky;
-      bottom: 0;
-      background: #0d0d0d;
-      padding: 16px 0 24px;
-      border-top: 1px solid #2a2a2a;
-    }
-
-    .input-row {
-      display: flex;
-      gap: 10px;
-    }
-
+    .input-area { position: sticky; bottom: 0; background: var(--bg); padding: 14px 0 20px; border-top: 1px solid var(--line); }
+    .input-row { display: flex; gap: 10px; }
     .input-row input {
-      flex: 1;
-      background: #161616;
-      border: 1px solid #2a2a2a;
-      border-radius: 6px;
-      padding: 12px 16px;
-      color: #e0e0e0;
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 15px;
-      outline: none;
-      transition: border-color 0.15s;
+      flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px;
+      color: var(--text); font: inherit; font-size: 15px; outline: none; transition: border-color .15s;
     }
-
-    .input-row input:focus {
-      border-color: #5b9cf5;
+    .input-row input:hover { border-color: var(--line-hover); }
+    .input-row input:focus { border-color: var(--accent); }
+    .input-row input::placeholder { color: #8c8c8c; }
+    .input-row input:disabled { color: var(--muted); }
+    #send-button {
+      background: var(--accent-strong); color: #0d0d0d; border: none; border-radius: 6px; padding: 12px 22px;
+      font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: background .15s; white-space: nowrap;
     }
-
-    .input-row input::placeholder {
-      color: #555;
-    }
-
-    .input-row input:disabled {
-      opacity: 0.5;
-    }
-
-    .input-row button {
-      background: #5b9cf5;
-      color: #0d0d0d;
-      border: none;
-      border-radius: 6px;
-      padding: 12px 24px;
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s;
-      white-space: nowrap;
-    }
-
-    .input-row button:hover {
-      background: #7bb3ff;
-    }
-
-    .input-row button:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .loading {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 18px;
-      color: #888;
-      font-size: 14px;
-    }
-
-    .loading-dot {
-      width: 8px;
-      height: 8px;
-      background: #5b9cf5;
-      border-radius: 50%;
-      animation: pulse 1.2s ease-in-out infinite;
-    }
-
-    .loading-dot:nth-child(2) { animation-delay: 0.2s; }
-    .loading-dot:nth-child(3) { animation-delay: 0.4s; }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 0.3; transform: scale(0.8); }
-      50% { opacity: 1; transform: scale(1); }
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 80px 20px;
-      color: #b0b0b0;
-    }
-
-    .empty-state p {
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    .empty-state p:first-child {
-      font-size: 16px;
-      color: #c0c0c0;
-      margin-bottom: 12px;
-    }
+    #send-button:hover { background: #8fbcff; }
+    #send-button:disabled { background: #3a4a63; color: #d0d8e6; cursor: not-allowed; }
+    .input-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; font-size: 13px; color: var(--muted); }
+    .over { color: var(--error); }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Case File Assistant</h1>
-      <p>Ask questions about personal injury case files — answers grounded in actual documents.</p>
+      <div>
+        <h1>Case File Assistant</h1>
+        <p>Questions about 30 synthetic personal injury case files. Every answer shows how it was found.</p>
+      </div>
+      <div class="header-actions">
+        <a class="btn-ghost" href="/evals.html" data-testid="evals-link">Eval scores</a>
+        <button type="button" class="btn-ghost" id="new-conversation" data-testid="new-conversation" aria-label="Start a new conversation">New conversation</button>
+      </div>
     </header>
 
-    <div class="chat-area" id="chatArea">
-      <div class="empty-state" id="emptyState">
-        <p>Ask a question about any case file</p>
-        <p>Try: "Has the Martinez client had surgery?"<br>
-        "Which cases are with Henderson & Associates?"<br>
-        "What's the total funding across active car accident cases?"</p>
+    <main class="chat-area" id="chat-area" data-testid="chat-area" aria-live="polite">
+      <div class="empty-state" id="empty-state">
+        <h2>Ask about any case file</h2>
+        <div class="examples">
+          <button type="button" class="example">Has the Martinez client had surgery?</button>
+          <button type="button" class="example">Which cases are with Henderson &amp; Associates?</button>
+          <button type="button" class="example">What's the total funding across active car accident cases?</button>
+          <button type="button" class="example">How did Kevin Brown's motorcycle accident affect his leg?</button>
+          <button type="button" class="example">Which judge is assigned to the Johnson case?</button>
+        </div>
+        <p class="small">Follow-up questions work: try "Who performed it?" after the first example.</p>
       </div>
-    </div>
+    </main>
 
-    <div class="input-area">
+    <form class="input-area" id="ask-form" data-testid="ask-form" autocomplete="off">
+      <label for="question-input" class="visually-hidden">Ask a question about the case files</label>
       <div class="input-row">
-        <input type="text" id="questionInput" placeholder="Ask a question about case files..." autofocus>
-        <button id="sendBtn" onclick="submitQuestion()">Send</button>
+        <input type="text" id="question-input" name="question" data-testid="question-input" maxlength="500"
+               placeholder="Ask a question about the case files…" aria-describedby="input-meta-text" autofocus>
+        <button type="submit" id="send-button" data-testid="send-button" aria-label="Send question">Send</button>
       </div>
-    </div>
+      <div class="input-meta" id="input-meta-text">
+        <span id="context-note" data-testid="context-note">New conversation</span>
+        <span id="char-count" data-testid="char-count">0 / 500</span>
+      </div>
+    </form>
   </div>
 
   <script>
-    const chatArea = document.getElementById('chatArea');
-    const emptyState = document.getElementById('emptyState');
-    const questionInput = document.getElementById('questionInput');
-    const sendBtn = document.getElementById('sendBtn');
+    const MAX_CHARS = 500;
+    const HISTORY_TURNS = 3; // question/answer pairs sent with each follow-up
+    const chatArea = document.getElementById('chat-area');
+    const emptyStateHTML = document.getElementById('empty-state').outerHTML;
+    const form = document.getElementById('ask-form');
+    const input = document.getElementById('question-input');
+    const sendBtn = document.getElementById('send-button');
+    const charCount = document.getElementById('char-count');
+    const contextNote = document.getElementById('context-note');
 
-    questionInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !sendBtn.disabled) {
-        submitQuestion();
-      }
+    let history = [];   // in memory only: [{ role, content }]
+    let turnCount = 0;
+    let busy = false;
+
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmtMs = (ms) => (ms >= 1000 ? (ms / 1000).toFixed(1) + ' s' : Math.round(ms) + ' ms');
+    // Escape, then allow **bold** and line breaks
+    const richText = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+
+    function updateMeta() {
+      const n = input.value.length;
+      charCount.textContent = `${n} / ${MAX_CHARS}`;
+      charCount.classList.toggle('over', n >= MAX_CHARS);
+      const turns = history.length / 2;
+      contextNote.textContent = turns ? `Follow-ups use the last ${Math.min(turns, HISTORY_TURNS)} exchange${turns > 1 ? 's' : ''}` : 'New conversation';
+    }
+    input.addEventListener('input', updateMeta);
+
+    function bindExamples() {
+      document.querySelectorAll('.example').forEach((b) => b.addEventListener('click', () => { input.value = b.textContent; ask(); }));
+    }
+    bindExamples();
+
+    document.getElementById('new-conversation').addEventListener('click', () => {
+      if (busy) return;
+      history = []; turnCount = 0;
+      chatArea.innerHTML = emptyStateHTML;
+      bindExamples(); updateMeta(); input.focus();
     });
 
-    function setLoading(on) {
-      sendBtn.disabled = on;
-      questionInput.disabled = on;
-    }
+    form.addEventListener('submit', (e) => { e.preventDefault(); ask(); });
 
-    function addQuestion(text) {
-      if (emptyState) emptyState.remove();
-      const div = document.createElement('div');
-      div.className = 'message';
-      div.innerHTML = '<div class="message-question">' + escapeHtml(text) + '</div>';
-      chatArea.appendChild(div);
-      return div;
-    }
+    async function ask() {
+      const question = input.value.trim();
+      if (!question || busy) return;
+      if (question.length > MAX_CHARS) return;
+      busy = true; sendBtn.disabled = true; input.disabled = true;
+      document.getElementById('empty-state')?.remove();
 
-    function addLoading(container) {
-      const loader = document.createElement('div');
-      loader.className = 'loading';
-      loader.id = 'loader';
-      loader.innerHTML = '<div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div><span>Searching case files...</span>';
-      container.appendChild(loader);
-      chatArea.scrollTop = chatArea.scrollHeight;
-    }
+      const n = ++turnCount;
+      const turn = document.createElement('section');
+      turn.className = 'turn';
+      turn.id = `turn-${n}`;
+      turn.dataset.testid = 'turn';
+      turn.innerHTML = `<div class="question" data-testid="question"><span class="role">You</span>${esc(question)}</div>` +
+        `<div class="loading" data-testid="loading"><div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div><span>Checking the case files…</span></div>`;
+      chatArea.appendChild(turn);
+      turn.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      input.value = ''; updateMeta();
 
-    function removeLoading() {
-      const loader = document.getElementById('loader');
-      if (loader) loader.remove();
-    }
-
-    function addAnswer(container, answer, sources) {
-      const answerDiv = document.createElement('div');
-      answerDiv.className = 'message-answer';
-      answerDiv.textContent = answer;
-      container.appendChild(answerDiv);
-
-      if (sources && sources.length > 0) {
-        const seen = {};
-        const deduped = sources.filter((src) => {
-          if (seen[src.case_id] ) return false;
-          seen[src.case_id] = true;
-          return true;
-        });
-
-        const panel = document.createElement('div');
-        panel.className = 'sources-panel';
-        panel.innerHTML = '<div class="sources-header">Sources (' + deduped.length + ' matches)</div>';
-
-        deduped.forEach((src) => {
-          const card = document.createElement('div');
-          card.className = 'source-card';
-
-          const similarity = Math.round(src.similarity * 100);
-          const truncatedText = src.chunk_text.length > 150
-            ? src.chunk_text.substring(0, 150) + '...'
-            : src.chunk_text;
-
-          card.innerHTML =
-            '<div class="source-card-header">' +
-              '<span class="source-case-id">' + escapeHtml(src.case_id) + '</span>' +
-              '<span class="source-similarity">' + similarity + '% match</span>' +
-            '</div>' +
-            '<div class="source-client">' + escapeHtml(src.client_name) + '</div>' +
-            '<div class="source-text truncated">' + escapeHtml(src.chunk_text) + '</div>' +
-            (src.chunk_text.length > 150 ? '<div class="source-expand">Show more</div>' : '');
-
-          card.addEventListener('click', () => {
-            const textEl = card.querySelector('.source-text');
-            const expandEl = card.querySelector('.source-expand');
-            if (textEl.classList.contains('truncated')) {
-              textEl.classList.remove('truncated');
-              if (expandEl) expandEl.textContent = 'Show less';
-            } else {
-              textEl.classList.add('truncated');
-              if (expandEl) expandEl.textContent = 'Show more';
-            }
-          });
-
-          panel.appendChild(card);
-        });
-
-        container.appendChild(panel);
-      }
-
-      chatArea.scrollTop = chatArea.scrollHeight;
-    }
-
-    function addError(container, message) {
-      const div = document.createElement('div');
-      div.className = 'message-answer message-error';
-      div.textContent = message;
-      container.appendChild(div);
-      chatArea.scrollTop = chatArea.scrollHeight;
-    }
-
-    function escapeHtml(text) {
-      const div = document.createElement('div');
-      div.textContent = text;
-      return div.innerHTML;
-    }
-
-    async function submitQuestion() {
-      const question = questionInput.value.trim();
-      if (!question) return;
-
-      questionInput.value = '';
-      setLoading(true);
-
-      const messageContainer = addQuestion(question);
-      addLoading(messageContainer);
-
+      const started = performance.now();
       try {
-        const response = await fetch('/api/query', {
+        const res = await fetch('/api/query', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question }),
+          body: JSON.stringify({ question, history: history.slice(-HISTORY_TURNS * 2) }),
         });
-
-        removeLoading();
-
-        if (!response.ok) {
-          const err = await response.json().catch(() => ({}));
-          throw new Error(err.error || 'Request failed with status ' + response.status);
-        }
-
-        const data = await response.json();
-        addAnswer(messageContainer, data.answer, data.sources);
+        const data = await res.json().catch(() => ({}));
+        turn.querySelector('.loading').remove();
+        if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+        renderAnswer(turn, n, data, performance.now() - started);
+        history.push({ role: 'user', content: question }, { role: 'assistant', content: data.answer_text });
+        history = history.slice(-HISTORY_TURNS * 2);
       } catch (err) {
-        removeLoading();
-        addError(messageContainer, err.message || 'Something went wrong. Please try again.');
+        turn.querySelector('.loading')?.remove();
+        const box = document.createElement('div');
+        box.className = 'answer error-box';
+        box.dataset.testid = 'error';
+        box.setAttribute('role', 'alert');
+        box.textContent = err.message || 'Something went wrong. Please try again.';
+        turn.appendChild(box);
       } finally {
-        setLoading(false);
-        questionInput.focus();
+        busy = false; sendBtn.disabled = false; input.disabled = false; updateMeta(); input.focus();
       }
     }
+
+    function renderAnswer(turn, n, data, roundTripMs) {
+      const sources = new Map((data.sources || []).map((s) => [s.id, s]));
+      const numbers = new Map(); // source id → citation number, in order of first use
+      const numberOf = (id) => { if (!numbers.has(id)) numbers.set(id, numbers.size + 1); return numbers.get(id); };
+
+      // ---- answer text with inline citation buttons ----
+      let body = '';
+      for (const block of data.answer_blocks || [{ text: data.answer_text, citations: [] }]) {
+        const cites = [];
+        const seen = new Set();
+        for (const c of block.citations || []) {
+          const key = `${c.source}|${c.start}|${c.end}`;
+          if (seen.has(key) || !sources.has(c.source)) continue;
+          seen.add(key); cites.push(c);
+        }
+        if (!cites.length) { body += richText(block.text); continue; }
+        body += `<span class="claim">${richText(block.text)}</span>`;
+        for (const c of cites) {
+          const num = numberOf(c.source);
+          const s = sources.get(c.source);
+          body += `<button type="button" class="cite" data-testid="citation" data-source="${esc(c.source)}" data-start="${c.start}" data-end="${c.end}"` +
+            ` aria-label="Citation ${num}: ${esc(s.title)}" title="${esc(s.title)}">${num}</button>`;
+        }
+      }
+
+      const article = document.createElement('article');
+      article.className = 'answer';
+      article.id = `answer-${n}`;
+      article.dataset.testid = 'answer';
+      article.innerHTML = `<span class="role">Assistant</span><div class="answer-body" data-testid="answer-text">${body}</div>`;
+
+      if (!data.cited) {
+        article.insertAdjacentHTML('beforeend',
+          `<p class="notice" data-testid="no-citation-notice">No passage in the case files was cited for this answer. ` +
+          `Either the files don't hold this information, or the answer could not be tied to a specific record.</p>`);
+      }
+
+      // ---- sources: cited first (numbered), the rest folded away ----
+      const cited = [...numbers.keys()].map((id) => sources.get(id));
+      const others = [...sources.values()].filter((s) => !numbers.has(s.id));
+      if (cited.length || others.length) {
+        let html = `<div class="section-title">Sources</div><div data-testid="sources">`;
+        for (const s of cited) html += sourceCard(s, numbers.get(s.id), n);
+        if (others.length) {
+          html += `<details class="also" data-testid="uncited-sources"><summary>${others.length} more retrieved but not cited</summary>`;
+          for (const s of others) html += sourceCard(s, null, n);
+          html += `</details>`;
+        }
+        html += `</div>`;
+        article.insertAdjacentHTML('beforeend', html);
+      }
+
+      article.insertAdjacentHTML('beforeend', howPanel(data.trace || {}, roundTripMs, n));
+      turn.appendChild(article);
+
+      // ---- interactions ----
+      article.querySelectorAll('.cite').forEach((btn) => btn.addEventListener('click', () => {
+        article.querySelectorAll('.cite.active').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        highlight(article, btn.dataset.source, Number(btn.dataset.start), Number(btn.dataset.end));
+      }));
+      article.querySelectorAll('.source-head').forEach((h) => h.addEventListener('click', () => {
+        const card = h.closest('.source-card');
+        const open = card.classList.toggle('open');
+        h.setAttribute('aria-expanded', String(open));
+      }));
+      article.querySelectorAll('.chunk-link').forEach((b) => b.addEventListener('click', () => highlight(article, b.dataset.source, 0, Infinity)));
+    }
+
+    function sourceCard(s, num, n) {
+      const kind = s.kind === 'document' ? s.doc_label : s.kind === 'record' ? 'Structured record' : 'Query result';
+      const sim = typeof s.similarity === 'number' ? ` · similarity ${s.similarity.toFixed(3)}` : '';
+      const rows = s.kind === 'query' || s.kind === 'record';
+      const blocks = s.blocks.map((t, i) => `<span class="blk" data-i="${i}">${esc(t)}</span>`).join(rows ? '' : ' ');
+      return `<div class="source-card" data-testid="source-card" data-source="${esc(s.id)}" id="src-${n}-${esc(s.id.replace(/[^a-z0-9]/gi, '-'))}">` +
+        `<button type="button" class="source-head" aria-expanded="false">` +
+          `<span class="source-title">${num ? `<span class="source-num">${num}</span>` : ''}${esc(s.title)}</span>` +
+          `<span class="badge">${esc(kind)}${sim}</span>` +
+        `</button>` +
+        `<div class="source-body${rows ? ' rows' : ''}" data-testid="source-text">${blocks}</div></div>`;
+    }
+
+    function highlight(article, sourceId, start, end) {
+      article.querySelectorAll('.blk.hl').forEach((b) => b.classList.remove('hl'));
+      article.querySelectorAll('.source-card.flash').forEach((c) => c.classList.remove('flash'));
+      const card = [...article.querySelectorAll('.source-card')].find((c) => c.dataset.source === sourceId);
+      if (!card) return;
+      const also = card.closest('details.also');
+      if (also) also.open = true;
+      card.classList.add('open', 'flash');
+      card.querySelector('.source-head').setAttribute('aria-expanded', 'true');
+      let first = null;
+      card.querySelectorAll('.blk').forEach((b) => {
+        const i = Number(b.dataset.i);
+        if (i >= start && i < end && Number.isFinite(end)) { b.classList.add('hl'); first ||= b; }
+      });
+      (first || card).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function howPanel(trace, roundTripMs, n) {
+      const steps = trace.steps || [];
+      const calls = trace.model_calls || [];
+      const modelMs = calls.reduce((s, c) => s + (c.ms || 0), 0);
+      const toolNames = [...new Set(steps.map((s) => s.tool))];
+      const summaryMeta = `${toolNames.length ? toolNames.join(' + ') : 'no tool'} · ${fmtMs(trace.total_ms ?? roundTripMs)}`;
+
+      let html = `<details class="how" data-testid="how-answered" id="how-${n}" open>` +
+        `<summary>How this was answered <span class="how-meta">${esc(summaryMeta)}</span></summary><div class="how-body">`;
+
+      if (!steps.length) {
+        html += `<div class="step"><div class="step-head"><span class="step-reason">No tool was used: the model answered without looking anything up.</span></div></div>`;
+      }
+      steps.forEach((s, i) => {
+        html += `<div class="step" data-testid="how-step"><div class="step-head">` +
+          `<span class="tool-name${s.ok ? '' : ' err'}">${i + 1}. ${esc(s.tool)}</span>` +
+          `<span class="step-reason">${esc(s.reason || '(no reason given)')}</span></div><dl class="kv">`;
+        if (s.query) html += `<dt>Search text</dt><dd>${esc(s.query)}</dd>`;
+        html += `<dt>Filters</dt><dd>${s.filters && s.filters.length ? esc(s.filters.join('; ')) : 'none'}</dd>`;
+        if (s.aggregate) html += `<dt>Aggregation</dt><dd>${esc(s.aggregate)}${s.group_by ? ` grouped by ${esc(s.group_by)}` : ''}</dd>`;
+        if (s.ok) {
+          html += `<dt>Records checked</dt><dd>${s.records_checked ?? '–'} ${esc(s.records_unit || '')} → ${s.matched ?? 0} matched` +
+            `${s.passages != null ? ` (+${s.passages} document passages)` : ''}${s.note ? ` · ${esc(s.note)}` : ''}</dd>`;
+        } else {
+          html += `<dt>Result</dt><dd>${esc(s.error || 'failed')}</dd>`;
+        }
+        html += `<dt>Time</dt><dd>${fmtMs(s.ms || 0)}${s.embed_ms != null ? ` (embedding ${fmtMs(s.embed_ms)})` : ''}</dd></dl>`;
+        if (s.chunks && s.chunks.length) {
+          html += `<table class="chunks" data-testid="how-chunks"><thead><tr><th>#</th><th>Case</th><th>Passage</th><th>Similarity</th></tr></thead><tbody>`;
+          s.chunks.forEach((c, j) => {
+            html += `<tr><td>${j + 1}</td><td>${esc(c.case_id)}</td>` +
+              `<td><button type="button" class="chunk-link" data-source="${esc(c.source)}">${esc(c.doc_label)} · ${esc(c.client_name)}</button></td>` +
+              `<td class="sim">${Number(c.similarity).toFixed(3)}</td></tr>`;
+          });
+          html += `</tbody></table>`;
+        }
+        html += `</div>`;
+      });
+
+      const served = (trace.served_by || []).filter((m) => m !== trace.model);
+      html += `<div class="step"><dl class="kv">` +
+        `<dt>Model</dt><dd>${esc(trace.model || '?')}${served.length ? ` (fallback served by ${esc(served.join(', '))})` : ''} · effort ${esc(trace.effort || '?')} · ${calls.length} call${calls.length === 1 ? '' : 's'}</dd>` +
+        `<dt>Conversation</dt><dd>${trace.history_turns ? `${trace.history_turns} earlier messages used for context` : 'no earlier messages'}</dd>` +
+        `<dt>Time taken</dt><dd>${fmtMs(trace.total_ms ?? 0)} on the server (model ${fmtMs(modelMs)}) · ${fmtMs(roundTripMs)} round trip</dd>` +
+        `<dt>Cost</dt><dd>$${Number(trace.cost_usd || 0).toFixed(4)}</dd>` +
+        `</dl></div></div></details>`;
+      return html;
+    }
+
+    updateMeta();
   </script>
 </body>
 </html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval scores · Case File Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #0d0d0d; --surface: #151515; --surface-2: #1c1c1c; --line: #2c2c2c; --line-hover: #4a4a4a;
+      --text: #e6e6e6; --muted: #a8a8a8; --accent: #79b0ff; --ok: #8fd88f; --bad: #f2a0a0; --mono: 'IBM Plex Mono', ui-monospace, monospace; }
+    body { background: var(--bg); color: var(--text); font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; line-height: 1.6; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: #a9ccff; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .container { max-width: 980px; margin: 0 auto; padding: 32px 20px 60px; }
+    h1 { font-size: 24px; font-weight: 600; margin-bottom: 4px; }
+    h2 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+    p { color: var(--muted); margin-bottom: 10px; font-size: 14px; }
+    .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 18px; }
+    .btn-ghost { color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; font-size: 13px; text-decoration: none; transition: border-color .15s, background .15s; }
+    .btn-ghost:hover { border-color: var(--line-hover); background: var(--surface-2); color: var(--text); }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 18px 0 6px; }
+    .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+    .tile .label { font-size: 13px; color: var(--muted); }
+    .tile .big { font-family: var(--mono); font-size: 28px; font-weight: 500; }
+    .tile .from { font-size: 13px; color: var(--muted); font-family: var(--mono); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 500; font-size: 13px; }
+    td.num { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+    .pass { color: var(--ok); font-family: var(--mono); font-size: 13px; }
+    .fail { color: var(--bad); font-family: var(--mono); font-size: 13px; }
+    .na { color: var(--muted); font-family: var(--mono); font-size: 13px; }
+    tr.q { cursor: pointer; transition: background .15s; }
+    tr.q:hover { background: var(--surface-2); }
+    tr.detail td { background: #111; font-size: 14px; }
+    tr.detail .ans { white-space: pre-wrap; color: #d6d6d6; margin: 4px 0 10px; }
+    tr.detail .why { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
+    .chip { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; transition: border-color .15s, background .15s; }
+    .chip:hover { border-color: var(--accent); background: var(--surface-2); }
+    .chip[aria-pressed="true"] { border-color: var(--accent); background: #18243a; }
+    code { font-family: var(--mono); font-size: 13px; background: var(--surface); padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top">
+      <div>
+        <h1>Eval scores</h1>
+        <p id="subtitle">Loading…</p>
+      </div>
+      <a class="btn-ghost" href="/" data-testid="back-link">← Back to the assistant</a>
+    </div>
+
+    <p>37 questions with expected answers computed from <code>scripts/cases.json</code>: single facts, filters, totals, follow-ups and questions the files cannot answer.
+      <strong>Retrieval</strong> passes when the evidence the answer needs (for every case involved) reached the model.
+      <strong>Answer</strong> passes when the final answer is right: exact checks for values, numbers and case lists, and a small LLM judge only for "the files don't hold this" questions.</p>
+
+    <div class="tiles" id="tiles" data-testid="eval-tiles"></div>
+
+    <h2>By category</h2>
+    <table id="by-category" data-testid="eval-by-category"></table>
+
+    <h2>Every question</h2>
+    <p>Click a row to see both answers and why each was graded that way.</p>
+    <div class="filters" id="filters"></div>
+    <table id="questions" data-testid="eval-questions"></table>
+  </div>
+
+  <script>
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const mark = (ok, scored = true) => !scored ? '<span class="na">n/a</span>' : ok ? '<span class="pass">pass</span>' : '<span class="fail">fail</span>';
+    const LABELS = { baseline: 'Before (original pipeline)', current: 'After (tool routing)' };
+
+    fetch('/evals/results/summary.json').then((r) => r.json()).then((s) => {
+      const b = s.runs.baseline, c = s.runs.current;
+      document.getElementById('subtitle').textContent =
+        `Before: ${b ? b.model : '—'} · After: ${c ? c.model : '—'} · last run ${new Date((c || b).run_at).toISOString().slice(0, 10)}`;
+
+      const tile = (label, key, kind) => {
+        const val = (r) => r ? (kind === 'answer' ? r.overall.answer_pct : r.overall.retrieval_pct) : null;
+        return `<div class="tile"><div class="label">${label}</div><div class="big">${val(c) ?? '–'}%</div>` +
+          `<div class="from">before: ${val(b) ?? '–'}%</div></div>`;
+      };
+      document.getElementById('tiles').innerHTML =
+        tile('Answers correct', 'a', 'answer') + tile('Retrieval passed', 'r', 'retrieval') +
+        `<div class="tile"><div class="label">Median latency</div><div class="big">${c ? (c.latency_ms.median / 1000).toFixed(1) : '–'} s</div><div class="from">before: ${b ? (b.latency_ms.median / 1000).toFixed(1) : '–'} s</div></div>` +
+        `<div class="tile"><div class="label">Cost of a full eval run</div><div class="big">$${c ? c.cost_usd.pipeline.toFixed(2) : '–'}</div><div class="from">before: $${b ? b.cost_usd.pipeline.toFixed(2) : '–'}</div></div>`;
+
+      const cats = Object.keys((c || b).by_category);
+      const fmt = (x, kind) => !x ? '–' : kind === 'a' ? `${x.answer_pass}/${x.questions}` : x.retrieval_scored ? `${x.retrieval_pass}/${x.retrieval_scored}` : 'n/a';
+      let t = `<thead><tr><th>Category</th><th>Answer before</th><th>Answer after</th><th>Retrieval before</th><th>Retrieval after</th></tr></thead><tbody>`;
+      for (const k of cats) {
+        t += `<tr><td>${esc(k.replace('_', ' '))}</td><td class="num">${fmt(b?.by_category[k], 'a')}</td><td class="num">${fmt(c?.by_category[k], 'a')}</td>` +
+          `<td class="num">${fmt(b?.by_category[k], 'r')}</td><td class="num">${fmt(c?.by_category[k], 'r')}</td></tr>`;
+      }
+      document.getElementById('by-category').innerHTML = t + '</tbody>';
+
+      const byId = (run) => new Map((run?.results || []).map((r) => [r.id, r]));
+      const B = byId(b), C = byId(c);
+      const ids = [...new Set([...B.keys(), ...C.keys()])];
+      let filter = 'all';
+      const filtersEl = document.getElementById('filters');
+      const opts = ['all', ...cats, 'changed'];
+      filtersEl.innerHTML = opts.map((o) => `<button type="button" class="chip" data-f="${o}" aria-pressed="${o === 'all'}">${esc(o.replace('_', ' '))}</button>`).join('');
+      filtersEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip'); if (!btn) return;
+        filter = btn.dataset.f;
+        filtersEl.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+        renderRows();
+      });
+
+      function renderRows() {
+        let html = `<thead><tr><th>ID</th><th>Question</th><th>Answer before</th><th>Answer after</th><th>Retrieval before</th><th>Retrieval after</th></tr></thead><tbody>`;
+        for (const id of ids) {
+          const x = B.get(id), y = C.get(id), r = y || x;
+          if (filter !== 'all' && filter !== 'changed' && r.category !== filter) continue;
+          if (filter === 'changed' && x && y && x.answer_pass === y.answer_pass) continue;
+          html += `<tr class="q" tabindex="0" data-id="${id}"><td class="num">${id}</td><td>${esc(r.turns.join(' → '))}</td>` +
+            `<td>${x ? mark(x.answer_pass) : '–'}</td><td>${y ? mark(y.answer_pass) : '–'}</td>` +
+            `<td>${x ? mark(x.retrieval_pass, x.retrieval_scored) : '–'}</td><td>${y ? mark(y.retrieval_pass, y.retrieval_scored) : '–'}</td></tr>` +
+            `<tr class="detail" data-for="${id}" hidden><td colspan="6">` +
+            [['Before', x], ['After', y]].map(([lbl, z]) => z ? `<div><strong>${lbl}</strong> <span class="why">(${esc(z.answer_why)}${z.retrieval_scored ? `; retrieval recall ${z.retrieval_recall}` : ''}${z.tools.length ? `; tools: ${esc(z.tools.join(', '))}` : ''})</span>` +
+              `<div class="ans">${esc(z.answer || z.error || '')}</div></div>` : '').join('') +
+            `</td></tr>`;
+        }
+        const tbl = document.getElementById('questions');
+        tbl.innerHTML = html + '</tbody>';
+        tbl.querySelectorAll('tr.q').forEach((row) => {
+          const toggle = () => { const d = tbl.querySelector(`tr.detail[data-for="${row.dataset.id}"]`); d.hidden = !d.hidden; };
+          row.addEventListener('click', toggle);
+          row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+        });
+      }
+      renderRows();
+    }).catch(() => { document.getElementById('subtitle').textContent = 'No eval results published yet.'; });
+  </script>
+</body>
+</html>

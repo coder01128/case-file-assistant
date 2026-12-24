@@ -1,94 +1,69 @@
-import { createClient } from '@supabase/supabase-js';
-import OpenAI from 'openai';
-import Anthropic from '@anthropic-ai/sdk';
+// POST /api/query  { question: string, history?: [{ role, content }] }
+// → { answer_blocks, answer_text, sources, cited, trace }
+//
+// Order of checks: CORS origin → method → input → rate limit → spend cap →
+// pipeline. API keys stay server-side; nothing secret is ever logged.
 
-const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+import { answerQuestion } from '../lib/pipeline.js';
+import {
+  ALLOWED_ORIGINS, LIMITS, visitorKey, checkRateLimit, reserveSpend, settleSpend,
+} from '../lib/guard.js';
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  const origin = req.headers.origin;
+  res.setHeader('Vary', 'Origin');
+  if (origin) {
+    if (!ALLOWED_ORIGINS.includes(origin)) return res.status(403).json({ error: 'Origin not allowed.' });
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  }
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
+  const { question, history } = req.body || {};
+  if (typeof question !== 'string' || !question.trim()) return res.status(400).json({ error: 'Question is required.' });
+  if (question.length > LIMITS.maxQuestionChars) {
+    return res.status(400).json({ error: `Questions are limited to ${LIMITS.maxQuestionChars} characters.` });
+  }
+  if (history != null && (!Array.isArray(history) || history.length > 12 || JSON.stringify(history).length > 20000)) {
+    return res.status(400).json({ error: 'History is too long.' });
   }
 
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
-
-  const { question } = req.body || {};
-
-  if (!question || typeof question !== 'string' || !question.trim()) {
-    return res.status(400).json({ error: 'Question is required' });
-  }
-
+  let reserved = false;
+  let cost = 0;
   try {
-    const embeddingResponse = await openai.embeddings.create({
-      model: 'text-embedding-3-small',
-      input: question.trim(),
-    });
-    const queryEmbedding = embeddingResponse.data[0].embedding;
-
-    const { data: chunks, error: matchError } = await supabase.rpc('match_documents', {
-      query_embedding: queryEmbedding,
-      match_threshold: 0.3,
-      match_count: 5,
-    });
-
-    if (matchError) {
-      throw new Error(`Supabase match error: ${matchError.message}`);
+    const limit = await checkRateLimit(visitorKey(req));
+    if (!limit.allowed) {
+      const retry = Math.max(1, Math.ceil((new Date(limit.reset_at) - Date.now()) / 1000));
+      res.setHeader('Retry-After', String(retry));
+      return res.status(429).json({
+        error: limit.scope === 'minute'
+          ? `Too many questions in a minute. Try again in ${retry} seconds.`
+          : 'Daily question limit reached for this visitor. Try again tomorrow.',
+      });
     }
 
-    const seen = new Map();
-    for (const c of chunks || []) {
-      if (!seen.has(c.case_id) || c.similarity > seen.get(c.case_id).similarity) {
-        seen.set(c.case_id, c);
-      }
+    const spend = await reserveSpend();
+    if (!spend.allowed) {
+      return res.status(429).json({ error: 'The demo has reached its daily spending cap. It resets at 00:00 UTC.' });
     }
-    const dedupedChunks = [...seen.values()];
+    reserved = true;
 
-    const hasResults = dedupedChunks.length > 0;
-
-    let contextBlock = '';
-    if (hasResults) {
-      contextBlock = dedupedChunks
-        .map(
-          (c) =>
-            `--- CASE FILE EXCERPT ---\nCase ID: ${c.case_id}\nClient: ${c.client_name}\nContent: ${c.chunk_text}\n---`
-        )
-        .join('\n\n');
-    } else {
-      contextBlock = '(No matching case file excerpts were found for this query.)';
-    }
-
-    const systemPrompt = `You are a case file assistant for a personal injury funding company. Answer the user's question using ONLY the case file excerpts provided below. Cite the case ID (e.g. HRF-2024-0042) for every claim. If the provided excerpts do not contain enough information to answer, say so — do not guess or use outside knowledge. If the question asks for numerical aggregation, show your working.
-
-${contextBlock}`;
-
-    const message = await anthropic.messages.create({
-      model: 'claude-sonnet-4-6',
-      max_tokens: 1024,
-      system: systemPrompt,
-      messages: [{ role: 'user', content: question.trim() }],
+    const result = await answerQuestion({ question: question.trim(), history: history || [] });
+    cost = result.cost_usd;
+    return res.status(200).json({
+      answer_text: result.answer_text,
+      answer_blocks: result.answer_blocks,
+      sources: result.sources,
+      cited: result.cited,
+      trace: result.trace,
     });
-
-    const answer = message.content[0].text;
-
-    const sources = hasResults
-      ? dedupedChunks.map((c) => ({
-          case_id: c.case_id,
-          client_name: c.client_name,
-          chunk_text: c.chunk_text,
-          similarity: c.similarity,
-        }))
-      : [];
-
-    return res.status(200).json({ answer, sources });
   } catch (err) {
     console.error('Query pipeline error:', err.message);
-    return res.status(500).json({ error: 'Failed to process query. Please try again.' });
+    cost = LIMITS.reserveUsd; // usage of a failed run is unknown: keep the full reservation
+    return res.status(500).json({ error: 'Failed to process the question. Please try again.' });
+  } finally {
+    if (reserved) await settleSpend(cost);
   }
 }
