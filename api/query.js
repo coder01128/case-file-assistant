@@ -63,7 +63,8 @@ export default async function handler(req, res) {
   } catch (err) {
     console.error('Query pipeline error:', redact(err.message));
     cost = LIMITS.reserveUsd; // usage of a failed run is unknown: keep the full reservation
-    return res.status(500).json({ error: 'Failed to process the question. Please try again.' });
+    // `code` is a stage + HTTP status only (e.g. "claude:401"), never a message
+    return res.status(500).json({ error: 'Failed to process the question. Please try again.', code: err.code || 'server:error' });
   } finally {
     if (reserved) await settleSpend(cost);
   }

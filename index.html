@@ -261,7 +261,7 @@
         });
         const data = await res.json().catch(() => ({}));
         turn.querySelector('.loading').remove();
-        if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+        if (!res.ok) throw new Error((data.error || `Request failed (${res.status})`) + (data.code ? ` [${data.code}]` : ''));
         renderAnswer(turn, n, data, performance.now() - started);
         history.push({ role: 'user', content: question }, { role: 'assistant', content: data.answer_text });
         history = history.slice(-HISTORY_TURNS * 2);
