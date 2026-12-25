@@ -4,7 +4,7 @@ import { tidyBlocks } from '../lib/tidy.js';
 
 const ROW = 'HRF-2024-0071 — Ashley Robinson — dog bite, in litigation, Whitfield Injury Law, funding $5,000 (approved).';
 const sources = new Map([
-  ['r', { kind: 'record', blocks: ['Treating doctor: Dr. Raymond Chen', 'Law firm: Morgan Legal Group', 'Accident: dog bite on July 7, 2023 (2023-07-07)', 'Funding status: disbursed'] }],
+  ['r', { kind: 'record', blocks: ['Treating doctor: Dr. Raymond Chen', 'Law firm: Morgan Legal Group', 'Accident: dog bite on July 7, 2023 (2023-07-07)', 'Funding status: disbursed', 'Surgery status: completed', 'Funding amount: $28,000'] }],
   ['q', { kind: 'query', blocks: ['Count of matching cases: 3.', 'Total funding (sum of funding amounts) across the 3 matching cases: $60,000.', ROW,
     'Lowest funding amount among the 4 matching cases: $5,000, held by 1 case(s): HRF-2024-0071.'] }],
   ['c', { kind: 'query', blocks: ['Filters: case_status = settled. Checked 30 case records; 9 matched.', 'Count of matching cases: 9.',
@@ -29,7 +29,19 @@ const cases = [
   ['same, inside brackets', [own('- HRF-2024-0071, Ashley Robinson: bitten ('), cite('q', 2), own(')')], '- HRF-2024-0071, Ashley Robinson: bitten (dog bite, in litigation, Whitfield Injury Law, funding $5,000 (approved).)'],
   ['only ID and name copied', [own('- HRF-2024-0071, Ashley Robinson'), cite('q', 2, 'HRF-2024-0071 — Ashley Robinson'), own('\n- next')], '- HRF-2024-0071, Ashley Robinson\n- next'],
   ['copy starts just after the name', [own('- HRF-2024-0071, Ashley Robinson '), cite('q', 2, 'dog bite, in litigation, Whitfield Injury Law')], '- HRF-2024-0071, Ashley Robinson — dog bite, in litigation, Whitfield Injury Law'],
+  // a record line copied into the middle of a sentence
+  ['first word there twice', [own('Yes. The only Martinez on file is Maria Martinez, and her record shows surgery '), cite('r', 4), own('. Her notes agree.')], 'Yes. The only Martinez on file is Maria Martinez, and her record shows the surgery status as completed. Her notes agree.'],
+  ['after a verb', [own('Her record lists '), cite('r', 4), own('.')], 'Her record lists the surgery status as completed.'],
+  ['full stop inside the copy', [own('Her record lists '), cite('r', 4, 'Surgery status: completed.'), own(' Her notes agree.')], 'Her record lists the surgery status as completed. Her notes agree.'],
+  ['label already said', [own('The funding amount is '), cite('r', 5), own('.')], 'The funding amount is $28,000.'],
+  ['after "its"', [own('It is a dog bite case, and its '), cite('r', 5), own('.')], 'It is a dog bite case, and its funding amount is $28,000.'],
+  ['two lines', [own('The record lists '), { text: 'Funding status: disbursed; Surgery status: completed', citations: [{ source: 'r', start: 3, end: 5 }] }, own('.')], 'The record lists the funding status as disbursed and the surgery status as completed.'],
+  ['two copies in one sentence', [own('The record lists '), cite('r', 5), own(' and '), cite('r', 3), own('.')], 'The record lists the funding amount as $28,000 and the funding status as disbursed.'],
+  ['source named, value already said', [own('The firm is Morgan Legal Group, according to the case record '), cite('r', 1), own('.')], 'The firm is Morgan Legal Group, according to the case record.', 1],
+  ['value already said, after a comma', [own('She is treated by Dr. Raymond Chen, '), cite('r', 0), own('.')], 'She is treated by Dr. Raymond Chen.', 1],
   // must be left alone
+  ['value alone would lose its meaning', [own('Case HRF-2024-0071 is recorded as '), cite('r', 4), own('.')], null],
+  ['copy is the subject', [own('It is over, as '), cite('r', 4), own(' shows.')], null],
   ['count completes a sentence', [own('Three cases match. The total of 3 comes from '), cite('q', 0)], null],
   ['row after a finished sentence that names the case', [own('The lowest is Ashley Robinson (HRF-2024-0071). '), cite('q', 2)], null],
   ['row after another case is named', [own('- HRF-2024-0071, Ashley Robinson, then HRF-2024-0072 '), cite('q', 2)], null],
@@ -42,7 +54,7 @@ const cases = [
   ['value not stated before', [own('Here is what is on file. '), cite('r', 0)], null],
   ['wrong count before', [own('There were 13 accidents. '), cite('q', 0)], null],
   ['lowest, case not named', [own('The lowest is $5,000. '), cite('q', 3)], null],
-  ['line completes a sentence', [own('Dr. Raymond Chen treats her; the record lists '), cite('r', 0)], null],
+  ['line completes a sentence', [own('Dr. Raymond Chen treats her; the record lists '), cite('r', 0)], 'Dr. Raymond Chen treats her; the record lists the treating doctor as Dr. Raymond Chen'],
   ['date worded differently', [own('It was a dog bite on the seventh of July. '), cite('r', 2)], null],
   ['row in a list', [own('Three cases:\n- '), cite('q', 2)], null],
   ['row after a sentence', [own('It is HRF-2024-0071. '), cite('q', 2)], null],
