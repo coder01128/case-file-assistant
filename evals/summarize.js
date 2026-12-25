@@ -29,7 +29,20 @@ const slim = (run) => run && {
   })),
 };
 
-const summary = { generated_at: new Date().toISOString(), runs: Object.fromEntries(Object.entries(runs).filter(([, v]) => v).map(([k, v]) => [k, slim(v)])) };
+// The larger checks: totals only, the answers stay in their own files
+const brief = (run) => run && { label: run.label, model: run.model, run_at: run.run_at, repeat: run.repeat ?? 1, overall: run.overall,
+  stability: run.stability, by_category: run.by_category, latency_ms: run.latency_ms, cost_usd: run.cost_usd,
+  fails: run.results.filter((r) => !r.answer.pass).map((r) => ({ id: r.id, question: r.turns.join(' → '), answer: r.answers.at(-1), why: r.answer.why })) };
+const holdout = load('holdout-claude-haiku-5-5');
+const checks = {
+  generated: brief(load('generated-current')), generated_before: brief(load('generated-before')),
+  docs: brief(load('docs-current')),
+  holdout: holdout && { model: holdout.model, passed: holdout.passed, total: holdout.total,
+    fails: holdout.results.filter((r) => !r.pass).map((r) => ({ id: r.id, question: r.turns.join(' → '), answer: r.answer, why: r.notes.join('; ') })) },
+  grader: load('grader-validation')?.table,
+};
+
+const summary = { generated_at: new Date().toISOString(), checks, runs: Object.fromEntries(Object.entries(runs).filter(([, v]) => v).map(([k, v]) => [k, slim(v)])) };
 writeFileSync(join(here, 'results', 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
 
 const cols = Object.keys(summary.runs);
@@ -52,6 +65,7 @@ for (const cat of cats) {
 lines.push(`| Median latency | ${cols.map((c) => `${((summary.runs[c].latency_ms.median || 0) / 1000).toFixed(1)} s`).join(' | ')} |`);
 lines.push(`| Eval run cost (pipeline) | ${cols.map((c) => `$${summary.runs[c].cost_usd.pipeline}`).join(' | ')} |`);
 lines.push(`| Model | ${cols.map((c) => `\`${summary.runs[c].model}\``).join(' | ')} |`);
+lines.push(`| Average cost per question | ${cols.map((c) => `$${(summary.runs[c].cost_usd.pipeline / summary.runs[c].overall.questions).toFixed(4)}`).join(' | ')} |`);
 console.log(lines.join('\n'));
 
 for (const c of cols) {

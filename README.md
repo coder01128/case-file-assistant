@@ -9,7 +9,7 @@ A retrieval-augmented generation (RAG) demo: ask natural-language questions abou
 37 eval questions with expected answers computed from [`scripts/cases.json`](scripts/cases.json). Retrieval and answer are scored separately:
 
 - **Retrieval** passes when the evidence the answer needs, for every case involved, reached the model.
-- **Answer** passes when the final answer is right. Values, numbers and case lists are checked exactly; a small LLM judge (`claude-haiku-5-5`) is used only for "the files don't hold this" questions.
+- **Answer** passes when the final answer is right. Values are matched as text. For case lists and numbers, a small model reads which cases or figure the answer gives, **without seeing the expected result**, and code compares them. A small LLM judge (`claude-haiku-5-5`) decides only the "the files don't hold this" questions. Every run in this README is scored with the same graders.
 
 <!-- EVAL_TABLE_START -->
 | Metric | Before: original pipeline | After: new pipeline (live) | New pipeline, original model | New pipeline, Opus |
@@ -21,32 +21,40 @@ A retrieval-augmented generation (RAG) demo: ask natural-language questions abou
 | totals: answer / retrieval | 0/7 (0%) / 0/7 (0%) | 7/7 (100%) / 7/7 (100%) | 7/7 (100%) / 7/7 (100%) | 7/7 (100%) / 7/7 (100%) |
 | follow-ups: answer / retrieval | 0/5 (0%) / 0/5 (0%) | 5/5 (100%) / 5/5 (100%) | 5/5 (100%) / 3/5 (60%) | 5/5 (100%) / 5/5 (100%) |
 | unanswerable: answer / retrieval | 5/5 (100%) / n/a | 5/5 (100%) / n/a | 5/5 (100%) / n/a | 5/5 (100%) / n/a |
-| Median latency | 3.2 s | 4.6 s | 6.0 s | 5.0 s |
-| Eval run cost (pipeline) | $0.1958 | $0.0293 | $0.5454 | $0.8667 |
-| Average cost per question | $0.0053 | $0.0008 | $0.0147 | $0.0234 |
+| Median latency | 3.2 s | 3.5 s | 6.0 s | 5.0 s |
+| Eval run cost (pipeline) | $0.1958 | $0.0194 | $0.5454 | $0.8667 |
+| Average cost per question | $0.0053 | $0.0005 | $0.0147 | $0.0234 |
 | Model | `claude-sonnet-4-6` | `claude-haiku-5-5` | `claude-sonnet-4-6` | `claude-opus-5-6` |
 <!-- EVAL_TABLE_END -->
 
-**Design or model?** The new pipeline scores 37/37 on three different models: the original `claude-sonnet-4-6`, `claude-opus-5-6` and the small `claude-haiku-5-5`. So the gain comes from the design (tool routing, structured records, exact search), not from the model. The live site runs `claude-haiku-5-5`: same score as Opus, slightly faster, at about 1/30th of the cost (under a tenth of a cent per question). Retrieval had no misses after the change, so hybrid search and re-ranking were not added.
+**Design or model?** The new pipeline scores 37/37 on three different models: the original `claude-sonnet-4-6`, `claude-opus-5-6` and the small `claude-haiku-5-5`. So the gain comes from the design (tool routing, structured records, exact search), not from the model. The live site runs `claude-haiku-5-5`: same score as Opus at a small fraction of the cost (about a twentieth of a cent per question). The Sonnet and Opus columns were run before the citation change described below. Hybrid search and re-ranking were not added, because retrieval left almost nothing for them to fix.
 
-### Beyond the main eval: document search, citations, overfitting
+### Beyond the main eval: 539 generated questions, citations, overfitting
 
-The main set mostly exercises the record tools: only 1 of its 37 questions needed document search. Three further checks were added afterwards, without changing the pipeline:
+37 questions is a small set, so [`evals/generated.js`](evals/generated.js) builds 539 more from the case data, covering every field, filter value and case. Each was asked three times on the live model:
 
-| Check | `claude-haiku-5-5` (live) | `claude-opus-5-5` |
-|---|---|---|
-| **Document-only set** (13 questions whose answers exist only in the documents, including meaning matches such as "neck" for "cervical"): retrieval | 13/13 | 13/13 |
-| Document-only set: every needed case cited with a passage holding the fact | 13/13 | 12/13 |
-| **Citation coverage on the main set** (every case or total in the answer cited with supporting text) | 26/32 | 32/32 |
-| Citations pointing at a case the question is about | 100% main, 96% documents | 100% main, 93% documents |
-| Cost per question, main / documents | $0.0007 / $0.0019 | $0.023 / $0.045 |
+| Category | Answers correct | Retrieval | Every case or total cited |
+|---|---|---|---|
+| single facts | 448/450 | 450/450 | 444/450 |
+| filters | 255/255 | 237/237 | 237/237 |
+| counts | 222/222 | 210/210 | 185/210 |
+| totals | 192/192 | 192/192 | 179/192 |
+| rankings | 63/63 | 63/63 | 63/63 |
+| follow-ups | 111/111 | 102/102 | 95/102 |
+| document search | 174/174 | 174/174 | 156/174 |
+| unanswerable | 150/150 | n/a | n/a |
+| **All** | **1615/1617 (99.9%)** | **1428/1428 (100%)** | **1359/1428 (95.2%)** |
 
-- **Citations:** no citation on either model pointed at the wrong case; the off-target ones are cases an answer mentions on purpose ("Joseph Anderson: wrist, not forearm, so left off"). Haiku's weak spot is coverage: of its 6 automatic fails, one is a grader miss (a correct citation phrased differently), and on the other 5 answers some claims carry no citation (mostly totals and follow-ups). When an answer has none, the UI says so.
-- **Document-only answers:** 9/13 on the automatic check for both models, 13/13 on manual review. The four automatic fails are correct answers that also mention other cases as context, which the strict list grader counts as wrong. The grader was left strict rather than loosened after seeing results.
-- **Held-out check for overfitting** ([`evals/holdout.js`](evals/holdout.js)): 25 questions written after the build (synonyms, typos, ambiguous names, thresholds, rankings, a median, a false premise, a document-only ranking). Haiku: 25/25 on manual review, 22/25 automatic (same grader issue).
-- **Limits:** 30 synthetic cases with templated documents, one run per question, and the extra questions were written and reviewed by the same author. This is a demo-scale check, not a benchmark.
+- **Consistency:** 537 of 539 questions passed all three times (95% interval 98.7–99.9%). The two failures were each one attempt out of three, and both were right answers in other words ("broken hip" for "fracture", "C5-C6 level of the neck" for "cervical").
+- **Citations were the weak spot, and improved.** With the earlier prompt, every needed case or total was cited in 73% of answers (349/476, one run). A stricter citation instruction raised that to 95%, and from 26/32 to 31/32 on the main set. When an answer has no citation, the UI says so.
+- **The cost of that change:** Haiku now copies record lines into its answers more often ("Her doctor is Dr. Chen. Treating doctor: Dr. Chen."). [`lib/tidy.js`](lib/tidy.js) removes a copied line when the answer has already stated the fact, and moves its citation to the sentence before. That cut answers with copied field or query lines from 44% to 25%; with the earlier prompt it was 19%.
+- **Testing the grader:** the first list grader failed correct answers that mentioned another case as context. The current one passed all 60 answers reviewed as correct (the first passed 53) and caught all 94 copies with an error put in ([`evals/validate-grader.js`](evals/validate-grader.js)).
+- **Document-only set** (13 questions whose answers exist only in the documents, such as "neck" for "cervical"): 13/13 answers, retrieval and citations. `claude-opus-5-5`, on the earlier prompt: 13/13, 13/13 and 12/13.
+- **Held-out check for overfitting** ([`evals/holdout.js`](evals/holdout.js)): 25 questions written after the original build (synonyms, typos, ambiguous names, a median, a false premise). 24/25 automatic, 25/25 on manual review: the miss answered "Eleven" where the check looks for "11".
 
-Results: `evals/results/docs-*.json`, `current-citations.json`, `current-opus55.json`, `holdout-*.json`.
+**Limits.** This is a demo-scale check, not a benchmark. There are 30 synthetic cases with templated documents, and the generated questions follow templates too, so near-100% shows reliability on this data, not performance on messy real files. The set is too easy to separate good models. The questions were written and reviewed by the same author, and a few expected answers and wording checks were corrected after reading failed answers.
+
+Results: `evals/results/generated-*.json`, `docs-*.json`, `holdout-*.json`, `grader-validation.json`. `current-citations.json` and `current-opus55.json` are main-set runs on the earlier prompt.
 
 ### Why the original pipeline failed
 
@@ -117,6 +125,7 @@ Browser ──POST /api/query { question, history }──▶ Vercel function
    node scripts/seed-database.js --legacy && node evals/run.js --pipeline baseline
    node scripts/seed-database.js && node evals/run.js --pipeline current
    node evals/run.js --set docs        # document-only questions
+   node evals/run.js --set generated --repeat 3 --concurrency 50   # about $0.90
    node evals/holdout.js               # held-out questions
    node evals/summarize.js current-sonnet46 current-opus56
    ```
@@ -131,7 +140,7 @@ setup-database.sql     schema, functions, RLS, env vars (single source of truth)
 index.html             chat UI
 evals.html             eval scores page
 api/query.js           serverless entry: guards + pipeline
-lib/                   pipeline, tools, guards, pricing, vocab, redaction
+lib/                   pipeline, tools, answer cleanup, guards, pricing, vocab, redaction
 scripts/               generator, seeder, cases.json, local server
 evals/                 questions, graders, runner, results
 ```

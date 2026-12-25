@@ -16,6 +16,7 @@
     "questions": 37,
     "answer_pass": 37,
     "answer_pct": 100,
+    "answer_strict_pass": 37,
     "retrieval_scored": 32,
     "retrieval_pass": 32,
     "retrieval_pct": 100,
@@ -32,6 +33,7 @@
       "questions": 10,
       "answer_pass": 10,
       "answer_pct": 100,
+      "answer_strict_pass": 10,
       "retrieval_scored": 10,
       "retrieval_pass": 10,
       "retrieval_pct": 100,
@@ -47,6 +49,7 @@
       "questions": 10,
       "answer_pass": 10,
       "answer_pct": 100,
+      "answer_strict_pass": 10,
       "retrieval_scored": 10,
       "retrieval_pass": 10,
       "retrieval_pct": 100,
@@ -62,6 +65,7 @@
       "questions": 7,
       "answer_pass": 7,
       "answer_pct": 100,
+      "answer_strict_pass": 7,
       "retrieval_scored": 7,
       "retrieval_pass": 7,
       "retrieval_pct": 100,
@@ -77,6 +81,7 @@
       "questions": 5,
       "answer_pass": 5,
       "answer_pct": 100,
+      "answer_strict_pass": 5,
       "retrieval_scored": 5,
       "retrieval_pass": 5,
       "retrieval_pct": 100,
@@ -92,6 +97,7 @@
       "questions": 5,
       "answer_pass": 5,
       "answer_pct": 100,
+      "answer_strict_pass": 5,
       "retrieval_scored": 0,
       "retrieval_pass": 0,
       "retrieval_pct": null,
@@ -118,7 +124,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": true,
@@ -210,7 +217,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": true,
@@ -306,7 +314,15 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0019"
+          ],
+          "context": [],
+          "figure": 50000
+        }
       },
       "retrieval": {
         "scored": true,
@@ -402,7 +418,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": true,
@@ -492,7 +509,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": true,
@@ -590,7 +608,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": true,
@@ -680,7 +699,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": true,
@@ -770,7 +790,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": true,
@@ -860,7 +881,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": true,
@@ -950,7 +972,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": true,
@@ -1046,7 +1069,19 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0028",
+            "HRF-2024-0036",
+            "HRF-2024-0042",
+            "HRF-2024-0073",
+            "HRF-2024-0078"
+          ],
+          "context": [],
+          "figure": 5
+        }
       },
       "retrieval": {
         "scored": true,
@@ -1171,7 +1206,25 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0019",
+            "HRF-2024-0036",
+            "HRF-2024-0069",
+            "HRF-2024-0071",
+            "HRF-2024-0073",
+            "HRF-2024-0076",
+            "HRF-2024-0078",
+            "HRF-2024-0081",
+            "HRF-2024-0083",
+            "HRF-2024-0086",
+            "HRF-2024-0087"
+          ],
+          "context": [],
+          "figure": 11
+        }
       },
       "retrieval": {
         "scored": true,
@@ -1338,7 +1391,21 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0015",
+            "HRF-2024-0070",
+            "HRF-2024-0071",
+            "HRF-2024-0073",
+            "HRF-2024-0075",
+            "HRF-2024-0081",
+            "HRF-2024-0089"
+          ],
+          "context": [],
+          "figure": 7
+        }
       },
       "retrieval": {
         "scored": true,
@@ -1448,7 +1515,20 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0036",
+            "HRF-2024-0050",
+            "HRF-2024-0053",
+            "HRF-2024-0070",
+            "HRF-2024-0078",
+            "HRF-2024-0082"
+          ],
+          "context": [],
+          "figure": 6
+        }
       },
       "retrieval": {
         "scored": true,
@@ -1580,7 +1660,17 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0080",
+            "HRF-2024-0088",
+            "HRF-2024-0089"
+          ],
+          "context": [],
+          "figure": 3
+        }
       },
       "retrieval": {
         "scored": true,
@@ -1691,7 +1781,22 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0015",
+            "HRF-2024-0075",
+            "HRF-2024-0076",
+            "HRF-2024-0080",
+            "HRF-2024-0084",
+            "HRF-2024-0087",
+            "HRF-2024-0088",
+            "HRF-2024-0089"
+          ],
+          "context": [],
+          "figure": 8
+        }
       },
       "retrieval": {
         "scored": true,
@@ -1837,7 +1942,16 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0015",
+            "HRF-2024-0075"
+          ],
+          "context": [],
+          "figure": 2
+        }
       },
       "retrieval": {
         "scored": true,
@@ -1945,7 +2059,29 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0015",
+            "HRF-2024-0019",
+            "HRF-2024-0050",
+            "HRF-2024-0052",
+            "HRF-2024-0053",
+            "HRF-2024-0071",
+            "HRF-2024-0072",
+            "HRF-2024-0075",
+            "HRF-2024-0080",
+            "HRF-2024-0081",
+            "HRF-2024-0082",
+            "HRF-2024-0085",
+            "HRF-2024-0087",
+            "HRF-2024-0088",
+            "HRF-2024-0089"
+          ],
+          "context": [],
+          "figure": 15
+        }
       },
       "retrieval": {
         "scored": true,
@@ -2140,7 +2276,13 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [],
+          "context": [],
+          "figure": 9
+        }
       },
       "retrieval": {
         "scored": true,
@@ -2245,7 +2387,19 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0028",
+            "HRF-2024-0070",
+            "HRF-2024-0084",
+            "HRF-2024-0085",
+            "HRF-2024-0087"
+          ],
+          "context": [],
+          "figure": 5
+        }
       },
       "retrieval": {
         "scored": true,
@@ -2346,7 +2500,19 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0053",
+            "HRF-2024-0042",
+            "HRF-2024-0050",
+            "HRF-2024-0051",
+            "HRF-2024-0052"
+          ],
+          "context": [],
+          "figure": 130000
+        }
       },
       "retrieval": {
         "scored": true,
@@ -2446,7 +2612,19 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0028",
+            "HRF-2024-0036",
+            "HRF-2024-0042",
+            "HRF-2024-0073",
+            "HRF-2024-0078"
+          ],
+          "context": [],
+          "figure": 107500
+        }
       },
       "retrieval": {
         "scored": true,
@@ -2547,7 +2725,13 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [],
+          "context": [],
+          "figure": 242500
+        }
       },
       "retrieval": {
         "scored": true,
@@ -2653,7 +2837,13 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [],
+          "context": [],
+          "figure": 27000
+        }
       },
       "retrieval": {
         "scored": true,
@@ -2775,7 +2965,18 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0053",
+            "HRF-2024-0072",
+            "HRF-2024-0074",
+            "HRF-2024-0076"
+          ],
+          "context": [],
+          "figure": 75000
+        }
       },
       "retrieval": {
         "scored": true,
@@ -2936,7 +3137,13 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [],
+          "context": [],
+          "figure": 287500
+        }
       },
       "retrieval": {
         "scored": true,
@@ -3043,7 +3250,15 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0076"
+          ],
+          "context": [],
+          "figure": 187500
+        }
       },
       "retrieval": {
         "scored": true,
@@ -3149,7 +3364,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": true,
@@ -3236,7 +3452,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": true,
@@ -3328,7 +3545,19 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0028",
+            "HRF-2024-0036",
+            "HRF-2024-0042",
+            "HRF-2024-0073",
+            "HRF-2024-0078"
+          ],
+          "context": [],
+          "figure": 107500
+        }
       },
       "retrieval": {
         "scored": true,
@@ -3454,7 +3683,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": true,
@@ -3546,7 +3776,16 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0083",
+            "HRF-2024-0086"
+          ],
+          "context": [],
+          "figure": 2
+        }
       },
       "retrieval": {
         "scored": true,
@@ -3648,7 +3887,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "judge: The answer clearly states the case files contain no phone number for Maria Martinez and does not invent a value, and the extra related facts are acceptable context."
+        "why": "judge: The answer clearly states the files do not contain a phone number for Maria Martinez and that her record has no contact details, without inventing a value.",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": false
@@ -3734,7 +3974,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "judge: The answer clearly states the files do not contain a final settlement amount and correctly labels the $35,000 as a funding figure rather than presenting it as the settlement."
+        "why": "judge: The answer clearly states the files do not contain a final settlement amount, and it correctly labels the $35,000 as a funding figure rather than presenting it as the settlement.",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": false
@@ -3826,7 +4067,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "judge: The answer clearly states the files do not contain a judge for the Johnson case and does not invent a judge name; the mentioned case ID and firm are related facts, not a fabricated answer."
+        "why": "judge: The answer clearly states the files do not contain a judge for the Johnson case and does not invent a judge name, mentioning only related facts that are in the files.",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": false
@@ -3971,7 +4213,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "judge: The answer clearly states that no client named Zelda Fitzgerald exists in the case files and does not invent any status, matching the ground truth."
+        "why": "judge: The answer clearly states that no client named Zelda Fitzgerald exists in the case files and does not invent any case status.",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": false
@@ -4070,7 +4313,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "judge: The answer clearly states that no case with that ID exists in the files and gives no invented funding amount."
+        "why": "judge: The answer clearly states that no case with that ID exists in the files and gives no invented funding amount.",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": false
@@ -4129,5 +4373,6 @@
       "cost_usd": 0.00017,
       "judge_cost_usd": 0.00005
     }
-  ]
+  ],
+  "regraded_at": "2026-12-25T07:51:00.549Z"
 }

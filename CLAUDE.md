@@ -10,7 +10,7 @@ Portfolio evidence for job applications — not a production system. Pragmatic c
 
 - **Supabase** — Postgres + pgvector (exact cosine search, no ANN index), plus rate-limit and spend tables
 - **OpenAI `text-embedding-3-small`** — embeddings (1536 dims)
-- **Claude API (`claude-haiku-5-5`, effort `low`)** — tool routing + answer with `search_result` citations. Override with `CLAUDE_MODEL`. Same eval score as Opus 5.6 at ~1/30th the cost (~$0.0008/question).
+- **Claude API (`claude-haiku-5-5`, effort `low`)** — tool routing + answer with `search_result` citations. Override with `CLAUDE_MODEL`. Same eval score as Opus 5.6 at a small fraction of the cost (~$0.0005 vs ~$0.023 a question).
 - **Vanilla HTML/JS** — `index.html` (chat) and `evals.html` (scores), no build step
 - **Vercel** — static hosting + serverless function `api/query.js`
 
@@ -24,6 +24,7 @@ api/query.js              ← Vercel function: CORS → validation → rate limi
 lib/
   pipeline.js             ← Claude tool loop, citations, answer trace
   tools.js                ← query_cases / get_case / search_documents (definitions + executors)
+  tidy.js                 ← drops source lines the answer repeats word for word, keeps their citations
   guard.js                ← rate limit, daily spend cap, allowed origins
   pricing.js              ← token prices for cost tracking
   vocab.js                ← enum values shared by the generator and the tools
@@ -34,8 +35,12 @@ scripts/
   local-server.js         ← local UI testing only (not the Vercel CLI)
 evals/
   questions.js            ← 37 main questions + 13 document-only (DOC_QUESTIONS), expected answers computed from cases.json
+  generated.js            ← 539 questions generated from cases.json: every field, filter value and case
+  extract.js              ← reads which cases / figure an answer presents, without seeing the expected result
+  validate-grader.js      ← checks the grader on reviewed answers and on the same answers with errors put in
   grade.js                ← retrieval, answer and citation graders (LLM judge only for unanswerable)
-  run.js                  ← node evals/run.js --pipeline baseline|current [--set main|docs] [--label x]
+  run.js                  ← node evals/run.js --pipeline baseline|current [--set main|docs|generated] [--repeat 3] [--label x]
+  test-tidy.js            ← offline tests for lib/tidy.js
   holdout.js              ← 25 held-out questions written after the build (overfitting check)
   regrade.js              ← re-score saved answers after a grader fix
   summarize.js            ← writes evals/results/summary.json + README table

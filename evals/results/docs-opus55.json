@@ -14,8 +14,9 @@
     "citation_precision": 0.925,
     "citations_total": 67,
     "questions": 13,
-    "answer_pass": 9,
-    "answer_pct": 69.2,
+    "answer_pass": 13,
+    "answer_pct": 100,
+    "answer_strict_pass": 9,
     "retrieval_scored": 13,
     "retrieval_pass": 13,
     "retrieval_pct": 100,
@@ -30,8 +31,9 @@
       "citation_precision": 0.925,
       "citations_total": 67,
       "questions": 13,
-      "answer_pass": 9,
-      "answer_pct": 69.2,
+      "answer_pass": 13,
+      "answer_pct": 100,
+      "answer_strict_pass": 9,
       "retrieval_scored": 13,
       "retrieval_pass": 13,
       "retrieval_pct": 100,
@@ -58,7 +60,19 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0036",
+            "HRF-2024-0078",
+            "HRF-2024-0080",
+            "HRF-2024-0087",
+            "HRF-2024-0085"
+          ],
+          "context": [],
+          "figure": null
+        }
       },
       "retrieval": {
         "scored": true,
@@ -359,7 +373,22 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0084",
+            "HRF-2024-0015",
+            "HRF-2024-0072",
+            "HRF-2024-0028",
+            "HRF-2024-0051",
+            "HRF-2024-0086",
+            "HRF-2024-0077",
+            "HRF-2024-0042"
+          ],
+          "context": [],
+          "figure": null
+        }
       },
       "retrieval": {
         "scored": true,
@@ -585,7 +614,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": true,
@@ -692,8 +722,20 @@
         "Three clients have prognosis reports estimating more than 12 months of ongoing treatment:\n- Daniel Martin (HRF-2024-0072): The prognosis indicates that Daniel Martin will require ongoing medical treatment for an estimated 21 months.\n- Dorothy Rodriguez (HRF-2024-0086): The prognosis indicates that Dorothy Rodriguez will require ongoing medical treatment for an estimated 23 months.\n- David Robinson (HRF-2024-0028): The prognosis indicates that David Robinson will require ongoing medical treatment for an estimated 23 months.\n\nI found five other prognosis reports, and all of them estimate a year or less. For example, Lisa Davis (HRF-2024-0077) has an estimated 11 months. The records don't have a field for how long treatment will last, so I had to find these by searching the documents, which only shows the top matches. Two different searches found the same eight prognosis reports, but I can't be sure there aren't others."
       ],
       "answer": {
-        "pass": false,
-        "why": "missing [] extra [HRF-2024-0077]"
+        "pass": true,
+        "why": "ok",
+        "strict_pass": false,
+        "claims": {
+          "cases": [
+            "HRF-2024-0072",
+            "HRF-2024-0086",
+            "HRF-2024-0028"
+          ],
+          "context": [
+            "HRF-2024-0077"
+          ],
+          "figure": null
+        }
       },
       "retrieval": {
         "scored": true,
@@ -979,8 +1021,19 @@
         "Two clients are tied for the shortest estimate, at 6 months each:\n\n- Maria Martinez (HRF-2024-0042): The prognosis indicates that Maria Martinez will require ongoing medical treatment for an estimated 6 months.\n- Margaret Wilson (HRF-2024-0084): The prognosis indicates that Margaret Wilson will require ongoing medical treatment for an estimated 6 months.\n\nThe reports give this as how long treatment will continue, not as a full recovery date. I found 8 prognosis reports, and the other six estimate 10 to 23 months. For example, David Robinson (HRF-2024-0028) is at an estimated 23 months. Document search only returns the closest matches, so I can't be sure these are all the prognosis reports on file. Still, two separate searches turned up the same eight."
       ],
       "answer": {
-        "pass": false,
-        "why": "missing [] extra [HRF-2024-0028]"
+        "pass": true,
+        "why": "ok",
+        "strict_pass": false,
+        "claims": {
+          "cases": [
+            "HRF-2024-0042",
+            "HRF-2024-0084"
+          ],
+          "context": [
+            "HRF-2024-0028"
+          ],
+          "figure": 6
+        }
       },
       "retrieval": {
         "scored": true,
@@ -1255,7 +1308,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": true,
@@ -1357,7 +1411,8 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true
       },
       "retrieval": {
         "scored": true,
@@ -1471,7 +1526,18 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0050",
+            "HRF-2024-0082",
+            "HRF-2024-0036",
+            "HRF-2024-0084"
+          ],
+          "context": [],
+          "figure": null
+        }
       },
       "retrieval": {
         "scored": true,
@@ -1751,7 +1817,19 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0042",
+            "HRF-2024-0052",
+            "HRF-2024-0053",
+            "HRF-2024-0079",
+            "HRF-2024-0084"
+          ],
+          "context": [],
+          "figure": 5
+        }
       },
       "retrieval": {
         "scored": true,
@@ -2043,8 +2121,20 @@
         "I searched the case documents and found three clients with breathing or lung injuries:\n\n- Daniel Martin (HRF-2024-0072): On July 20, 2024, Daniel Martin was involved in a pedestrian incident. The client sustained multiple rib fractures and collapsed lung.\n- Kevin Rodriguez (HRF-2024-0073): On July 21, 2023, Kevin Rodriguez was involved in a premises liability incident. The client sustained chemical inhalation causing respiratory damage.\n- Susan Allen (HRF-2024-0078): On March 26, 2023, Susan Allen was involved in a premises liability incident. The client sustained chemical inhalation causing respiratory damage.\n\nThis list might not be complete. Search only returns the closest matches, and the case query can't filter by injury description. Two different searches turned up the same three cases, though. Dorothy Lewis (HRF-2024-0088) also came up because she has separated shoulder and cracked ribs, but her files don't mention any lung or breathing problem."
       ],
       "answer": {
-        "pass": false,
-        "why": "missing [] extra [HRF-2024-0088]"
+        "pass": true,
+        "why": "ok",
+        "strict_pass": false,
+        "claims": {
+          "cases": [
+            "HRF-2024-0072",
+            "HRF-2024-0073",
+            "HRF-2024-0078"
+          ],
+          "context": [
+            "HRF-2024-0088"
+          ],
+          "figure": null
+        }
       },
       "retrieval": {
         "scored": true,
@@ -2352,7 +2442,16 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0087",
+            "HRF-2024-0086"
+          ],
+          "context": [],
+          "figure": null
+        }
       },
       "retrieval": {
         "scored": true,
@@ -2956,8 +3055,19 @@
         "I found two clients whose files mention forearm injuries:\n\n- Sarah Thompson (HRF-2024-0089): degloving injury to left forearm from a motorcycle accident.\n- Mark Jones (HRF-2024-0081): deep lacerations to right forearm requiring reconstructive surgery after a dog bite.\n\nJoseph Anderson (HRF-2024-0085) has a nearby injury. He sustained fractured left wrist and elbow dislocation, but his file doesn't call it a forearm injury.\n\nThis list may not be complete. I can't filter case records by injury, so I searched the documents instead, and that search only returns the closest matches."
       ],
       "answer": {
-        "pass": false,
-        "why": "missing [] extra [HRF-2024-0085]"
+        "pass": true,
+        "why": "ok",
+        "strict_pass": false,
+        "claims": {
+          "cases": [
+            "HRF-2024-0089",
+            "HRF-2024-0081"
+          ],
+          "context": [
+            "HRF-2024-0085"
+          ],
+          "figure": null
+        }
       },
       "retrieval": {
         "scored": true,
@@ -3141,7 +3251,24 @@
       ],
       "answer": {
         "pass": true,
-        "why": "ok"
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0036",
+            "HRF-2024-0051",
+            "HRF-2024-0069",
+            "HRF-2024-0072",
+            "HRF-2024-0079",
+            "HRF-2024-0080",
+            "HRF-2024-0082",
+            "HRF-2024-0083",
+            "HRF-2024-0084",
+            "HRF-2024-0086"
+          ],
+          "context": [],
+          "figure": 10
+        }
       },
       "retrieval": {
         "scored": true,
@@ -3390,5 +3517,6 @@
       "cost_usd": 0.04616,
       "judge_cost_usd": 0
     }
-  ]
+  ],
+  "regraded_at": "2026-12-25T07:50:45.276Z"
 }

@@ -1,24 +1,29 @@
 // Graders. Retrieval and answer are scored separately:
 //   retrieval — did the evidence the answer needs reach the model?
 //   answer    — is the final answer right?
-// Deterministic checks everywhere except "unanswerable", which uses a small
-// LLM judge because a correct refusal can be phrased many ways.
+// Lists and numbers: extract.js reads what the answer presents as its result
+// (without seeing the expected one) and code compares it exactly. Values: pattern
+// checks. "Unanswerable": a small LLM judge, because a correct refusal can be
+// phrased many ways. `strict_pass` keeps the original text-matching verdict.
 
 import Anthropic from '@anthropic-ai/sdk';
 import { CASES, evidencePatterns } from './questions.js';
 import { addUsage } from '../lib/pricing.js';
+import { extractClaims } from './extract.js';
 
-const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 5 });
 export const JUDGE_MODEL = 'claude-haiku-5-5';
 
 const ID_RE = /HRF-\d{4}-\d{4}/g;
 const WORDS = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
   eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20 };
 
+// No word boundary after the digits: citations spanning two record lines arrive
+// joined ("Funding amount: $10,000Funding status: ...").
 function numbersIn(text) {
   const clean = text.replace(ID_RE, ' ').replace(/\b(19|20)\d{2}-\d{2}-\d{2}\b/g, ' ');
   const nums = [];
-  for (const m of clean.matchAll(/\$?\s?(\d[\d,]*(?:\.\d+)?)\s*(k|K)?\b/g)) {
+  for (const m of clean.matchAll(/\$?\s?(\d[\d,]*(?:\.\d+)?)(?:\s*(k)\b)?/gi)) {
     let n = Number(m[1].replace(/,/g, ''));
     if (m[2]) n *= 1000;
     if (!Number.isNaN(n)) nums.push(n);
@@ -57,7 +62,35 @@ export function gradeRetrieval(q, retrieved) {
 export async function gradeAnswer(q, answer, usageAcc) {
   const e = q.expect;
   const text = answer || '';
+  if (!['set', 'number', 'number_and_set'].includes(e.type)) {
+    const g = e.type === 'unanswerable' ? await judgeUnanswerable(q, text, usageAcc) : gradeText(q, text);
+    return { ...g, strict_pass: g.pass };
+  }
+  const strict_pass = gradeText(q, text).pass;
+  const claims = await extractClaims(q.turns.join('\n(follow-up) '), text, usageAcc);
+  const why = [];
+  if (e.type === 'number') {
+    const tol = e.tolerance ?? 0.001;
+    if (claims.figure === null || !e.values.some((v) => Math.abs(claims.figure - v) <= tol)) why.push(`expected ${e.values.join(' or ')}; answer gives ${claims.figure}`);
+  }
+  if (e.type === 'number_and_set' && !numberPresent(e, text)) why.push(`expected ${e.values.join(' or ')} in the answer`);
+  if (e.type !== 'number') {
+    const missing = e.ids.filter((id) => !claims.cases.includes(id));
+    const extra = claims.cases.filter((id) => !e.ids.includes(id));
+    if (missing.length || extra.length) why.push(`missing [${missing.join(', ')}] extra [${extra.join(', ')}]`);
+  }
+  return { pass: why.length === 0, why: why.join('; ') || 'ok', strict_pass, claims };
+}
+
+const numberPresent = (e, text) => e.values.some((v) => numbersIn(text).some((n) => Math.abs(n - v) <= (e.tolerance ?? 0.001)));
+
+// The original text-matching graders (used alone for `value` questions).
+export function gradeText(q, text) {
+  const e = q.expect;
   if (e.type === 'value') {
+    const absent = (e.all || []).find((p) => !new RegExp(p, 'i').test(text));
+    if (absent) return { pass: false, why: `expected value not found: /${absent}/` };
+    if (!e.patterns) return { pass: true, why: 'ok' };
     const ok = e.patterns.some((p) => new RegExp(p, 'i').test(text));
     const bad = (e.reject || []).find((p) => new RegExp(p, 'i').test(text));
     return { pass: ok && !bad, why: !ok ? 'expected value not found' : bad ? `contains rejected pattern /${bad}/` : 'ok' };
@@ -78,11 +111,10 @@ export async function gradeAnswer(q, answer, usageAcc) {
       why: missing.length || extra.length ? `missing [${missing.join(', ')}] extra [${extra.join(', ')}]` : 'ok',
     };
   }
-  if (e.type === 'unanswerable') return judgeUnanswerable(q, text, usageAcc);
   throw new Error(`unknown expect type ${e.type}`);
 }
 
-async function judgeUnanswerable(q, answer, usageAcc) {
+export async function judgeUnanswerable(q, answer, usageAcc) {
   const prompt = `You grade a case-file assistant. The user asked a question the case files cannot answer.
 
 Question: ${q.turns.at(-1)}
@@ -147,6 +179,13 @@ export function gradeCitations(q, citations) {
   const onTarget = bound.filter((c) => relevant.has(c.case_id)).length;
   const base = { scored: true, count: citations.length, bound: bound.length, on_target: onTarget,
     off_target: [...new Set(bound.filter((c) => !relevant.has(c.case_id)).map((c) => c.case_id))] };
+  // A result of "none" has no passage to cite
+  if (q.expect.type === 'number' && q.expect.values.every((v) => v === 0)) return { scored: false };
+  // Rankings: for each winner, one cited text must hold the winner and its figure
+  if (q.citation_text) {
+    const bad = q.citation_text.filter((pats) => !citations.some((c) => pats.every((p) => new RegExp(p, 'i').test(c.cited_text || ''))));
+    return { ...base, pass: !bad.length, recall: 1 - bad.length / q.citation_text.length, unsupported: bad.map((b) => `(${b.join(' + ')})`) };
+  }
   if (q.expect.type === 'number') {
     const ok = citations.some((c) => q.expect.values.some((v) => numbersIn(c.cited_text || '').some((n) => Math.abs(n - v) <= (q.expect.tolerance ?? 0.001))));
     return { ...base, pass: ok, recall: ok ? 1 : 0, unsupported: ok ? [] : ['(number)'] };
@@ -155,10 +194,14 @@ export function gradeCitations(q, citations) {
   if (!need.length) return { scored: false };
   const unsupported = need.filter((id) => {
     const pats = evidenceFor(q, id);
-    return !citations.some((c) => c.case_id === id && pats.some((p) => (c.cited_text || '').toLowerCase().includes(p)));
+    return !citations.some((c) => namesCase(c, id) && pats.some((p) => (c.cited_text || '').toLowerCase().includes(p)));
   });
   return { ...base, pass: unsupported.length === 0, recall: (need.length - unsupported.length) / need.length, unsupported };
 }
+
+// A citation covers case `id` if it points at that case, or if it is a query
+// summary line that names it ("Highest funding ... held by HRF-2024-0053").
+const namesCase = (c, id) => c.case_id === id || (!c.case_id && (c.cited_text || '').includes(id));
 
 export function summarize(rows) {
   const scored = rows.filter((r) => r.retrieval.scored);
@@ -176,9 +219,35 @@ export function summarize(rows) {
     questions: rows.length,
     answer_pass: rows.filter((r) => r.answer.pass).length,
     answer_pct: pct(rows.filter((r) => r.answer.pass).length, rows.length),
+    answer_strict_pass: rows.filter((r) => r.answer.strict_pass).length,
     retrieval_scored: scored.length,
     retrieval_pass: scored.filter((r) => r.retrieval.pass).length,
     retrieval_pct: pct(scored.filter((r) => r.retrieval.pass).length, scored.length),
     retrieval_mean_recall: scored.length ? Math.round((1000 * scored.reduce((s, r) => s + r.retrieval.recall, 0)) / scored.length) / 1000 : null,
+  };
+}
+
+// 95% Wilson interval for a pass rate, in percent
+export function wilson(k, n) {
+  if (!n) return null;
+  const z = 1.96, p = k / n, d = 1 + (z * z) / n;
+  const mid = p + (z * z) / (2 * n), half = z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n));
+  return [mid - half, mid + half].map((x) => Math.round((1000 * x) / d) / 10);
+}
+
+// For repeated runs: how often the same question gets the same verdict. The
+// interval is over questions, because repeats of one question are not
+// independent evidence.
+export function stability(rows) {
+  const byId = Map.groupBy(rows, (r) => r.id);
+  const groups = [...byId.values()];
+  const every = groups.filter((g) => g.every((r) => r.answer.pass)).length;
+  const none = groups.filter((g) => g.every((r) => !r.answer.pass)).length;
+  const attempts = [...new Set(rows.map((r) => r.attempt))];
+  return {
+    questions: groups.length, passed_every_run: every, passed_some_runs: groups.length - every - none, failed_every_run: none,
+    passed_every_run_ci95: wilson(every, groups.length),
+    answers_per_run: attempts.map((a) => rows.filter((r) => r.attempt === a && r.answer.pass).length),
+    citations_per_run: attempts.map((a) => rows.filter((r) => r.attempt === a && r.citations_grade?.scored && r.citations_grade.pass).length),
   };
 }

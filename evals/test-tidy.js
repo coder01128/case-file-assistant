@@ -1,0 +1,41 @@
+// Offline test for lib/tidy.js (no API calls):  node evals/test-tidy.js
+import assert from 'assert/strict';
+import { tidyBlocks } from '../lib/tidy.js';
+
+const ROW = 'HRF-2024-0071 — Ashley Robinson — dog bite, in litigation, Whitfield Injury Law, funding $5,000 (approved).';
+const sources = new Map([
+  ['r', { kind: 'record', blocks: ['Treating doctor: Dr. Raymond Chen', 'Law firm: Morgan Legal Group', 'Accident: dog bite on July 7, 2023 (2023-07-07)', 'Funding status: disbursed'] }],
+  ['q', { kind: 'query', blocks: ['Count of matching cases: 3.', 'Total funding (sum of funding amounts) across the 3 matching cases: $60,000.', ROW,
+    'Lowest funding amount among the 4 matching cases: $5,000, held by 1 case(s): HRF-2024-0071.'] }],
+  ['d', { kind: 'document', blocks: ['The client has been unable to return to work.'] }],
+]);
+const own = (text) => ({ text, citations: [] });
+const cite = (source, i, text) => ({ text: text ?? sources.get(source).blocks[i], citations: [{ source, start: i, end: i + 1 }] });
+const cases = [
+  ['record line repeated at the end', [own('Her doctor is Dr. Raymond Chen. '), cite('r', 0)], 'Her doctor is Dr. Raymond Chen.', 1],
+  ['no full stop before the copy', [own('Her doctor is Dr. Raymond Chen '), cite('r', 0), own('. He practises in town.')], 'Her doctor is Dr. Raymond Chen. He practises in town.', 1],
+  ['copy followed by a new sentence', [own('The firm is Morgan Legal Group. '), cite('r', 1), own(' The case is active.')], 'The firm is Morgan Legal Group. The case is active.', 1],
+  ['count in words', [own('Three accidents happened. '), cite('q', 0)], 'Three accidents happened.', 1],
+  ['total', [own('They total $60,000. '), cite('q', 1)], 'They total $60,000.', 1],
+  ['lowest, case named', [own('The lowest is $5,000, for Ashley Robinson (HRF-2024-0071). '), cite('q', 3)], 'The lowest is $5,000, for Ashley Robinson (HRF-2024-0071).', 1],
+  ['blank block before the copy', [cite('q', 0, 'They total $60,000 across 3 cases.'), own(' '), cite('q', 1)], 'They total $60,000 across 3 cases.', 2],
+  // must be left alone
+  ['value not stated before', [own('Here is what is on file. '), cite('r', 0)], null],
+  ['wrong count before', [own('There were 13 accidents. '), cite('q', 0)], null],
+  ['lowest, case not named', [own('The lowest is $5,000. '), cite('q', 3)], null],
+  ['line completes a sentence', [own('Dr. Raymond Chen treats her; the record lists '), cite('r', 0)], null],
+  ['date worded differently', [own('It was a dog bite on the seventh of July. '), cite('r', 2)], null],
+  ['row in a list', [own('Three cases:\n- '), cite('q', 2)], null],
+  ['row after a sentence', [own('It is HRF-2024-0071. '), cite('q', 2)], null],
+  ['own words, cited', [own('Her doctor is '), cite('r', 0, 'Dr. Raymond Chen'), own('.')], null],
+  ['document sentence', [own('The client has been unable to return to work. '), cite('d', 0)], null],
+];
+for (const [name, blocks, want, cites] of cases) {
+  const before = blocks.map((b) => b.text).join('');
+  const total = blocks.flatMap((b) => b.citations).length;
+  const out = tidyBlocks(blocks, sources);
+  assert.equal(out.map((b) => b.text).join(''), want ?? before, name);
+  assert.equal(out.flatMap((b) => b.citations).length, total, `${name}: citation lost`);
+  if (cites) assert.equal(out[0].citations.length, cites, `${name}: citation not moved`);
+}
+console.log(`tidy: ${cases.length} cases ok`);

@@ -43,6 +43,7 @@
     .chip { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; transition: border-color .15s, background .15s; }
     .chip:hover { border-color: var(--accent); background: var(--surface-2); }
     .chip[aria-pressed="true"] { border-color: var(--accent); background: #18243a; }
+    .scroll { overflow-x: auto; }
     code { font-family: var(--mono); font-size: 13px; background: var(--surface); padding: 1px 5px; border-radius: 4px; }
   </style>
 </head>
@@ -58,19 +59,27 @@
 
     <p>37 questions with expected answers computed from <code>scripts/cases.json</code>: single facts, filters, totals, follow-ups and questions the files cannot answer.
       <strong>Retrieval</strong> passes when the evidence the answer needs (for every case involved) reached the model.
-      <strong>Answer</strong> passes when the final answer is right: exact checks for values, numbers and case lists, and a small LLM judge only for "the files don't hold this" questions.</p>
+      <strong>Answer</strong> passes when the final answer is right: values are matched as text; for case lists and numbers a small model reads which cases or figure the answer gives, without seeing the expected result, and code compares them. A small LLM judge handles "the files don't hold this" questions.</p>
 
     <div class="tiles" id="tiles" data-testid="eval-tiles"></div>
 
     <p id="ablation" data-testid="eval-ablation" hidden></p>
 
-    <h2>By category</h2>
-    <table id="by-category" data-testid="eval-by-category"></table>
+    <section id="large" data-testid="eval-large" hidden>
+      <h2>Large generated set</h2>
+      <p id="large-intro"></p>
+      <div class="scroll"><table id="large-table" data-testid="eval-large-table"></table></div>
+      <p id="large-notes" style="margin-top:10px"></p>
+      <div id="large-fails"></div>
+    </section>
 
-    <h2>Every question</h2>
+    <h2>Main set by category</h2>
+    <div class="scroll"><table id="by-category" data-testid="eval-by-category"></table></div>
+
+    <h2>Every question in the main set</h2>
     <p>Click a row to see both answers and why each was graded that way.</p>
     <div class="filters" id="filters"></div>
-    <table id="questions" data-testid="eval-questions"></table>
+    <div class="scroll"><table id="questions" data-testid="eval-questions"></table></div>
   </div>
 
   <script>
@@ -103,6 +112,32 @@
           `So the gain comes from tool routing, structured records and exact search, not from the model.` +
           (opus && c ? ` On <code>${esc(opus.model)}</code> it scores ${opus.overall.answer_pass}/${opus.overall.questions} too, at $${perQ(opus).toFixed(4)} a question; ` +
             `the live site runs <code>${esc(c.model)}</code> at $${perQ(c).toFixed(4)} a question.` : '');
+      }
+      const g = s.checks?.generated, gb = s.checks?.generated_before;
+      if (g) {
+        document.getElementById('large').hidden = false;
+        const st = g.stability;
+        document.getElementById('large-intro').textContent =
+          `${st.questions} questions generated from the case data (every field, filter value and case), each asked ${g.repeat} times. ` +
+          `${st.passed_every_run} passed every time (95% interval ${st.passed_every_run_ci95[0]}–${st.passed_every_run_ci95[1]}%).`;
+        const n = (p, q) => q ? `${p}/${q}` : 'n/a';
+        let h = '<thead><tr><th>Category</th><th>Answers correct</th><th>Retrieval</th><th>Every case or total cited</th></tr></thead><tbody>';
+        for (const [k, x] of [...Object.entries(g.by_category), ['all', g.overall]]) {
+          h += `<tr><td>${esc(k.replace('_', ' '))}</td><td class="num">${n(x.answer_pass, x.questions)}</td>` +
+            `<td class="num">${n(x.retrieval_pass, x.retrieval_scored)}</td><td class="num">${n(x.citation_pass, x.citation_scored)}</td></tr>`;
+        }
+        document.getElementById('large-table').innerHTML = h + '</tbody>';
+        const { docs, holdout, grader } = s.checks;
+        document.getElementById('large-notes').innerHTML = [
+          gb && `Before the citation prompt change, the same questions scored ${gb.overall.answer_pass}/${gb.overall.questions} on answers and ${gb.overall.citation_pct}% on citations (one run); now ${g.overall.citation_pct}%.`,
+          docs && `Document-only questions: ${docs.overall.answer_pass}/${docs.overall.questions}.`,
+          holdout && `Held-out questions: ${holdout.passed}/${holdout.total}.`,
+          grader && `The grader itself was tested on ${grader.correct.answers} answers reviewed as correct (${grader.correct.right_verdict} passed) and ${grader.swap.answers + grader.drop.answers + grader.figure.answers} with an error put in (${grader.swap.right_verdict + grader.drop.right_verdict + grader.figure.right_verdict} caught).`,
+          'The generated questions follow templates and the files are synthetic, so near-100% shows reliability on this data, not performance on messy real files.',
+        ].filter(Boolean).map(esc).join(' ');
+        const fails = [...g.fails, ...(holdout?.fails || []), ...(docs?.fails || [])];
+        document.getElementById('large-fails').innerHTML = fails.length
+          ? '<p>Answers the automatic check failed:</p>' + fails.map((f) => `<p><strong>${esc(f.question)}</strong><br>${esc(f.answer)} <span class="na">(${esc(f.why)})</span></p>`).join('') : '';
       }
       const cats = Object.keys((c || b).by_category);
       const fmt = (x, kind) => !x ? '–' : kind === 'a' ? `${x.answer_pass}/${x.questions}` : x.retrieval_scored ? `${x.retrieval_pass}/${x.retrieval_scored}` : 'n/a';

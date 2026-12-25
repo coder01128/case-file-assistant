@@ -24,6 +24,7 @@ const sum = (rows) => rows.reduce((s, c) => s + c.funding_amount, 0);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
   'August', 'September', 'October', 'November', 'December'];
 const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
+const dayFirst = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // Pick a case whose documents do NOT mention a field: these are the questions
@@ -78,7 +79,7 @@ export const QUESTIONS = [
     // Must ASSERT the status ("is active", "status: active", "has an active case", "lists the case as active");
     // naming it in a list of possibilities is not enough
     expect: value([
-      `\\b(is|status:?|currently|remains)\\s+(\\*\\*)?"?${esc(noStatus.case_status)}\\b`,
+      `\\b(is|status:?|currently|remains|still)\\s+(\\*\\*)?"?${esc(noStatus.case_status)}\\b`,
       `\\b(has|have)\\s+an?\\s+(\\*\\*)?${esc(noStatus.case_status)}(\\*\\*)?\\s+case\\b`,
       `\\b(case|it)\\s+as\\s+(\\*\\*)?"?${esc(noStatus.case_status)}\\b`,
     ],
@@ -91,7 +92,7 @@ export const QUESTIONS = [
     expect: value([esc(typeCase.accident_type)]),
     required_cases: [typeCase.case_id], evidence_field: 'accident_type' },
   { id: 's08', category: 'single_fact', turns: [`When did ${dateCase.client_name}'s accident happen?`],
-    expect: value([esc(longDate(dateCase.accident_date)), esc(dateCase.accident_date)]),
+    expect: value([esc(longDate(dateCase.accident_date)), esc(dateCase.accident_date), esc(dayFirst(dateCase.accident_date))]),
     required_cases: [dateCase.case_id], evidence_field: 'accident_date' },
   { id: 's09', category: 'single_fact', turns: [`What is the funding status on ${fullDetail.client_name}'s case?`],
     expect: value([`\\b${esc(fullDetail.funding_status)}\\b`]),

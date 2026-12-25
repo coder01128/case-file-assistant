@@ -7,6 +7,7 @@
 // seeing these results.
 //
 //   node evals/holdout.js            (uses CLAUDE_MODEL or the pipeline default)
+//   node evals/holdout.js --regrade  (re-check the saved answers, no pipeline calls)
 //
 // Prints each question, the expected answer, the model's answer and an
 // automatic check. Writes evals/results/holdout-<model>.json.
@@ -16,6 +17,8 @@ import { readFileSync, writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { answerQuestion, MODEL } from '../lib/pipeline.js';
+import { extractClaims } from './extract.js';
+import { judgeUnanswerable } from './grade.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const raw = JSON.parse(readFileSync(join(here, '..', 'scripts', 'cases.json'), 'utf8'));
@@ -99,6 +102,8 @@ const Q = [
     expect: `$${money(ld.funding_amount)}, ${ld.funding_status}`, all: [money(ld.funding_amount), ld.funding_status === 'disbursed' ? '(disbursed|paid out|has been paid)' : ld.funding_status] },
 ];
 
+// Lists use the claim extractor and refusals the LLM judge, as in the main
+// eval; `strict_pass` is the original regex-only check.
 const REFUSAL = /(don't|do not|doesn't|does not) (contain|include|hold|have|list|record|show|mention)|not (on file|in the (case )?files|recorded|available|listed|included)|no (record|information|mention)|isn't (on file|recorded|listed)|there is no|not dismissed|wasn't dismissed|was not dismissed|has not been dismissed|is not dismissed/i;
 
 function check(q, text) {
@@ -115,21 +120,46 @@ function check(q, text) {
   return { pass: notes.length === 0, notes };
 }
 
+async function grade(q, turns, text) {
+  const strict = check(q, text);
+  const { notes } = check({ ...q, ids: null, refusal: false }, text);
+  let claims;
+  if (q.ids) {
+    claims = await extractClaims(turns.join('\n(follow-up) '), text);
+    const missing = q.ids.filter((i) => !claims.cases.includes(i));
+    const extra = claims.cases.filter((i) => !q.ids.includes(i));
+    if (missing.length) notes.push(`missing ${missing.join(',')}`);
+    if (extra.length) notes.push(`extra ${extra.join(',')}`);
+  }
+  if (q.refusal) {
+    const j = await judgeUnanswerable({ turns, expect: { note: q.expect } }, text, {});
+    if (!j.pass) notes.push(j.why);
+  }
+  return { pass: notes.length === 0, notes, strict_pass: strict.pass, claims };
+}
+
+const file = join(here, 'results', `holdout-${MODEL}.json`);
+const saved = process.argv.includes('--regrade') ? JSON.parse(readFileSync(file, 'utf8')) : null;
+
 const out = [];
 let cost = 0;
 for (const q of Q) {
   const turns = q.turns || [q.q];
   const history = [];
   let res;
-  for (const t of turns) {
+  const old = saved?.results.find((r) => r.id === q.id);
+  if (old) res = { answer_text: old.answer, trace: { steps: old.tools.map((tool) => ({ tool })) } };
+  else for (const t of turns) {
     res = await answerQuestion({ question: t, history: [...history] });
     cost += res.cost_usd;
     history.push({ role: 'user', content: t }, { role: 'assistant', content: res.answer_text });
   }
-  const c = check(q, res.answer_text);
+  const c = await grade(q, turns, res.answer_text);
   out.push({ id: q.id, turns, expect: q.expect, answer: res.answer_text, tools: res.trace.steps.map((s) => s.tool), ...c });
   console.log(`\n${q.id} ${c.pass ? 'PASS' : 'FAIL'} ${c.notes.join('; ')}\n  Q: ${turns.join(' → ')}\n  expect: ${q.expect}\n  tools: ${res.trace.steps.map((s) => s.tool).join(', ')}\n  A: ${res.answer_text.replace(/\s+/g, ' ').slice(0, 600)}`);
 }
 const passed = out.filter((r) => r.pass).length;
-console.log(`\n${MODEL}: auto-check ${passed}/${out.length}, cost $${cost.toFixed(4)}`);
-writeFileSync(join(here, 'results', `holdout-${MODEL}.json`), JSON.stringify({ model: MODEL, run_at: new Date().toISOString(), passed, total: out.length, cost_usd: cost, results: out }, null, 2) + '\n');
+const strict = out.filter((r) => r.strict_pass).length;
+if (saved) cost = saved.cost_usd;
+console.log(`\n${MODEL}: ${passed}/${out.length} (original regex check ${strict}/${out.length}), cost $${cost.toFixed(4)}`);
+writeFileSync(file, JSON.stringify({ model: MODEL, run_at: saved?.run_at ?? new Date().toISOString(), passed, strict_passed: strict, total: out.length, cost_usd: cost, results: out }, null, 2) + '\n');
