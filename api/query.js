@@ -33,6 +33,11 @@ export default async function handler(req, res) {
 
   let reserved = false;
   let cost = 0;
+  const settle = async () => {
+    if (!reserved) return;
+    reserved = false; // once only
+    await settleSpend(cost);
+  };
   try {
     const limit = await checkRateLimit(visitorKey(req));
     if (!limit.allowed) {
@@ -53,6 +58,9 @@ export default async function handler(req, res) {
 
     const result = await answerQuestion({ question: question.trim(), history: history || [] });
     cost = result.cost_usd;
+    // Settle before replying: Vercel can freeze the function once the response is
+    // sent, which left the full $0.25 reservation counted against the daily cap
+    await settle();
     return res.status(200).json({
       answer_text: result.answer_text,
       answer_blocks: result.answer_blocks,
@@ -63,9 +71,8 @@ export default async function handler(req, res) {
   } catch (err) {
     console.error('Query pipeline error:', redact(err.message));
     cost = LIMITS.reserveUsd; // usage of a failed run is unknown: keep the full reservation
+    await settle();
     // `code` is a stage + HTTP status only (e.g. "claude:401"), never a message
     return res.status(500).json({ error: 'Failed to process the question. Please try again.', code: err.code || 'server:error' });
-  } finally {
-    if (reserved) await settleSpend(cost);
   }
 }
