@@ -5,5 +5,7 @@
     "written_at": "2026-12-25T17:56:49.678Z",
     "cases.json": "d9bcad87f54bc994e22ea03e57f395afa1e53e4f096bbb6b6fb71f2ca5c07b59",
     "questions.json": "89812bc858acf334cc2240331dc81788ddfc1be8dce9d7ac187f3f015df2fc59"
-  }
+  },
+  "commit": "f67edcf",
+  "note": "The blind test ran on the code at this commit. Later changes to lib/ change the fingerprint."
 }

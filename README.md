@@ -32,6 +32,7 @@ The answering code was locked (by fingerprint) before the test files existed. Th
 - Code decides the facts, so the right answers are known. A different model (Claude Sonnet 5.6) writes the documents in its own words and in six styles. About half the files contain traps: a medicine that was stopped, an outdated work status, planned sessions, a relative's job.
 - 1,182 of the 1,201 questions were reworded one by one, with typos and shorthand. A second model checked that the meaning hadn't changed. The other 19 kept their plain wording.
 - Expected answers were fixed and hashed before the run. None was changed afterwards.
+- The tested code is commit `f67edcf`. A wording cleanup in `lib/tidy.js` came later and was checked on the development sets only.
 - Afterwards, a separate text check of every list and figure marked correct found no wrong passes.
 
 **The ten answers marked wrong.** Six are "which clients had this accident?" lists that missed one or more clients, because the documents describe the same event in different words. One dropped digits from a case ID. One counted a torn Achilles tendon as an ankle injury. One split hairs over whether being hit by a hoof is being kicked. The last is a complete, correct answer that the grader misread; it still counts as wrong.
@@ -52,7 +53,7 @@ Vector search returns the few passages closest to a question. That can't count, 
 
 ## Development sets
 
-The app was built and tuned on 300 other case files, so these scores check for regressions and say little about new data. They ran at `medium` effort. In this table the original version runs on its original model. 37 hand-written questions, with retrieval and answer scored separately:
+The app was built and tuned on 300 other case files, so these scores check for regressions and say little about new data. They ran at the app's default effort. In this table the original version runs on its original model. 37 hand-written questions, with retrieval and answer scored separately:
 
 - **Retrieval** passes when the evidence the answer needs, for every case involved, reached the model.
 - **Answer** passes when the final answer is right. Values are matched as text. For case lists and numbers, a small model reads which cases or figure the answer gives, **without seeing the expected result**, and code compares them. A small LLM judge (`claude-haiku-5-5`) decides only the "the files don't hold this" questions. The same graders score every run.
@@ -67,9 +68,9 @@ The app was built and tuned on 300 other case files, so these scores check for r
 | totals: answer / retrieval | 0/7 (0%) / 0/7 (0%) | 7/7 (100%) / 7/7 (100%) |
 | follow-ups: answer / retrieval | 1/5 (20%) / 0/5 (0%) | 5/5 (100%) / 5/5 (100%) |
 | unanswerable: answer / retrieval | 5/5 (100%) / n/a | 5/5 (100%) / n/a |
-| Median latency | 3.1 s | 2.8 s |
-| Eval run cost (pipeline) | $0.2107 | $0.0399 |
-| Average cost per question | $0.0057 | $0.0011 |
+| Median latency | 3.1 s | 2.5 s |
+| Eval run cost (pipeline) | $0.2107 | $0.0241 |
+| Average cost per question | $0.0057 | $0.0007 |
 | Model | `claude-sonnet-4-6` | `claude-haiku-5-5` |
 <!-- EVAL_TABLE_END -->
 
@@ -81,7 +82,7 @@ Both pipelines ran on the same 300 cases, using an in-memory copy of the databas
 
 | Set | Answers correct |
 |---|---|
-| 948 questions generated from the case data ([`evals/generated.js`](evals/generated.js)) | 945/948 (99.7%) |
+| 948 questions generated from the case data ([`evals/generated.js`](evals/generated.js)) | 947/948 (99.9%) |
 | 175 questions about document facts over all cases ([`evals/fact-questions.js`](evals/fact-questions.js)) | 175/175 |
 | 13 document-only questions | 13/13 |
 | 25 questions in different wording ([`evals/holdout.js`](evals/holdout.js)) | 25/25 |
@@ -89,7 +90,7 @@ Both pipelines ran on the same 300 cases, using an in-memory copy of the databas
 - The 25 were held out when first written. The prompt and tools have changed since, so they are now a regression check.
 - **Long lists.** Up to 25 matches are listed in full. Above that, the answer gives the exact count and the first 10, and the page shows every match under Sources.
 - **Testing the grader:** [`evals/validate-grader.js`](evals/validate-grader.js) runs it on answers an independent text check also finds correct, and on copies with an error put in. It passed 139 of 139 correct answers and caught 184 of 184 errors.
-- **Copied record lines:** Haiku tends to repeat the line it cites. [`lib/tidy.js`](lib/tidy.js) removes a copy when the answer has already stated the fact, and keeps its citation.
+- **Copied record lines:** Haiku tends to repeat the line it cites. [`lib/tidy.js`](lib/tidy.js) removes a copy when the answer has already stated the fact, and rewords one that sits mid-sentence ("lists Surgery status: completed" becomes "lists the surgery status as completed"). Values and citations are kept.
 
 ### What going from 30 to 300 cases broke
 

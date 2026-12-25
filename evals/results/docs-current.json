@@ -4,18 +4,19 @@
   "label": "docs-current",
   "repeat": 1,
   "model": "claude-haiku-5-5",
+  "effort": "low",
   "judge_model": "claude-haiku-5-5",
   "case_count": 300,
   "database": "local",
-  "run_at": "2026-12-25T17:49:40.627Z",
-  "git_commit": "1c21cbe",
+  "run_at": "2026-12-25T18:52:13.217Z",
+  "git_commit": "4c8d9a1",
   "overall": {
     "citation_scored": 13,
     "citation_pass": 13,
     "citation_pct": 100,
     "citation_mean_recall": 1,
     "citation_precision": 1,
-    "citations_total": 135,
+    "citations_total": 142,
     "questions": 13,
     "answer_pass": 13,
     "answer_pct": 100,
@@ -32,7 +33,7 @@
       "citation_pct": 100,
       "citation_mean_recall": 1,
       "citation_precision": 1,
-      "citations_total": 135,
+      "citations_total": 142,
       "questions": 13,
       "answer_pass": 13,
       "answer_pct": 100,
@@ -44,12 +45,12 @@
     }
   },
   "latency_ms": {
-    "median": 5001,
-    "p90": 6832
+    "median": 5151,
+    "p90": 9507
   },
   "cost_usd": {
-    "pipeline": 0.0182,
-    "judge": 0.002
+    "pipeline": 0.0137,
+    "judge": 0.0021
   },
   "results": [
     {
@@ -60,7 +61,7 @@
         "In which cases has counsel asked for updated medical records?"
       ],
       "answers": [
-        "The case files show 31 matching cases in which counsel is waiting for medical records. The first 10 are below; the full list is under Sources.\n\n- HRF-2024-0036, Sarah Nguyen: premises liability, in litigation, Henderson & Associates\n- HRF-2024-0078, Susan Allen: premises liability, in litigation, Henderson & Associates\n- HRF-2024-0080, Kevin Brown: motorcycle, settled, Blackwell Law Firm\n- HRF-2024-0085, Joseph Anderson: slip and fall, settled, Summit Legal Services\n- HRF-2024-0087, Kevin Anderson: slip and fall, in litigation, Summit Legal Services\n- HRF-2024-0104, Angela Donovan: dog bite, in litigation, Henderson & Associates\n- HRF-2024-0115, Barbara Farrell: dog bite, active, Granite State Injury Group\n- HRF-2024-0118, Andre Scott: premises liability, in litigation, Garrison & Cole\n- HRF-2024-0122, Wendy Donovan: slip and fall, in litigation, Everhart Legal\n- HRF-2024-0146, Karen Walker: premises liability, in litigation, Hollis & Trent LLP"
+        "Counsel has asked for updated medical records in 31 cases. The first 10 are below, and the full list is under Sources.\n\n- HRF-2024-0036, Sarah Nguyen: premises liability, in litigation, Henderson & Associates\n- HRF-2024-0078, Susan Allen: premises liability, in litigation, Henderson & Associates\n- HRF-2024-0080, Kevin Brown: motorcycle, settled, Blackwell Law Firm\n- HRF-2024-0085, Joseph Anderson: slip and fall, settled, Summit Legal Services\n- HRF-2024-0087, Kevin Anderson: slip and fall, in litigation, Summit Legal Services\n- HRF-2024-0104, Angela Donovan: dog bite, in litigation, Henderson & Associates\n- HRF-2024-0115, Barbara Farrell: dog bite, active, Granite State Injury Group\n- HRF-2024-0118, Andre Scott: premises liability, in litigation, Garrison & Cole\n- HRF-2024-0122, Wendy Donovan: slip and fall, in litigation, Everhart Legal\n- HRF-2024-0146, Karen Walker: premises liability, in litigation, Hollis & Trent LLP"
       ],
       "answer": {
         "pass": true,
@@ -198,7 +199,7 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Find cases where the lawyer has requested medical records.",
+            "reason": "Filter cases where the lawyer has requested medical records.",
             "input": {
               "filters": {
                 "counsel_request": [
@@ -216,7 +217,7 @@
             "records_unit": "case records",
             "matched": 31,
             "aggregate_value": null,
-            "ms": 43,
+            "ms": 8,
             "ok": true
           }
         ],
@@ -224,40 +225,40 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1059,
+            "ms": 1225,
             "input_tokens": 93,
-            "output_tokens": 126,
-            "cache_read_tokens": 0
+            "output_tokens": 127,
+            "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 3344,
-            "input_tokens": 1868,
-            "output_tokens": 844,
-            "cache_read_tokens": 0
+            "ms": 3283,
+            "input_tokens": 1869,
+            "output_tokens": 816,
+            "cache_read_tokens": 6219
           }
         ],
         "model": "claude-haiku-5-5",
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 4451,
-        "cost_usd": 0.00214
+        "total_ms": 4523,
+        "cost_usd": 0.00078
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1961,
-          "output_tokens": 970,
-          "cache_creation_input_tokens": 11641,
-          "cache_read_input_tokens": 0
+          "input_tokens": 1962,
+          "output_tokens": 943,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11641
         }
       },
-      "ms": 4451,
-      "cost_usd": 0.00214,
+      "ms": 4523,
+      "cost_usd": 0.00078,
       "judge_cost_usd": 0.00017
     },
     {
@@ -268,7 +269,7 @@
         "Which clients are still too injured to go back to their jobs?"
       ],
       "answers": [
-        "The case files show 77 clients off work, but the list below shows only the first 10. The full list is under Sources. Another 144 of the 300 files say nothing about work status, so they aren't counted.\n\n- HRF-2024-0015, James Johnson is off work and has had no return since the date of the incident.\n- HRF-2024-0028, David Robinson is off work and has had no return since the date of the incident.\n- HRF-2024-0042, Maria Martinez is off work and has had no return since the date of the incident.\n- HRF-2024-0051, Karen Perez is off work and has had no return since the date of the incident.\n- HRF-2024-0072, Daniel Martin is off work and has had no return since the date of the incident.\n- HRF-2024-0077, Lisa Davis is off work and has had no return since the date of the incident.\n- HRF-2024-0084, Margaret Wilson is off work and has had no return since the date of the incident.\n- HRF-2024-0086, Dorothy Rodriguez is off work and has had no return since the date of the incident.\n- HRF-2024-0111, Fatima Barnes is still unable to work.\n- HRF-2024-0113, Jennifer Clark has not been able to return to work since the accident."
+        "The case files show **77 clients** currently off work, out of the 156 whose files state a work status. 144 of all 300 files checked for work status say nothing about it, so they are not counted.\n\nThe first 10 are listed below. The full list of 77 is under Sources.\n\n- HRF-2024-0015, James Johnson: workplace injury, active, Morgan Legal Group\n- HRF-2024-0028, David Robinson: slip and fall, settled, Henderson & Associates\n- HRF-2024-0042, Maria Martinez: car accident, active, Henderson & Associates\n- HRF-2024-0051, Karen Perez: car accident, active, Summit Legal Services\n- HRF-2024-0072, Daniel Martin: pedestrian, active, Whitfield Injury Law\n- HRF-2024-0077, Lisa Davis: medical malpractice, settled, Garrison & Cole\n- HRF-2024-0084, Margaret Wilson: slip and fall, active, Whitfield Injury Law\n- HRF-2024-0086, Dorothy Rodriguez: car accident, in litigation, Whitfield Injury Law\n- HRF-2024-0111, Fatima Barnes: dog bite, active, Castellan Law Office\n- HRF-2024-0113, Jennifer Clark: pedestrian, settled, Whitfield Injury Law"
       ],
       "answer": {
         "pass": true,
@@ -299,7 +300,7 @@
       },
       "citations_grade": {
         "scored": true,
-        "count": 10,
+        "count": 12,
         "bound": 10,
         "on_target": 10,
         "off_target": [],
@@ -308,6 +309,18 @@
         "unsupported": []
       },
       "citations": [
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": null,
+          "cited_text": "Filters: work status = off work. Checked 300 case records; 77 matched."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": null,
+          "cited_text": "144 of all 300 files checked for work status say nothing about it, so they are not counted."
+        },
         {
           "source": "query:1",
           "kind": "query",
@@ -452,7 +465,7 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Clients whose work status is off work are still too injured to return to their jobs.",
+            "reason": "Clients whose work status is off work are the ones not yet back to their jobs.",
             "input": {
               "filters": {
                 "work_status": [
@@ -470,7 +483,7 @@
             "records_unit": "case records",
             "matched": 77,
             "aggregate_value": null,
-            "ms": 17,
+            "ms": 7,
             "ok": true
           }
         ],
@@ -478,17 +491,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1296,
+            "ms": 1443,
             "input_tokens": 94,
-            "output_tokens": 168,
-            "cache_read_tokens": 0
+            "output_tokens": 165,
+            "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 3680,
-            "input_tokens": 1941,
-            "output_tokens": 875,
+            "ms": 3236,
+            "input_tokens": 1938,
+            "output_tokens": 820,
             "cache_read_tokens": 6219
           }
         ],
@@ -496,23 +509,24 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 5001,
-        "cost_usd": 0.00146
+        "total_ms": 4700,
+        "cost_usd": 0.00081
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 2035,
-          "output_tokens": 1043,
-          "cache_creation_input_tokens": 5422,
-          "cache_read_input_tokens": 6219
+          "input_tokens": 2032,
+          "output_tokens": 985,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11641
         }
       },
-      "ms": 5001,
-      "cost_usd": 0.00146,
-      "judge_cost_usd": 0.00017
+      "raw_answer": "The case files show **77 clients** currently off work, out of the 156 whose files state a work status. Checked 300 case records; 77 matched. 144 of all 300 files checked for work status say nothing about it, so they are not counted.\n\nThe first 10 are listed below. The full list of 77 is under Sources.\n\n- HRF-2024-0015, James Johnson: workplace injury, active, Morgan Legal Group\n- HRF-2024-0028, David Robinson: slip and fall, settled, Henderson & Associates\n- HRF-2024-0042, Maria Martinez: car accident, active, Henderson & Associates\n- HRF-2024-0051, Karen Perez: car accident, active, Summit Legal Services\n- HRF-2024-0072, Daniel Martin: pedestrian, active, Whitfield Injury Law\n- HRF-2024-0077, Lisa Davis: medical malpractice, settled, Garrison & Cole\n- HRF-2024-0084, Margaret Wilson: slip and fall, active, Whitfield Injury Law\n- HRF-2024-0086, Dorothy Rodriguez: car accident, in litigation, Whitfield Injury Law\n- HRF-2024-0111, Fatima Barnes: dog bite, active, Castellan Law Office\n- HRF-2024-0113, Jennifer Clark: pedestrian, settled, Whitfield Injury Law",
+      "ms": 4700,
+      "cost_usd": 0.00081,
+      "judge_cost_usd": 0.00018
     },
     {
       "id": "d03",
@@ -522,7 +536,7 @@
         "How many months of treatment is David Robinson expected to need?"
       ],
       "answers": [
-        "David Robinson (HRF-2024-0028) is expected to need about 23 months of care. The prognosis indicates that David Robinson will require ongoing medical treatment for an estimated 23 months. The file is a single prognosis report, so this is the only recovery estimate on record."
+        "David Robinson (HRF-2024-0028) is expected to need about 23 months of ongoing medical treatment. The prognosis indicates that David Robinson will require ongoing medical treatment for an estimated 23 months."
       ],
       "answer": {
         "pass": true,
@@ -560,7 +574,7 @@
         "steps": [
           {
             "tool": "get_case",
-            "reason": "Look up David Robinson's record and documents to find the expected recovery time.",
+            "reason": "Look up David Robinson's case to find expected recovery time.",
             "input": {
               "client_name": "David Robinson"
             },
@@ -571,7 +585,7 @@
             "records_unit": "case records",
             "matched": 1,
             "passages": 4,
-            "ms": 2,
+            "ms": 33,
             "ok": true
           }
         ],
@@ -579,17 +593,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1243,
+            "ms": 1155,
             "input_tokens": 94,
-            "output_tokens": 146,
-            "cache_read_tokens": 0
+            "output_tokens": 93,
+            "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 1175,
-            "input_tokens": 1659,
-            "output_tokens": 152,
+            "ms": 808,
+            "input_tokens": 1606,
+            "output_tokens": 93,
             "cache_read_tokens": 6219
           }
         ],
@@ -597,22 +611,22 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 2431,
-        "cost_usd": 0.00106
+        "total_ms": 2009,
+        "cost_usd": 0.00038
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1753,
-          "output_tokens": 298,
-          "cache_creation_input_tokens": 5422,
-          "cache_read_input_tokens": 6219
+          "input_tokens": 1700,
+          "output_tokens": 186,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11641
         }
       },
-      "ms": 2431,
-      "cost_usd": 0.00106,
+      "ms": 2009,
+      "cost_usd": 0.00038,
       "judge_cost_usd": 0
     },
     {
@@ -623,7 +637,7 @@
         "Which clients were hurt when an elevator they were in dropped?"
       ],
       "answers": [
-        "Eight clients were hurt in elevator drops. The keyword search matched nine files, but HRF-2024-0015 (James Johnson) matched only on \"heavy lifting\", so I excluded it.\n\n- HRF-2024-0123, Mark Foster: An elevator dropped half a floor with Mark Foster inside.\n- HRF-2024-0189, Diego Turner: An elevator dropped half a floor with Diego Turner inside.\n- HRF-2024-0190, Mei Watson: An elevator dropped half a floor with Mei Watson inside.\n- HRF-2024-0225, Yusuf Sullivan: An elevator dropped half a floor with Yusuf Sullivan inside.\n- HRF-2024-0233, Emeka Thompson: An elevator dropped half a floor with Emeka Thompson inside.\n- HRF-2024-0307, Irene Vargas: An elevator dropped half a floor with Irene Vargas inside.\n- HRF-2024-0331, Robert Tanaka: An elevator dropped half a floor with Robert Tanaka inside.\n- HRF-2024-0344, Rafael Lee: An elevator dropped half a floor with Rafael Lee inside."
+        "Eight clients were in an elevator that dropped half a floor, according to their incident reports:\n\n- HRF-2024-0123, Mark Foster: elevator dropped half a floor with exposed wiring; electrical burns from exposed wiring.\n- HRF-2024-0189, Diego Turner: elevator dropped half a floor; deep laceration to left calf from broken glass.\n- HRF-2024-0190, Mei Watson: elevator dropped half a floor; fractured vertebrae from structural collapse.\n- HRF-2024-0225, Yusuf Sullivan: structural collapse in an elevator that dropped half a floor; fractured vertebrae from structural collapse.\n- HRF-2024-0233, Emeka Thompson: elevator dropped half a floor; near drowning with lung injury from an unsecured pool.\n- HRF-2024-0307, Irene Vargas: falling ceiling fixture during elevator drop; head trauma from falling ceiling fixture.\n- HRF-2024-0331, Robert Tanaka: elevator dropped half a floor; fractured elbow from a broken handrail.\n- HRF-2024-0344, Rafael Lee: elevator drop from structural collapse; fractured vertebrae from structural collapse.\n\nThese are the elevator cases in the files, and the search was run over every record. I left out HRF-2024-0015 (James Johnson), whose injury came from heavy lifting rather than an elevator."
       ],
       "answer": {
         "pass": true,
@@ -654,9 +668,9 @@
       },
       "citations_grade": {
         "scored": true,
-        "count": 8,
-        "bound": 8,
-        "on_target": 8,
+        "count": 16,
+        "bound": 16,
+        "on_target": 16,
         "off_target": [],
         "pass": true,
         "recall": 1,
@@ -664,52 +678,100 @@
       },
       "citations": [
         {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0123",
+          "cited_text": "HRF-2024-0123 — Mark Foster — premises liability, active, Granite State Injury Group, funding $30,000 (pending), surgery completed, Dr. Jonathan Blake, Kingsport General Hospital, accident 2023-03-22, how it happened: elevator dropped half a floor with exposed wiring (\"An elevator dropped half a floor with Mark Foster inside.\")."
+        },
+        {
           "source": "doc:173",
           "kind": "document",
           "case_id": "HRF-2024-0123",
-          "cited_text": "An elevator dropped half a floor with Mark Foster inside."
+          "cited_text": "Injuries recorded: electrical burns from exposed wiring."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0189",
+          "cited_text": "HRF-2024-0189 — Diego Turner — premises liability, active, Henderson & Associates, funding $45,000 (pending), surgery completed, Dr. Grace Yamada, Suncoast Rehabilitation Center, accident 2024-07-12, how it happened: elevator dropped half a floor (\"An elevator dropped half a floor with Diego Turner inside.\")."
         },
         {
           "source": "doc:410",
           "kind": "document",
           "case_id": "HRF-2024-0189",
-          "cited_text": "An elevator dropped half a floor with Diego Turner inside."
+          "cited_text": "The client sustained deep laceration to left calf from broken glass."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0190",
+          "cited_text": "HRF-2024-0190 — Mei Watson — premises liability, active, Hollis & Trent LLP, funding $18,000 (approved), surgery scheduled, Dr. Amara Nwosu, Harborview Medical Center, accident 2023-07-27, how it happened: elevator dropped half a floor (\"An elevator dropped half a floor with Mei Watson inside.\")."
         },
         {
           "source": "doc:414",
           "kind": "document",
           "case_id": "HRF-2024-0190",
-          "cited_text": "An elevator dropped half a floor with Mei Watson inside."
+          "cited_text": "Injuries recorded: fractured vertebrae from structural collapse."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0225",
+          "cited_text": "HRF-2024-0225 — Yusuf Sullivan — premises liability, settled, Blackwell Law Firm, funding $12,500 (approved), surgery completed, Dr. Elena Vasquez, Fairmont Orthopedic Clinic, accident 2023-09-10, how it happened: structural collapse in an elevator that dropped half a floor (\"The client sustained fractured vertebrae from structural collapse.\")."
         },
         {
           "source": "doc:546",
           "kind": "document",
           "case_id": "HRF-2024-0225",
-          "cited_text": "An elevator dropped half a floor with Yusuf Sullivan inside."
+          "cited_text": "The client sustained fractured vertebrae from structural collapse."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0233",
+          "cited_text": "HRF-2024-0233 — Emeka Thompson — premises liability, settled, Henderson & Associates, funding $45,000 (disbursed), surgery completed, Dr. Jonathan Blake, Valley Trauma Center, accident 2023-04-13, how it happened: elevator dropped half a floor (\"An elevator dropped half a floor with Emeka Thompson inside.\")."
         },
         {
           "source": "doc:576",
           "kind": "document",
           "case_id": "HRF-2024-0233",
-          "cited_text": "An elevator dropped half a floor with Emeka Thompson inside."
+          "cited_text": "Injuries recorded: near drowning with lung injury from an unsecured pool."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0307",
+          "cited_text": "HRF-2024-0307 — Irene Vargas — premises liability, settled, Whitfield Injury Law, funding $35,000 (approved), surgery completed, Dr. Esther Goldman, Valley Trauma Center, accident 2024-03-15, how it happened: falling ceiling fixture during elevator drop (\"The client sustained head trauma from falling ceiling fixture.\")."
         },
         {
           "source": "doc:857",
           "kind": "document",
           "case_id": "HRF-2024-0307",
-          "cited_text": "An elevator dropped half a floor with Irene Vargas inside."
+          "cited_text": "The client sustained head trauma from falling ceiling fixture."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0331",
+          "cited_text": "HRF-2024-0331 — Robert Tanaka — premises liability, in litigation, Henderson & Associates, funding $25,000 (disbursed), surgery scheduled, Dr. Marcus Webb, Northside Community Hospital, accident 2023-09-27, how it happened: elevator dropped half a floor (\"An elevator dropped half a floor with Robert Tanaka inside.\")."
         },
         {
           "source": "doc:952",
           "kind": "document",
           "case_id": "HRF-2024-0331",
-          "cited_text": "An elevator dropped half a floor with Robert Tanaka inside."
+          "cited_text": "Examination found fractured elbow from a broken handrail."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0344",
+          "cited_text": "HRF-2024-0344 — Rafael Lee — premises liability, in litigation, Morgan Legal Group, funding $40,000 (pending), surgery completed, Dr. Raymond Chen, Kingsport General Hospital, accident 2024-12-25, how it happened: elevator drop from structural collapse (\"An elevator dropped half a floor with Rafael Lee inside.\")."
         },
         {
           "source": "doc:998",
           "kind": "document",
           "case_id": "HRF-2024-0344",
-          "cited_text": "An elevator dropped half a floor with Rafael Lee inside."
+          "cited_text": "Examination found fractured vertebrae from structural collapse."
         }
       ],
       "retrieved_cases": [
@@ -722,31 +784,31 @@
         "HRF-2024-0307",
         "HRF-2024-0331",
         "HRF-2024-0344",
-        "HRF-2024-0254",
-        "HRF-2024-0299",
+        "HRF-2024-0212",
+        "HRF-2024-0246",
         "HRF-2024-0155",
-        "HRF-2024-0169",
-        "HRF-2024-0347",
-        "HRF-2024-0266",
-        "HRF-2024-0132"
+        "HRF-2024-0172",
+        "HRF-2024-0315",
+        "HRF-2024-0144",
+        "HRF-2024-0133"
       ],
       "trace": {
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Find cases whose accident description mentions an elevator or lift.",
+            "reason": "Check for records whose accident description mentions an elevator.",
             "input": {
               "filters": {
                 "cause_contains": [
                   "elevator",
                   "lift",
-                  "elevators"
+                  "dropped"
                 ]
               },
               "aggregate": "list"
             },
             "filters": [
-              "how it happened mentions \"elevator\" or \"lift\" or \"elevators\""
+              "how it happened mentions \"elevator\" or \"lift\" or \"dropped\""
             ],
             "group_by": null,
             "aggregate": "list",
@@ -754,130 +816,130 @@
             "records_unit": "case records",
             "matched": 9,
             "aggregate_value": null,
-            "ms": 4,
+            "ms": 8,
             "ok": true
           },
           {
             "tool": "search_documents",
-            "reason": "Look for passages describing an elevator dropping or falling with a client inside.",
+            "reason": "Find cases where the client was in an elevator that dropped or fell.",
             "input": {
-              "query": "elevator dropped suddenly with client inside, elevator fell",
+              "query": "elevator dropped fell car accident injury",
               "top_k": 15
             },
-            "query": "elevator dropped suddenly with client inside, elevator fell",
+            "query": "elevator dropped fell car accident injury",
             "filters": [],
             "records_checked": 1096,
             "records_unit": "document passages (exact search)",
             "matched": 15,
-            "embed_ms": 302,
+            "embed_ms": 1517,
             "chunks": [
               {
                 "source": "doc:546",
                 "case_id": "HRF-2024-0225",
                 "client_name": "Yusuf Sullivan",
                 "doc_label": "Incident report",
-                "similarity": 0.622
+                "similarity": 0.545
               },
               {
                 "source": "doc:857",
                 "case_id": "HRF-2024-0307",
                 "client_name": "Irene Vargas",
                 "doc_label": "Incident report",
-                "similarity": 0.611
-              },
-              {
-                "source": "doc:173",
-                "case_id": "HRF-2024-0123",
-                "client_name": "Mark Foster",
-                "doc_label": "Incident report",
-                "similarity": 0.587
+                "similarity": 0.541
               },
               {
                 "source": "doc:410",
                 "case_id": "HRF-2024-0189",
                 "client_name": "Diego Turner",
                 "doc_label": "Incident report",
-                "similarity": 0.587
+                "similarity": 0.54
               },
               {
                 "source": "doc:576",
                 "case_id": "HRF-2024-0233",
                 "client_name": "Emeka Thompson",
                 "doc_label": "Incident report",
-                "similarity": 0.585
-              },
-              {
-                "source": "doc:414",
-                "case_id": "HRF-2024-0190",
-                "client_name": "Mei Watson",
-                "doc_label": "Incident report",
-                "similarity": 0.571
+                "similarity": 0.53
               },
               {
                 "source": "doc:998",
                 "case_id": "HRF-2024-0344",
                 "client_name": "Rafael Lee",
                 "doc_label": "Incident report",
-                "similarity": 0.557
+                "similarity": 0.524
+              },
+              {
+                "source": "doc:173",
+                "case_id": "HRF-2024-0123",
+                "client_name": "Mark Foster",
+                "doc_label": "Incident report",
+                "similarity": 0.52
+              },
+              {
+                "source": "doc:414",
+                "case_id": "HRF-2024-0190",
+                "client_name": "Mei Watson",
+                "doc_label": "Incident report",
+                "similarity": 0.504
               },
               {
                 "source": "doc:952",
                 "case_id": "HRF-2024-0331",
                 "client_name": "Robert Tanaka",
                 "doc_label": "Incident report",
-                "similarity": 0.539
+                "similarity": 0.496
               },
               {
-                "source": "doc:655",
-                "case_id": "HRF-2024-0254",
-                "client_name": "Diego Taylor",
+                "source": "doc:498",
+                "case_id": "HRF-2024-0212",
+                "client_name": "Yusuf Carver",
                 "doc_label": "Incident report",
-                "similarity": 0.491
+                "similarity": 0.474
               },
               {
-                "source": "doc:826",
-                "case_id": "HRF-2024-0299",
-                "client_name": "Irene Garcia",
+                "source": "doc:623",
+                "case_id": "HRF-2024-0246",
+                "client_name": "Victor Coleman",
                 "doc_label": "Incident report",
-                "similarity": 0.487
+                "similarity": 0.465
               },
               {
                 "source": "doc:288",
                 "case_id": "HRF-2024-0155",
                 "client_name": "Mei Diaz",
                 "doc_label": "Incident report",
-                "similarity": 0.486
+                "similarity": 0.463
               },
               {
-                "source": "doc:333",
-                "case_id": "HRF-2024-0169",
-                "client_name": "Richard Campbell",
+                "source": "doc:347",
+                "case_id": "HRF-2024-0172",
+                "client_name": "Daniel Ito",
                 "doc_label": "Incident report",
-                "similarity": 0.486
+                "similarity": 0.461
               },
               {
-                "source": "doc:1007",
-                "case_id": "HRF-2024-0347",
-                "client_name": "Mark Kelly",
+                "source": "doc:888",
+                "case_id": "HRF-2024-0315",
+                "client_name": "Tessa Zhang",
                 "doc_label": "Incident report",
-                "similarity": 0.481
+                "similarity": 0.461
               },
               {
-                "source": "doc:700",
-                "case_id": "HRF-2024-0266",
-                "client_name": "Lisa Torres",
+                "source": "doc:247",
+                "case_id": "HRF-2024-0144",
+                "client_name": "Robert Mendoza",
                 "doc_label": "Incident report",
-                "similarity": 0.47
+                "similarity": 0.46
               },
               {
-                "source": "doc:205",
-                "case_id": "HRF-2024-0132",
-                "client_name": "Karen Khan",
+                "source": "doc:208",
+                "case_id": "HRF-2024-0133",
+                "client_name": "Sarah Coleman",
                 "doc_label": "Incident report",
-                "similarity": 0.458
+                "similarity": 0.459
               }
             ],
-            "ms": 308,
+            "ms": 1524,
             "ok": true
           }
         ],
@@ -885,17 +947,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1861,
+            "ms": 1711,
             "input_tokens": 96,
-            "output_tokens": 345,
-            "cache_read_tokens": 0
+            "output_tokens": 257,
+            "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 4652,
-            "input_tokens": 6004,
-            "output_tokens": 1037,
+            "ms": 4959,
+            "input_tokens": 5848,
+            "output_tokens": 1246,
             "cache_read_tokens": 6219
           }
         ],
@@ -903,28 +965,28 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 6832,
-        "cost_usd": 0.00204
+        "total_ms": 8205,
+        "cost_usd": 0.00146
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 6100,
-          "output_tokens": 1382,
-          "cache_creation_input_tokens": 5422,
-          "cache_read_input_tokens": 6219
+          "input_tokens": 5944,
+          "output_tokens": 1503,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11641
         },
         "text-embedding-3-small": {
-          "input_tokens": 10,
+          "input_tokens": 7,
           "output_tokens": 0,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 0
         }
       },
-      "ms": 6832,
-      "cost_usd": 0.00204,
+      "ms": 8205,
+      "cost_usd": 0.00146,
       "judge_cost_usd": 0.00017
     },
     {
@@ -935,7 +997,7 @@
         "Who was hit by a driver who was on their phone?"
       ],
       "answers": [
-        "The case files hold 5 clients hit by a driver using a phone. 19 of all 300 files checked for how the accident happened say nothing about it, so they are not counted.\n\n- HRF-2024-0171, Fatima Stewart: a driver looking at a phone hit her car in stop-and-go traffic (Fatima Stewart's car in stop-and-go traffic).\n- HRF-2024-0177, Aisha Okoye: the same kind of rear-end collision in stop-and-go traffic (A driver looking at a phone rear-ended Aisha Okoye's car in stop-and-go traffic.).\n- HRF-2024-0239, Mei Clark: rear-ended in stop-and-go traffic by a driver looking at a phone (A driver looking at a phone rear-ended Mei Clark's car in stop-and-go traffic.).\n- HRF-2024-0311, Nadia Khan: rear-ended in stop-and-go traffic by a driver looking at a phone (A driver looking at a phone rear-ended Nadia Khan's car in stop-and-go traffic.).\n- HRF-2024-0361, Deepa Okoye: rear-ended by a distracted driver in stop-and-go traffic (Deepa Okoye's car in stop-and-go traffic.)."
+        "Five clients were hit by a driver who was looking at a phone, all in rear-end collisions in stop-and-go traffic:\n\n- HRF-2024-0171, Fatima Stewart: driver distracted by a phone rear-ended her car in stop-and-go traffic.\n- HRF-2024-0177, Aisha Okoye: rear-ended by a driver looking at a phone in stop-and-go traffic.\n- HRF-2024-0239, Mei Clark: rear-ended by a driver looking at a phone in stop-and-go traffic.\n- HRF-2024-0311, Nadia Khan: rear-ended in stop-and-go traffic by a driver looking at a phone.\n- HRF-2024-0361, Deepa Okoye: rear-ended by a distracted driver in stop-and-go traffic.\n\nThese matches come from the structured search on how the accident happened. The file notes for 19 of the 300 cases say nothing about how the accident happened, so they were not checked."
       ],
       "answer": {
         "pass": true,
@@ -961,7 +1023,7 @@
       },
       "citations_grade": {
         "scored": true,
-        "count": 7,
+        "count": 5,
         "bound": 5,
         "on_target": 5,
         "off_target": [],
@@ -973,38 +1035,26 @@
         {
           "source": "query:1",
           "kind": "query",
-          "case_id": null,
-          "cited_text": "Filters: how it happened mentions \"phone\" or \"texting\" or \"text message\" or \"texted\" or \"cell\" or \"cellphone\" or \"smartphone\" or \"distracted\". Checked 300 case records; 5 matched."
-        },
-        {
-          "source": "query:1",
-          "kind": "query",
-          "case_id": null,
-          "cited_text": "19 of all 300 files checked for how the accident happened say nothing about it, so they are not counted."
-        },
-        {
-          "source": "query:1",
-          "kind": "query",
           "case_id": "HRF-2024-0171",
           "cited_text": "HRF-2024-0171 — Fatima Stewart — car accident, settled, Foxworth & Lane, funding $7,500 (disbursed), surgery not required, Dr. Elena Vasquez, Juniper Pain & Spine Center, accident 2024-04-28, how it happened: driver distracted by a phone rear-ended her car in stop-and-go traffic (\"A driver looking at a phone rear-ended Fatima Stewart's car in stop-and-go traffic.\")."
         },
         {
-          "source": "doc:367",
-          "kind": "document",
+          "source": "query:1",
+          "kind": "query",
           "case_id": "HRF-2024-0177",
-          "cited_text": "A driver looking at a phone rear-ended Aisha Okoye's car in stop-and-go traffic."
+          "cited_text": "HRF-2024-0177 — Aisha Okoye — car accident, active, Summit Legal Services, funding $7,500 (disbursed), surgery scheduled, Dr. Dmitri Volkov, Suncoast Rehabilitation Center, accident 2023-08-30, how it happened: rear-ended by a driver looking at a phone in stop-and-go traffic (\"A driver looking at a phone rear-ended Aisha Okoye's car in stop-and-go traffic.\")."
         },
         {
-          "source": "doc:598",
-          "kind": "document",
+          "source": "query:1",
+          "kind": "query",
           "case_id": "HRF-2024-0239",
-          "cited_text": "A driver looking at a phone rear-ended Mei Clark's car in stop-and-go traffic."
+          "cited_text": "HRF-2024-0239 — Mei Clark — car accident, active, Carter & Phillips LLP, funding $20,000 (approved), surgery not required, Dr. Esther Goldman, Pacific Coast Medical Group, accident 2023-08-21, how it happened: rear-ended by a driver looking at a phone in stop-and-go traffic (\"A driver looking at a phone rear-ended Mei Clark's car in stop-and-go traffic.\")."
         },
         {
-          "source": "doc:875",
-          "kind": "document",
+          "source": "query:1",
+          "kind": "query",
           "case_id": "HRF-2024-0311",
-          "cited_text": "A driver looking at a phone rear-ended Nadia Khan's car in stop-and-go traffic."
+          "cited_text": "HRF-2024-0311 — Nadia Khan — car accident, in litigation, Aldridge & Finch, funding $35,000 (approved), surgery not required, Dr. Jonathan Blake, Northside Community Hospital, accident 2023-02-19, how it happened: rear-ended in stop-and-go traffic by a driver looking at a phone (\"A driver looking at a phone rear-ended Nadia Khan's car in stop-and-go traffic.\")."
         },
         {
           "source": "query:1",
@@ -1020,38 +1070,37 @@
         "HRF-2024-0311",
         "HRF-2024-0361",
         "HRF-2024-0143",
-        "HRF-2024-0338",
-        "HRF-2024-0253",
-        "HRF-2024-0303",
-        "HRF-2024-0350",
         "HRF-2024-0139",
+        "HRF-2024-0107",
+        "HRF-2024-0253",
         "HRF-2024-0343",
-        "HRF-2024-0300",
-        "HRF-2024-0346",
-        "HRF-2024-0136"
+        "HRF-2024-0303",
+        "HRF-2024-0351",
+        "HRF-2024-0166",
+        "HRF-2024-0173",
+        "HRF-2024-0136",
+        "HRF-2024-0346"
       ],
       "trace": {
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Find cases where the accident description mentions the driver using a phone.",
+            "reason": "Find cases whose accident description mentions a phone.",
             "input": {
               "filters": {
                 "cause_contains": [
                   "phone",
                   "texting",
                   "text message",
-                  "texted",
+                  "distracted",
                   "cell",
-                  "cellphone",
-                  "smartphone",
-                  "distracted"
+                  "mobile"
                 ]
               },
               "aggregate": "list"
             },
             "filters": [
-              "how it happened mentions \"phone\" or \"texting\" or \"text message\" or \"texted\" or \"cell\" or \"cellphone\" or \"smartphone\" or \"distracted\""
+              "how it happened mentions \"phone\" or \"texting\" or \"text message\" or \"distracted\" or \"cell\" or \"mobile\""
             ],
             "group_by": null,
             "aggregate": "list",
@@ -1059,130 +1108,130 @@
             "records_unit": "case records",
             "matched": 5,
             "aggregate_value": null,
-            "ms": 6,
+            "ms": 3,
             "ok": true
           },
           {
             "tool": "search_documents",
-            "reason": "Look for passages where a driver was using a phone when the collision happened.",
+            "reason": "Find incident descriptions where the driver was using a phone.",
             "input": {
-              "query": "driver was on their phone or texting when the collision occurred",
+              "query": "driver was on their phone texting distracted while driving struck client",
               "top_k": 15
             },
-            "query": "driver was on their phone or texting when the collision occurred",
+            "query": "driver was on their phone texting distracted while driving struck client",
             "filters": [],
             "records_checked": 1096,
             "records_unit": "document passages (exact search)",
             "matched": 15,
-            "embed_ms": 310,
+            "embed_ms": 1501,
             "chunks": [
               {
                 "source": "doc:1061",
                 "case_id": "HRF-2024-0361",
                 "client_name": "Deepa Okoye",
                 "doc_label": "Incident report",
-                "similarity": 0.468
+                "similarity": 0.524
               },
               {
                 "source": "doc:244",
                 "case_id": "HRF-2024-0143",
                 "client_name": "Beatriz Taylor",
                 "doc_label": "Incident report",
-                "similarity": 0.445
-              },
-              {
-                "source": "doc:976",
-                "case_id": "HRF-2024-0338",
-                "client_name": "Rafael White",
-                "doc_label": "Incident report",
-                "similarity": 0.445
-              },
-              {
-                "source": "doc:598",
-                "case_id": "HRF-2024-0239",
-                "client_name": "Mei Clark",
-                "doc_label": "Incident report",
-                "similarity": 0.444
-              },
-              {
-                "source": "doc:652",
-                "case_id": "HRF-2024-0253",
-                "client_name": "Hector Taylor",
-                "doc_label": "Incident report",
-                "similarity": 0.443
+                "similarity": 0.511
               },
               {
                 "source": "doc:342",
                 "case_id": "HRF-2024-0171",
                 "client_name": "Fatima Stewart",
                 "doc_label": "Incident report",
-                "similarity": 0.441
-              },
-              {
-                "source": "doc:840",
-                "case_id": "HRF-2024-0303",
-                "client_name": "Tessa Rodriguez",
-                "doc_label": "Incident report",
-                "similarity": 0.438
-              },
-              {
-                "source": "doc:1017",
-                "case_id": "HRF-2024-0350",
-                "client_name": "Victor Davis",
-                "doc_label": "Incident report",
-                "similarity": 0.436
-              },
-              {
-                "source": "doc:875",
-                "case_id": "HRF-2024-0311",
-                "client_name": "Nadia Khan",
-                "doc_label": "Incident report",
-                "similarity": 0.435
+                "similarity": 0.504
               },
               {
                 "source": "doc:232",
                 "case_id": "HRF-2024-0139",
                 "client_name": "Daniel Reed",
                 "doc_label": "Incident report",
-                "similarity": 0.434
+                "similarity": 0.5
+              },
+              {
+                "source": "doc:111",
+                "case_id": "HRF-2024-0107",
+                "client_name": "Victor Donovan",
+                "doc_label": "Incident report",
+                "similarity": 0.48
+              },
+              {
+                "source": "doc:652",
+                "case_id": "HRF-2024-0253",
+                "client_name": "Hector Taylor",
+                "doc_label": "Incident report",
+                "similarity": 0.478
               },
               {
                 "source": "doc:993",
                 "case_id": "HRF-2024-0343",
                 "client_name": "Rosa Ibrahim",
                 "doc_label": "Incident report",
-                "similarity": 0.432
+                "similarity": 0.474
+              },
+              {
+                "source": "doc:875",
+                "case_id": "HRF-2024-0311",
+                "client_name": "Nadia Khan",
+                "doc_label": "Incident report",
+                "similarity": 0.472
+              },
+              {
+                "source": "doc:840",
+                "case_id": "HRF-2024-0303",
+                "client_name": "Tessa Rodriguez",
+                "doc_label": "Incident report",
+                "similarity": 0.47
+              },
+              {
+                "source": "doc:1021",
+                "case_id": "HRF-2024-0351",
+                "client_name": "Daniel Ward",
+                "doc_label": "Incident report",
+                "similarity": 0.468
+              },
+              {
+                "source": "doc:326",
+                "case_id": "HRF-2024-0166",
+                "client_name": "Elaine Taylor",
+                "doc_label": "Incident report",
+                "similarity": 0.468
               },
               {
                 "source": "doc:367",
                 "case_id": "HRF-2024-0177",
                 "client_name": "Aisha Okoye",
                 "doc_label": "Incident report",
-                "similarity": 0.426
+                "similarity": 0.467
               },
               {
-                "source": "doc:829",
-                "case_id": "HRF-2024-0300",
-                "client_name": "Aisha Ramirez",
+                "source": "doc:352",
+                "case_id": "HRF-2024-0173",
+                "client_name": "Imani Clark",
                 "doc_label": "Incident report",
-                "similarity": 0.423
-              },
-              {
-                "source": "doc:1003",
-                "case_id": "HRF-2024-0346",
-                "client_name": "Diego Wong",
-                "doc_label": "Incident report",
-                "similarity": 0.419
+                "similarity": 0.466
               },
               {
                 "source": "doc:220",
                 "case_id": "HRF-2024-0136",
                 "client_name": "Jamal King",
                 "doc_label": "Incident report",
-                "similarity": 0.419
+                "similarity": 0.463
+              },
+              {
+                "source": "doc:1003",
+                "case_id": "HRF-2024-0346",
+                "client_name": "Diego Wong",
+                "doc_label": "Incident report",
+                "similarity": 0.463
               }
             ],
-            "ms": 323,
+            "ms": 1505,
             "ok": true
           }
         ],
@@ -1190,17 +1239,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 2310,
+            "ms": 1748,
             "input_tokens": 92,
-            "output_tokens": 400,
-            "cache_read_tokens": 0
+            "output_tokens": 270,
+            "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 3947,
-            "input_tokens": 5640,
-            "output_tokens": 888,
+            "ms": 2275,
+            "input_tokens": 5520,
+            "output_tokens": 496,
             "cache_read_tokens": 6219
           }
         ],
@@ -1208,18 +1257,18 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 6595,
-        "cost_usd": 0.00196
+        "total_ms": 5540,
+        "cost_usd": 0.00106
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 5732,
-          "output_tokens": 1288,
-          "cache_creation_input_tokens": 5422,
-          "cache_read_input_tokens": 6219
+          "input_tokens": 5612,
+          "output_tokens": 766,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11641
         },
         "text-embedding-3-small": {
           "input_tokens": 11,
@@ -1228,10 +1277,9 @@
           "cache_read_input_tokens": 0
         }
       },
-      "raw_answer": "The case files hold 5 clients hit by a driver using a phone. Checked 300 case records; 5 matched. 19 of all 300 files checked for how the accident happened say nothing about it, so they are not counted.\n\n- HRF-2024-0171, Fatima Stewart: a driver looking at a phone hit her car in stop-and-go traffic (Fatima Stewart's car in stop-and-go traffic).\n- HRF-2024-0177, Aisha Okoye: the same kind of rear-end collision in stop-and-go traffic (A driver looking at a phone rear-ended Aisha Okoye's car in stop-and-go traffic.).\n- HRF-2024-0239, Mei Clark: rear-ended in stop-and-go traffic by a driver looking at a phone (A driver looking at a phone rear-ended Mei Clark's car in stop-and-go traffic.).\n- HRF-2024-0311, Nadia Khan: rear-ended in stop-and-go traffic by a driver looking at a phone (A driver looking at a phone rear-ended Nadia Khan's car in stop-and-go traffic.).\n- HRF-2024-0361, Deepa Okoye: rear-ended by a distracted driver in stop-and-go traffic (Deepa Okoye's car in stop-and-go traffic.).",
-      "ms": 6595,
-      "cost_usd": 0.00196,
-      "judge_cost_usd": 0.00015
+      "ms": 5540,
+      "cost_usd": 0.00106,
+      "judge_cost_usd": 0.00014
     },
     {
       "id": "d06",
@@ -1241,7 +1289,7 @@
         "What does Maria Martinez's prognosis say about her ability to work?"
       ],
       "answers": [
-        "Her prognosis says she has been away from work since the accident. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities. The report, by Dr. Raymond Chen, also estimates ongoing medical treatment for an estimated 6 months. It does not give a return-to-work date. The file also lists her work status as a separate field, which I did not check."
+        "Her prognosis report says she has been out of work since the accident. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities. The same report estimates that Maria Martinez will require ongoing medical treatment for an estimated 6 months. This is Case HRF-2024-0042."
       ],
       "answer": {
         "pass": true,
@@ -1280,19 +1328,17 @@
       ],
       "retrieved_cases": [
         "HRF-2024-0042",
-        "HRF-2024-0072",
         "HRF-2024-0222",
-        "HRF-2024-0077",
-        "HRF-2024-0084",
+        "HRF-2024-0072",
         "HRF-2024-0307",
-        "HRF-2024-0051",
-        "HRF-2024-0086"
+        "HRF-2024-0077",
+        "HRF-2024-0084"
       ],
       "trace": {
         "steps": [
           {
             "tool": "get_case",
-            "reason": "Need Maria Martinez's record and prognosis document to answer about work ability.",
+            "reason": "Find Maria Martinez's record and prognosis documents to check what they say about work ability.",
             "input": {
               "client_name": "Maria Martinez"
             },
@@ -1303,81 +1349,67 @@
             "records_unit": "case records",
             "matched": 1,
             "passages": 4,
-            "ms": 8,
+            "ms": 1,
             "ok": true
           },
           {
             "tool": "search_documents",
-            "reason": "Find prognosis passages about Maria Martinez's ability to work.",
+            "reason": "Search prognosis passages about Maria Martinez's ability to work.",
             "input": {
-              "query": "Maria Martinez prognosis ability to work return to work restrictions",
-              "top_k": 8
+              "query": "Maria Martinez prognosis ability to return to work",
+              "top_k": 6
             },
-            "query": "Maria Martinez prognosis ability to work return to work restrictions",
+            "query": "Maria Martinez prognosis ability to return to work",
             "filters": [],
             "records_checked": 1096,
             "records_unit": "document passages (exact search)",
-            "matched": 8,
-            "embed_ms": 516,
+            "matched": 6,
+            "embed_ms": 621,
             "chunks": [
               {
                 "source": "doc:4",
                 "case_id": "HRF-2024-0042",
                 "client_name": "Maria Martinez",
                 "doc_label": "Medical prognosis",
-                "similarity": 0.694
-              },
-              {
-                "source": "doc:41",
-                "case_id": "HRF-2024-0072",
-                "client_name": "Daniel Martin",
-                "doc_label": "Medical prognosis",
-                "similarity": 0.596
+                "similarity": 0.696
               },
               {
                 "source": "doc:537",
                 "case_id": "HRF-2024-0222",
                 "client_name": "Mei Perez",
                 "doc_label": "Medical prognosis",
-                "similarity": 0.592
+                "similarity": 0.606
               },
               {
-                "source": "doc:54",
-                "case_id": "HRF-2024-0077",
-                "client_name": "Lisa Davis",
+                "source": "doc:41",
+                "case_id": "HRF-2024-0072",
+                "client_name": "Daniel Martin",
                 "doc_label": "Medical prognosis",
-                "similarity": 0.585
-              },
-              {
-                "source": "doc:73",
-                "case_id": "HRF-2024-0084",
-                "client_name": "Margaret Wilson",
-                "doc_label": "Medical prognosis",
-                "similarity": 0.583
+                "similarity": 0.593
               },
               {
                 "source": "doc:860",
                 "case_id": "HRF-2024-0307",
                 "client_name": "Irene Vargas",
                 "doc_label": "Medical prognosis",
-                "similarity": 0.572
+                "similarity": 0.59
               },
               {
-                "source": "doc:24",
-                "case_id": "HRF-2024-0051",
-                "client_name": "Karen Perez",
+                "source": "doc:54",
+                "case_id": "HRF-2024-0077",
+                "client_name": "Lisa Davis",
                 "doc_label": "Medical prognosis",
-                "similarity": 0.569
+                "similarity": 0.588
               },
               {
-                "source": "doc:80",
-                "case_id": "HRF-2024-0086",
-                "client_name": "Dorothy Rodriguez",
+                "source": "doc:73",
+                "case_id": "HRF-2024-0084",
+                "client_name": "Margaret Wilson",
                 "doc_label": "Medical prognosis",
-                "similarity": 0.554
+                "similarity": 0.586
               }
             ],
-            "ms": 527,
+            "ms": 624,
             "ok": true
           }
         ],
@@ -1385,17 +1417,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1326,
+            "ms": 1355,
             "input_tokens": 98,
-            "output_tokens": 233,
-            "cache_read_tokens": 0
+            "output_tokens": 231,
+            "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 2661,
-            "input_tokens": 3784,
-            "output_tokens": 454,
+            "ms": 2064,
+            "input_tokens": 3265,
+            "output_tokens": 367,
             "cache_read_tokens": 6219
           }
         ],
@@ -1403,28 +1435,28 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 4523,
-        "cost_usd": 0.00147
+        "total_ms": 4044,
+        "cost_usd": 0.00075
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 3882,
-          "output_tokens": 687,
-          "cache_creation_input_tokens": 5422,
-          "cache_read_input_tokens": 6219
+          "input_tokens": 3363,
+          "output_tokens": 598,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11641
         },
         "text-embedding-3-small": {
-          "input_tokens": 10,
+          "input_tokens": 8,
           "output_tokens": 0,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 0
         }
       },
-      "ms": 4523,
-      "cost_usd": 0.00147,
+      "ms": 4044,
+      "cost_usd": 0.00075,
       "judge_cost_usd": 0
     },
     {
@@ -1435,7 +1467,7 @@
         "What treatment is Daniel Thompson getting while he waits for surgery?"
       ],
       "answers": [
-        "Daniel Thompson (HRF-2024-0070) is on non-operative care for now. The client is currently undergoing conservative treatment while awaiting the surgical date. His file does not name the specific therapies or medications. Pre-operative assessments have been completed."
+        "Daniel Thompson (HRF-2024-0070) is currently undergoing conservative treatment while awaiting the surgical date. His treatment notes also say that pre-operative assessments have been completed. The file doesn't name the specific conservative measures, such as therapy or medication."
       ],
       "answer": {
         "pass": true,
@@ -1479,7 +1511,7 @@
         "steps": [
           {
             "tool": "get_case",
-            "reason": "Look up Daniel Thompson's case record and treatment documents to see his treatment while awaiting surgery.",
+            "reason": "Look up Daniel Thompson's case to find his treatment while awaiting surgery.",
             "input": {
               "client_name": "Daniel Thompson"
             },
@@ -1498,17 +1530,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 890,
+            "ms": 917,
             "input_tokens": 100,
-            "output_tokens": 112,
+            "output_tokens": 105,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 3062,
-            "input_tokens": 1161,
-            "output_tokens": 580,
+            "ms": 1330,
+            "input_tokens": 1154,
+            "output_tokens": 191,
             "cache_read_tokens": 6219
           }
         ],
@@ -1516,22 +1548,22 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 3953,
-        "cost_usd": 0.00059
+        "total_ms": 2249,
+        "cost_usd": 0.00039
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1261,
-          "output_tokens": 692,
+          "input_tokens": 1254,
+          "output_tokens": 296,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "ms": 3953,
-      "cost_usd": 0.00059,
+      "ms": 2249,
+      "cost_usd": 0.00039,
       "judge_cost_usd": 0
     },
     {
@@ -1542,7 +1574,7 @@
         "Which clients hurt their head?"
       ],
       "answers": [
-        "The files show 21 clients with a head or brain injury, and all 21 are listed below. I counted \"head\", \"skull\", \"concussion\", \"brain\" and similar terms, so the anesthesia case with a hypoxic brain injury is included.\n\n- HRF-2024-0036, Sarah Nguyen: head trauma from falling ceiling fixture\n- HRF-2024-0050, Susan Brown: traumatic brain injury with post-concussion syndrome\n- HRF-2024-0082, Susan Wright: traumatic brain injury with post-concussion syndrome\n- HRF-2024-0084, Margaret Wilson: concussion and cervical sprain\n- HRF-2024-0139, Daniel Reed: traumatic brain injury with post-concussion syndrome\n- HRF-2024-0210, David Ward: broken collarbone and concussion\n- HRF-2024-0237, Steven Campbell: anesthesia error causing hypoxic brain injury\n- HRF-2024-0240, Joanna Tanaka: broken collarbone and concussion\n- HRF-2024-0242, Joseph Jones: broken collarbone and concussion\n- HRF-2024-0249, Wendy Ward: traumatic brain injury with memory loss\n- HRF-2024-0253, Hector Taylor: traumatic brain injury despite helmet use\n- HRF-2024-0262, Deepa Hughes: traumatic brain injury with memory loss\n- HRF-2024-0307, Irene Vargas: head trauma from falling ceiling fixture\n- HRF-2024-0334, Sarah Patel: traumatic brain injury with post-concussion syndrome\n- HRF-2024-0337, Joseph Murphy: traumatic brain injury and facial lacerations\n- HRF-2024-0338, Rafael White: broken collarbone and concussion\n- HRF-2024-0339, Margaret Nguyen: traumatic brain injury with memory loss\n- HRF-2024-0342, Patricia Zhang: head trauma from falling ceiling fixture\n- HRF-2024-0347, Mark Kelly: head trauma from falling ceiling fixture\n- HRF-2024-0351, Daniel Ward: traumatic brain injury with post-concussion syndrome\n- HRF-2024-0353, Fatima Edwards: traumatic brain injury with post-concussion syndrome"
+        "The files show 21 clients with a head or brain injury in their injury description. Most are traumatic brain injuries or concussions, and several are head trauma from a falling ceiling fixture.\n\n- HRF-2024-0036, Sarah Nguyen: head trauma from falling ceiling fixture\n- HRF-2024-0050, Susan Brown: traumatic brain injury with post-concussion syndrome\n- HRF-2024-0082, Susan Wright: traumatic brain injury with post-concussion syndrome\n- HRF-2024-0084, Margaret Wilson: concussion and cervical sprain\n- HRF-2024-0139, Daniel Reed: traumatic brain injury with post-concussion syndrome\n- HRF-2024-0210, David Ward: broken collarbone and concussion\n- HRF-2024-0237, Steven Campbell: anesthesia error causing hypoxic brain injury\n- HRF-2024-0240, Joanna Tanaka: broken collarbone and concussion\n- HRF-2024-0242, Joseph Jones: broken collarbone and concussion\n- HRF-2024-0249, Wendy Ward: traumatic brain injury with memory loss\n- HRF-2024-0253, Hector Taylor: traumatic brain injury despite helmet use\n- HRF-2024-0262, Deepa Hughes: traumatic brain injury with memory loss\n- HRF-2024-0307, Irene Vargas: head trauma from falling ceiling fixture\n- HRF-2024-0334, Sarah Patel: traumatic brain injury with post-concussion syndrome\n- HRF-2024-0337, Joseph Murphy: traumatic brain injury and facial lacerations\n- HRF-2024-0338, Rafael White: broken collarbone and concussion\n- HRF-2024-0339, Margaret Nguyen: traumatic brain injury with memory loss\n- HRF-2024-0342, Patricia Zhang: head trauma from falling ceiling fixture\n- HRF-2024-0347, Mark Kelly: head trauma from falling ceiling fixture\n- HRF-2024-0351, Daniel Ward: traumatic brain injury with post-concussion syndrome\n- HRF-2024-0353, Fatima Edwards: traumatic brain injury with post-concussion syndrome"
       ],
       "answer": {
         "pass": true,
@@ -1747,7 +1779,7 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Find cases whose injury description mentions a head, skull or brain injury.",
+            "reason": "Find cases whose injury description names a head injury (head, skull, concussion, brain).",
             "input": {
               "filters": {
                 "injury_contains": [
@@ -1757,14 +1789,13 @@
                   "brain",
                   "cranial",
                   "scalp",
-                  "intracranial",
                   "tbi"
                 ]
               },
               "aggregate": "list"
             },
             "filters": [
-              "injury mentions \"head\" or \"skull\" or \"concussion\" or \"brain\" or \"cranial\" or \"scalp\" or \"intracranial\" or \"tbi\""
+              "injury mentions \"head\" or \"skull\" or \"concussion\" or \"brain\" or \"cranial\" or \"scalp\" or \"tbi\""
             ],
             "group_by": null,
             "aggregate": "list",
@@ -1772,7 +1803,7 @@
             "records_unit": "case records",
             "matched": 21,
             "aggregate_value": null,
-            "ms": 6,
+            "ms": 3,
             "ok": true
           }
         ],
@@ -1780,17 +1811,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1437,
+            "ms": 1573,
             "input_tokens": 86,
-            "output_tokens": 244,
+            "output_tokens": 248,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 5073,
-            "input_tokens": 3173,
-            "output_tokens": 1409,
+            "ms": 4555,
+            "input_tokens": 3163,
+            "output_tokens": 1306,
             "cache_read_tokens": 6219
           }
         ],
@@ -1798,22 +1829,22 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 6517,
-        "cost_usd": 0.00127
+        "total_ms": 6131,
+        "cost_usd": 0.00122
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 3259,
-          "output_tokens": 1653,
+          "input_tokens": 3249,
+          "output_tokens": 1554,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "ms": 6517,
-      "cost_usd": 0.00127,
+      "ms": 6131,
+      "cost_usd": 0.00122,
       "judge_cost_usd": 0.00026
     },
     {
@@ -1824,7 +1855,7 @@
         "Which clients have neck injuries?"
       ],
       "answers": [
-        "The case files show 18 clients with neck-area injuries (counting cervical and whiplash injuries too):\n\n- HRF-2024-0042 — Maria Martinez\n- HRF-2024-0052 — Sandra Scott\n- HRF-2024-0053 — Michael Nguyen\n- HRF-2024-0079 — Jennifer Rodriguez\n- HRF-2024-0084 — Margaret Wilson\n- HRF-2024-0102 — Rafael Ibrahim\n- HRF-2024-0107 — Victor Donovan\n- HRF-2024-0136 — Jamal King\n- HRF-2024-0138 — Nadia Young\n- HRF-2024-0184 — Carlos Davis\n- HRF-2024-0284 — William Singh\n- HRF-2024-0298 — Mei Ito\n- HRF-2024-0317 — Renee Farrell\n- HRF-2024-0318 — Frank Wright\n- HRF-2024-0346 — Diego Wong\n- HRF-2024-0350 — Victor Davis\n- HRF-2024-0359 — Deepa Cruz\n- HRF-2024-0361 — Deepa Okoye"
+        "The files show 18 clients with neck-related injuries (cervical or whiplash with cervical strain): Checked 300 case records; 18 matched.\n\n- HRF-2024-0042, Maria Martinez: cervical herniated disc at C5-C6 with radiculopathy\n- HRF-2024-0052, Sandra Scott: cervical herniated disc at C5-C6 with radiculopathy\n- HRF-2024-0053, Michael Nguyen: whiplash with cervical strain and thoracic spine compression\n- HRF-2024-0079, Jennifer Rodriguez: cervical disc herniation at C4-C5 and C5-C6\n- HRF-2024-0084, Margaret Wilson: concussion and cervical sprain\n- HRF-2024-0102, Rafael Ibrahim: cervical herniated disc at C5-C6 with radiculopathy\n- HRF-2024-0107, Victor Donovan: cervical herniated disc at C5-C6 with radiculopathy\n- HRF-2024-0136, Jamal King: cervical disc herniation at C4-C5 and C5-C6\n- HRF-2024-0138, Nadia Young: cervical disc herniation at C4-C5 and C5-C6\n- HRF-2024-0184, Carlos Davis: cervical disc herniation at C4-C5 and C5-C6\n- HRF-2024-0284, William Singh: cervical disc herniation at C4-C5 and C5-C6\n- HRF-2024-0298, Mei Ito: cervical disc herniation at C4-C5 and C5-C6\n- HRF-2024-0317, Renee Farrell: whiplash with cervical strain and thoracic spine compression\n- HRF-2024-0318, Frank Wright: whiplash with cervical strain and thoracic spine compression\n- HRF-2024-0346, Diego Wong: whiplash with cervical strain and thoracic spine compression\n- HRF-2024-0350, Victor Davis: whiplash with cervical strain and thoracic spine compression\n- HRF-2024-0359, Deepa Cruz: whiplash with cervical strain and thoracic spine compression\n- HRF-2024-0361, Deepa Okoye: whiplash with cervical strain and thoracic spine compression\n\nThis search matched on the words \"neck\", \"cervical\" and \"whiplash\" in the injury descriptions, so it does not include cases that describe only a general spine injury."
       ],
       "answer": {
         "pass": true,
@@ -1863,7 +1894,7 @@
       },
       "citations_grade": {
         "scored": true,
-        "count": 18,
+        "count": 19,
         "bound": 18,
         "on_target": 18,
         "off_target": [],
@@ -1872,6 +1903,12 @@
         "unsupported": []
       },
       "citations": [
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": null,
+          "cited_text": "Filters: injury mentions \"neck\" or \"cervical\" or \"whiplash\". Checked 300 case records; 18 matched."
+        },
         {
           "source": "query:1",
           "kind": "query",
@@ -2025,7 +2062,7 @@
             "records_unit": "case records",
             "matched": 18,
             "aggregate_value": null,
-            "ms": 3,
+            "ms": 2,
             "ok": true
           }
         ],
@@ -2033,7 +2070,7 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 992,
+            "ms": 1109,
             "input_tokens": 87,
             "output_tokens": 145,
             "cache_read_tokens": 5422
@@ -2041,9 +2078,9 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 3444,
+            "ms": 4895,
             "input_tokens": 2720,
-            "output_tokens": 922,
+            "output_tokens": 1347,
             "cache_read_tokens": 6219
           }
         ],
@@ -2051,23 +2088,23 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 4442,
-        "cost_usd": 0.00093
+        "total_ms": 6007,
+        "cost_usd": 0.00114
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
           "input_tokens": 2807,
-          "output_tokens": 1067,
+          "output_tokens": 1492,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "ms": 4442,
-      "cost_usd": 0.00093,
-      "judge_cost_usd": 0.00021
+      "ms": 6007,
+      "cost_usd": 0.00114,
+      "judge_cost_usd": 0.00025
     },
     {
       "id": "d10",
@@ -2077,7 +2114,7 @@
         "Who has breathing or lung problems from their accident?"
       ],
       "answers": [
-        "The files show 14 cases with a lung or breathing injury in the record. Lung-related injuries are the most common, and the chemical-exposure cases are the main breathing-related ones.\n\n- HRF-2024-0072, Daniel Martin: rib fractures with a collapsed lung — pedestrian, active, Whitfield Injury Law, funding $75,000 (approved)\n- HRF-2024-0073, Kevin Rodriguez: respiratory damage from chemical inhalation — premises liability, in litigation, Henderson & Associates\n- HRF-2024-0078, Susan Allen: respiratory damage from chemical inhalation — premises liability, in litigation, Henderson & Associates\n- HRF-2024-0121, Michael Kelly: rib fractures and a punctured lung — truck accident, active, Morgan Legal Group\n- HRF-2024-0146, Karen Walker: respiratory damage from chemical inhalation — premises liability, in litigation, Hollis & Trent LLP\n- HRF-2024-0174, Anthony White: rib fractures and a punctured lung — truck accident, active, Rivera & Partners\n- HRF-2024-0222, Mei Perez: rib fractures and a punctured lung — truck accident, settled, Blackwell Law Firm\n- HRF-2024-0232, Andre Donovan: rib fractures and a collapsed lung — pedestrian, active, Henderson & Associates\n- HRF-2024-0233, Emeka Thompson: near-drowning with lung injury — premises liability, settled, Henderson & Associates\n- HRF-2024-0297, Jennifer Silva: rib fractures and a collapsed lung — pedestrian, settled, Beacon Trial Lawyers\n- HRF-2024-0304, Camille Davis: rib fractures and a collapsed lung — pedestrian, settled, Castellan Law Office\n- HRF-2024-0327, Hector Brown: rib fractures and a punctured lung — truck accident, settled, Carter & Phillips LLP\n- HRF-2024-0332, Ashley Mitchell: rib fractures and a collapsed lung — pedestrian, active, Henderson & Associates\n- HRF-2024-0355, Gloria Zhang: rib fractures and a collapsed lung — pedestrian, in litigation, Summit Legal Services\n\nI counted only injuries that name the lung, breathing or respiratory system. Robert Mendoza (HRF-2024-0144) has flail chest, a chest-wall injury, so I left him out."
+        "The files show 14 cases with lung or breathing problems. Ten have a collapsed or punctured lung, three have chemical inhalation causing respiratory damage, and one has a lung injury from near drowning. I left out cases where only the chest or ribs are hurt, such as chemical burns or cracked ribs.\n\nCollapsed or punctured lung:\n- HRF-2024-0072, Daniel Martin: multiple rib fractures and collapsed lung\n- HRF-2024-0121, Michael Kelly: multiple rib fractures and punctured lung\n- HRF-2024-0174, Anthony White: multiple rib fractures and punctured lung\n- HRF-2024-0222, Mei Perez: multiple rib fractures and punctured lung\n- HRF-2024-0232, Andre Donovan: multiple rib fractures and collapsed lung\n- HRF-2024-0297, Jennifer Silva: multiple rib fractures and collapsed lung\n- HRF-2024-0304, Camille Davis: multiple rib fractures and collapsed lung\n- HRF-2024-0327, Hector Brown: multiple rib fractures and punctured lung\n- HRF-2024-0332, Ashley Mitchell: multiple rib fractures and collapsed lung\n- HRF-2024-0355, Gloria Zhang: multiple rib fractures and collapsed lung\n\nRespiratory damage from inhalation:\n- HRF-2024-0073, Kevin Rodriguez: chemical inhalation causing respiratory damage\n- HRF-2024-0078, Susan Allen: chemical inhalation causing respiratory damage\n- HRF-2024-0146, Karen Walker: chemical inhalation causing respiratory damage\n\nLung injury from near drowning:\n- HRF-2024-0233, Emeka Thompson: near drowning with lung injury from an unsecured pool\n\nThree further clients (HRF-2024-0120, 0144 and 0182) have severe chest injuries with flail chest. Their records do not mention breathing or the lungs, so I did not count them."
       ],
       "answer": {
         "pass": true,
@@ -2086,22 +2123,24 @@
         "claims": {
           "cases": [
             "HRF-2024-0072",
-            "HRF-2024-0073",
-            "HRF-2024-0078",
             "HRF-2024-0121",
-            "HRF-2024-0146",
             "HRF-2024-0174",
             "HRF-2024-0222",
             "HRF-2024-0232",
-            "HRF-2024-0233",
             "HRF-2024-0297",
             "HRF-2024-0304",
             "HRF-2024-0327",
             "HRF-2024-0332",
-            "HRF-2024-0355"
+            "HRF-2024-0355",
+            "HRF-2024-0073",
+            "HRF-2024-0078",
+            "HRF-2024-0146",
+            "HRF-2024-0233"
           ],
           "context": [
-            "HRF-2024-0144"
+            "HRF-2024-0120",
+            "HRF-2024-0144",
+            "HRF-2024-0182"
           ],
           "figure": 14
         }
@@ -2132,26 +2171,8 @@
         {
           "source": "query:1",
           "kind": "query",
-          "case_id": "HRF-2024-0073",
-          "cited_text": "HRF-2024-0073 — Kevin Rodriguez — premises liability, in litigation, Henderson & Associates, funding $2,500 (disbursed), surgery scheduled, Dr. Steven Reeves, Metro Orthopedic Institute, accident 2023-07-21, injury: chemical inhalation causing respiratory damage."
-        },
-        {
-          "source": "query:1",
-          "kind": "query",
-          "case_id": "HRF-2024-0078",
-          "cited_text": "HRF-2024-0078 — Susan Allen — premises liability, in litigation, Henderson & Associates, funding $35,000 (disbursed), surgery completed, Dr. Natalie Cross, Northside Community Hospital, accident 2023-03-26, injury: chemical inhalation causing respiratory damage."
-        },
-        {
-          "source": "query:1",
-          "kind": "query",
           "case_id": "HRF-2024-0121",
           "cited_text": "HRF-2024-0121 — Michael Kelly — truck accident, active, Morgan Legal Group, funding $18,000 (pending), surgery not required, Dr. Raymond Chen, Riverside General Hospital, accident 2024-05-03, injury: multiple rib fractures and punctured lung."
-        },
-        {
-          "source": "query:1",
-          "kind": "query",
-          "case_id": "HRF-2024-0146",
-          "cited_text": "HRF-2024-0146 — Karen Walker — premises liability, in litigation, Hollis & Trent LLP, funding $8,000 (approved), surgery not required, Dr. Alicia Fernandez, Northside Community Hospital, accident 2023-09-04, injury: chemical inhalation causing respiratory damage."
         },
         {
           "source": "query:1",
@@ -2170,12 +2191,6 @@
           "kind": "query",
           "case_id": "HRF-2024-0232",
           "cited_text": "HRF-2024-0232 — Andre Donovan — pedestrian, active, Henderson & Associates, funding $3,500 (pending), surgery not required, Dr. Benjamin Hale, Pacific Coast Medical Group, accident 2024-09-13, injury: multiple rib fractures and collapsed lung."
-        },
-        {
-          "source": "query:1",
-          "kind": "query",
-          "case_id": "HRF-2024-0233",
-          "cited_text": "HRF-2024-0233 — Emeka Thompson — premises liability, settled, Henderson & Associates, funding $45,000 (disbursed), surgery completed, Dr. Jonathan Blake, Valley Trauma Center, accident 2023-04-13, injury: near drowning with lung injury from an unsecured pool."
         },
         {
           "source": "query:1",
@@ -2206,185 +2221,223 @@
           "kind": "query",
           "case_id": "HRF-2024-0355",
           "cited_text": "HRF-2024-0355 — Gloria Zhang — pedestrian, in litigation, Summit Legal Services, funding $10,000 (pending), surgery not required, Dr. Julian Prescott, Eastgate Surgical Center, accident 2023-07-07, injury: multiple rib fractures and collapsed lung."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0073",
+          "cited_text": "HRF-2024-0073 — Kevin Rodriguez — premises liability, in litigation, Henderson & Associates, funding $2,500 (disbursed), surgery scheduled, Dr. Steven Reeves, Metro Orthopedic Institute, accident 2023-07-21, injury: chemical inhalation causing respiratory damage."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0078",
+          "cited_text": "HRF-2024-0078 — Susan Allen — premises liability, in litigation, Henderson & Associates, funding $35,000 (disbursed), surgery completed, Dr. Natalie Cross, Northside Community Hospital, accident 2023-03-26, injury: chemical inhalation causing respiratory damage."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0146",
+          "cited_text": "HRF-2024-0146 — Karen Walker — premises liability, in litigation, Hollis & Trent LLP, funding $8,000 (approved), surgery not required, Dr. Alicia Fernandez, Northside Community Hospital, accident 2023-09-04, injury: chemical inhalation causing respiratory damage."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0233",
+          "cited_text": "HRF-2024-0233 — Emeka Thompson — premises liability, settled, Henderson & Associates, funding $45,000 (disbursed), surgery completed, Dr. Jonathan Blake, Valley Trauma Center, accident 2023-04-13, injury: near drowning with lung injury from an unsecured pool."
         }
       ],
       "retrieved_cases": [
         "HRF-2024-0072",
         "HRF-2024-0073",
         "HRF-2024-0078",
+        "HRF-2024-0088",
+        "HRF-2024-0114",
+        "HRF-2024-0120",
         "HRF-2024-0121",
+        "HRF-2024-0144",
         "HRF-2024-0146",
+        "HRF-2024-0150",
+        "HRF-2024-0156",
         "HRF-2024-0174",
+        "HRF-2024-0182",
+        "HRF-2024-0192",
         "HRF-2024-0222",
         "HRF-2024-0232",
         "HRF-2024-0233",
+        "HRF-2024-0234",
+        "HRF-2024-0274",
         "HRF-2024-0297",
         "HRF-2024-0304",
+        "HRF-2024-0323",
         "HRF-2024-0327",
         "HRF-2024-0332",
         "HRF-2024-0355",
-        "HRF-2024-0144",
+        "HRF-2024-0220",
         "HRF-2024-0135",
-        "HRF-2024-0276",
-        "HRF-2024-0182",
-        "HRF-2024-0299",
         "HRF-2024-0155",
-        "HRF-2024-0220"
+        "HRF-2024-0203",
+        "HRF-2024-0299",
+        "HRF-2024-0276",
+        "HRF-2024-0344"
       ],
       "trace": {
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Find cases whose injury description names a breathing or lung problem.",
+            "reason": "Find cases whose injury description mentions breathing or lung problems.",
             "input": {
               "filters": {
                 "injury_contains": [
                   "lung",
                   "lungs",
                   "pulmonary",
-                  "breath",
                   "breathing",
+                  "breath",
                   "respiratory",
+                  "chest",
+                  "rib",
+                  "ribs",
                   "pneumothorax",
-                  "pneumonia",
-                  "dyspnea"
+                  "trachea",
+                  "airway"
                 ]
               },
               "aggregate": "list"
             },
             "filters": [
-              "injury mentions \"lung\" or \"lungs\" or \"pulmonary\" or \"breath\" or \"breathing\" or \"respiratory\" or \"pneumothorax\" or \"pneumonia\" or \"dyspnea\""
+              "injury mentions \"lung\" or \"lungs\" or \"pulmonary\" or \"breathing\" or \"breath\" or \"respiratory\" or \"chest\" or \"rib\" or \"ribs\" or \"pneumothorax\" or \"trachea\" or \"airway\""
             ],
             "group_by": null,
             "aggregate": "list",
             "records_checked": 300,
             "records_unit": "case records",
-            "matched": 14,
+            "matched": 25,
             "aggregate_value": null,
-            "ms": 2,
+            "ms": 4,
             "ok": true
           },
           {
             "tool": "search_documents",
-            "reason": "Check documents for breathing or lung problems described in other words.",
+            "reason": "Look for passages describing breathing or lung problems from accidents.",
             "input": {
-              "query": "shortness of breath, difficulty breathing, lung contusion, collapsed lung, chest injury affecting lungs",
+              "query": "shortness of breath, lung injury, breathing difficulty, pneumothorax, collapsed lung",
               "top_k": 15
             },
-            "query": "shortness of breath, difficulty breathing, lung contusion, collapsed lung, chest injury affecting lungs",
+            "query": "shortness of breath, lung injury, breathing difficulty, pneumothorax, collapsed lung",
             "filters": [],
             "records_checked": 1096,
             "records_unit": "document passages (exact search)",
             "matched": 15,
-            "embed_ms": 311,
+            "embed_ms": 351,
             "chunks": [
               {
                 "source": "doc:38",
                 "case_id": "HRF-2024-0072",
                 "client_name": "Daniel Martin",
                 "doc_label": "Incident report",
-                "similarity": 0.456
+                "similarity": 0.404
               },
               {
                 "source": "doc:818",
                 "case_id": "HRF-2024-0297",
                 "client_name": "Jennifer Silva",
                 "doc_label": "Incident report",
-                "similarity": 0.42
-              },
-              {
-                "source": "doc:844",
-                "case_id": "HRF-2024-0304",
-                "client_name": "Camille Davis",
-                "doc_label": "Incident report",
-                "similarity": 0.415
+                "similarity": 0.363
               },
               {
                 "source": "doc:955",
                 "case_id": "HRF-2024-0332",
                 "client_name": "Ashley Mitchell",
                 "doc_label": "Incident report",
-                "similarity": 0.4
+                "similarity": 0.347
               },
               {
-                "source": "doc:247",
-                "case_id": "HRF-2024-0144",
-                "client_name": "Robert Mendoza",
+                "source": "doc:844",
+                "case_id": "HRF-2024-0304",
+                "client_name": "Camille Davis",
                 "doc_label": "Incident report",
-                "similarity": 0.376
-              },
-              {
-                "source": "doc:217",
-                "case_id": "HRF-2024-0135",
-                "client_name": "Ashley Coleman",
-                "doc_label": "Incident report",
-                "similarity": 0.36
-              },
-              {
-                "source": "doc:738",
-                "case_id": "HRF-2024-0276",
-                "client_name": "Joanna Silva",
-                "doc_label": "Incident report",
-                "similarity": 0.359
-              },
-              {
-                "source": "doc:385",
-                "case_id": "HRF-2024-0182",
-                "client_name": "David Thompson",
-                "doc_label": "Incident report",
-                "similarity": 0.358
-              },
-              {
-                "source": "doc:1038",
-                "case_id": "HRF-2024-0355",
-                "client_name": "Gloria Zhang",
-                "doc_label": "Incident report",
-                "similarity": 0.355
+                "similarity": 0.347
               },
               {
                 "source": "doc:534",
                 "case_id": "HRF-2024-0222",
                 "client_name": "Mei Perez",
                 "doc_label": "Incident report",
-                "similarity": 0.354
+                "similarity": 0.341
               },
               {
-                "source": "doc:826",
-                "case_id": "HRF-2024-0299",
-                "client_name": "Irene Garcia",
+                "source": "doc:576",
+                "case_id": "HRF-2024-0233",
+                "client_name": "Emeka Thompson",
                 "doc_label": "Incident report",
-                "similarity": 0.352
-              },
-              {
-                "source": "doc:42",
-                "case_id": "HRF-2024-0073",
-                "client_name": "Kevin Rodriguez",
-                "doc_label": "Incident report",
-                "similarity": 0.351
-              },
-              {
-                "source": "doc:288",
-                "case_id": "HRF-2024-0155",
-                "client_name": "Mei Diaz",
-                "doc_label": "Incident report",
-                "similarity": 0.346
-              },
-              {
-                "source": "doc:55",
-                "case_id": "HRF-2024-0078",
-                "client_name": "Susan Allen",
-                "doc_label": "Incident report",
-                "similarity": 0.345
+                "similarity": 0.335
               },
               {
                 "source": "doc:529",
                 "case_id": "HRF-2024-0220",
                 "client_name": "Mark Sullivan",
                 "doc_label": "Incident report",
-                "similarity": 0.34
+                "similarity": 0.326
+              },
+              {
+                "source": "doc:217",
+                "case_id": "HRF-2024-0135",
+                "client_name": "Ashley Coleman",
+                "doc_label": "Incident report",
+                "similarity": 0.319
+              },
+              {
+                "source": "doc:288",
+                "case_id": "HRF-2024-0155",
+                "client_name": "Mei Diaz",
+                "doc_label": "Incident report",
+                "similarity": 0.319
+              },
+              {
+                "source": "doc:465",
+                "case_id": "HRF-2024-0203",
+                "client_name": "Margaret Clark",
+                "doc_label": "Incident report",
+                "similarity": 0.319
+              },
+              {
+                "source": "doc:385",
+                "case_id": "HRF-2024-0182",
+                "client_name": "David Thompson",
+                "doc_label": "Incident report",
+                "similarity": 0.318
+              },
+              {
+                "source": "doc:826",
+                "case_id": "HRF-2024-0299",
+                "client_name": "Irene Garcia",
+                "doc_label": "Incident report",
+                "similarity": 0.317
+              },
+              {
+                "source": "doc:738",
+                "case_id": "HRF-2024-0276",
+                "client_name": "Joanna Silva",
+                "doc_label": "Incident report",
+                "similarity": 0.317
+              },
+              {
+                "source": "doc:998",
+                "case_id": "HRF-2024-0344",
+                "client_name": "Rafael Lee",
+                "doc_label": "Incident report",
+                "similarity": 0.316
+              },
+              {
+                "source": "doc:247",
+                "case_id": "HRF-2024-0144",
+                "client_name": "Robert Mendoza",
+                "doc_label": "Incident report",
+                "similarity": 0.315
               }
             ],
-            "ms": 316,
+            "ms": 359,
             "ok": true
           }
         ],
@@ -2392,17 +2445,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 2543,
+            "ms": 1536,
             "input_tokens": 92,
-            "output_tokens": 502,
+            "output_tokens": 327,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 6634,
-            "input_tokens": 6600,
-            "output_tokens": 1805,
+            "ms": 7610,
+            "input_tokens": 7755,
+            "output_tokens": 1900,
             "cache_read_tokens": 6219
           }
         ],
@@ -2410,30 +2463,29 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 9493,
-        "cost_usd": 0.00194
+        "total_ms": 9507,
+        "cost_usd": 0.00201
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 6692,
-          "output_tokens": 2307,
+          "input_tokens": 7847,
+          "output_tokens": 2227,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         },
         "text-embedding-3-small": {
-          "input_tokens": 19,
+          "input_tokens": 18,
           "output_tokens": 0,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 0
         }
       },
-      "raw_answer": "The files show 14 cases with a lung or breathing injury in the record. Lung-related injuries are the most common, and the chemical-exposure cases are the main breathing-related ones.\n\n- HRF-2024-0072, Daniel Martin: rib fractures with a collapsed lung HRF-2024-0072 — Daniel Martin — pedestrian, active, Whitfield Injury Law, funding $75,000 (approved)\n- HRF-2024-0073, Kevin Rodriguez: respiratory damage from chemical inhalation HRF-2024-0073 — Kevin Rodriguez — premises liability, in litigation, Henderson & Associates\n- HRF-2024-0078, Susan Allen: respiratory damage from chemical inhalation HRF-2024-0078 — Susan Allen — premises liability, in litigation, Henderson & Associates\n- HRF-2024-0121, Michael Kelly: rib fractures and a punctured lung HRF-2024-0121 — Michael Kelly — truck accident, active, Morgan Legal Group\n- HRF-2024-0146, Karen Walker: respiratory damage from chemical inhalation HRF-2024-0146 — Karen Walker — premises liability, in litigation, Hollis & Trent LLP\n- HRF-2024-0174, Anthony White: rib fractures and a punctured lung HRF-2024-0174 — Anthony White — truck accident, active, Rivera & Partners\n- HRF-2024-0222, Mei Perez: rib fractures and a punctured lung HRF-2024-0222 — Mei Perez — truck accident, settled, Blackwell Law Firm\n- HRF-2024-0232, Andre Donovan: rib fractures and a collapsed lung HRF-2024-0232 — Andre Donovan — pedestrian, active, Henderson & Associates\n- HRF-2024-0233, Emeka Thompson: near-drowning with lung injury HRF-2024-0233 — Emeka Thompson — premises liability, settled, Henderson & Associates\n- HRF-2024-0297, Jennifer Silva: rib fractures and a collapsed lung HRF-2024-0297 — Jennifer Silva — pedestrian, settled, Beacon Trial Lawyers\n- HRF-2024-0304, Camille Davis: rib fractures and a collapsed lung HRF-2024-0304 — Camille Davis — pedestrian, settled, Castellan Law Office\n- HRF-2024-0327, Hector Brown: rib fractures and a punctured lung HRF-2024-0327 — Hector Brown — truck accident, settled, Carter & Phillips LLP\n- HRF-2024-0332, Ashley Mitchell: rib fractures and a collapsed lung HRF-2024-0332 — Ashley Mitchell — pedestrian, active, Henderson & Associates\n- HRF-2024-0355, Gloria Zhang: rib fractures and a collapsed lung HRF-2024-0355 — Gloria Zhang — pedestrian, in litigation, Summit Legal Services\n\nI counted only injuries that name the lung, breathing or respiratory system. Robert Mendoza (HRF-2024-0144) has flail chest, a chest-wall injury, so I left him out.",
-      "ms": 9493,
-      "cost_usd": 0.00194,
-      "judge_cost_usd": 0.00024
+      "ms": 9507,
+      "cost_usd": 0.00201,
+      "judge_cost_usd": 0.00023
     },
     {
       "id": "d11",
@@ -2443,7 +2495,7 @@
         "Which clients injured a knee?"
       ],
       "answers": [
-        "Thirteen clients in the files have a knee injury (I counted knee, kneecap, patella, meniscus, ACL and MCL mentions, not tibia or femur fractures):\n\n- HRF-2024-0086, Dorothy Rodriguez: torn rotator cuff and bilateral knee contusions\n- HRF-2024-0087, Kevin Anderson: torn ACL and meniscus in left knee\n- HRF-2024-0105, Mark Barnes: fractured kneecap in right knee\n- HRF-2024-0113, Jennifer Clark: shattered right kneecap\n- HRF-2024-0125, Sandra Robinson: shattered right kneecap\n- HRF-2024-0165, Betty Coleman: fractured kneecap in right knee\n- HRF-2024-0172, Daniel Ito: shattered right kneecap\n- HRF-2024-0209, Joseph Gallagher: torn ACL and meniscus in left knee\n- HRF-2024-0212, Yusuf Carver: torn ACL and meniscus in left knee\n- HRF-2024-0243, Margaret Hill: torn rotator cuff and bilateral knee contusions\n- HRF-2024-0244, Diego Kowalski: torn ACL and meniscus in left knee\n- HRF-2024-0360, Jennifer King: fractured kneecap in right knee\n- HRF-2024-0369, Camille Garcia: torn ACL and meniscus in left knee\n\nInjuries to the tibia or femur are not counted here. If you want those too, I can list them separately."
+        "The case files list 13 clients with a knee injury, counting kneecap fractures, knee contusions, and ACL or meniscus tears. I left out 12 clients with tibia or fibula fractures only, since the shin bone is not the knee.\n\n- HRF-2024-0086, Dorothy Rodriguez: bilateral knee contusions, alongside a torn rotator cuff — car accident, in litigation, Whitfield Injury Law, funding $50,000 (approved), surgery not required, Dr. Jonathan Blake, Lakewood Regional Medical Center, accident 2023-01-10, injury: torn rotator cuff and bilateral knee contusions.\n- HRF-2024-0087, Kevin Anderson: torn ACL and meniscus in the left knee — slip and fall, in litigation, Summit Legal Services, funding $15,000 (pending), surgery completed, Dr. Howard Kim, Harborview Medical Center, accident 2024-03-17, injury: torn ACL and meniscus in left knee.\n- HRF-2024-0105, Mark Barnes: fractured kneecap, right knee — slip and fall, settled, Morgan Legal Group, funding $75,000 (disbursed), surgery completed, Dr. Priya Sharma, Riverside General Hospital, accident 2024-04-22, injury: fractured kneecap in right knee.\n- HRF-2024-0113, Jennifer Clark: shattered right kneecap — pedestrian, settled, Whitfield Injury Law, funding $25,000 (disbursed), surgery completed, Dr. Dmitri Volkov, Kingsport General Hospital, accident 2023-09-13, injury: shattered right kneecap.\n- HRF-2024-0125, Sandra Robinson: shattered right kneecap — pedestrian, in litigation, Castellan Law Office, funding $5,000 (disbursed), surgery not required, Dr. Benjamin Hale, Pinnacle Spine & Joint Clinic, accident 2023-06-07, injury: shattered right kneecap.\n- HRF-2024-0165, Betty Coleman: fractured kneecap, right knee — slip and fall, active, Garrison & Cole, funding $60,000 (pending), surgery not required, Dr. Chloe Lindgren, Cedar Ridge Hospital, accident 2023-02-04, injury: fractured kneecap in right knee.\n- HRF-2024-0172, Daniel Ito: shattered right kneecap — pedestrian, settled, Aldridge & Finch, funding $50,000 (disbursed), surgery not required, Dr. Raymond Chen, St. Mary's Medical Center, accident 2024-06-03, injury: shattered right kneecap.\n- HRF-2024-0209, Joseph Gallagher: torn ACL and meniscus, left knee — slip and fall, active, Carter & Phillips LLP, funding $35,000 (pending), surgery completed, Dr. Catherine Okafor, Fairmont Orthopedic Clinic, accident 2023-08-09, injury: torn ACL and meniscus in left knee.\n- HRF-2024-0212, Yusuf Carver: torn ACL and meniscus, left knee — slip and fall, in litigation, Carter & Phillips LLP, funding $20,000 (approved), surgery not required, Dr. Esther Goldman, Suncoast Rehabilitation Center, accident 2023-02-04, injury: torn ACL and meniscus in left knee.\n- HRF-2024-0243, Margaret Hill: bilateral knee contusions, alongside a torn rotator cuff — car accident, active, Foxworth & Lane, funding $10,000 (pending), surgery not required, Dr. Dmitri Volkov, Granville Memorial Hospital, accident 2023-11-11, injury: torn rotator cuff and bilateral knee contusions.\n- HRF-2024-0244, Diego Kowalski: torn ACL and meniscus, left knee — slip and fall, in litigation, Everhart Legal, funding $50,000 (pending), surgery scheduled, Dr. Marcus Webb, Juniper Pain & Spine Center, accident 2024-12-04, injury: torn ACL and meniscus in left knee.\n- HRF-2024-0360, Jennifer King: fractured kneecap, right knee — slip and fall, active, Everhart Legal, funding $30,000 (pending), surgery completed, Dr. Natalie Cross, Cedar Ridge Hospital, accident 2024-06-28, injury: fractured kneecap in right knee.\n- HRF-2024-0369, Camille Garcia: torn ACL and meniscus, left knee — slip and fall, in litigation, Blackwell Law Firm, funding $50,000 (disbursed), surgery completed, Dr. Howard Kim, Cedar Ridge Hospital, accident 2024-10-24, injury: torn ACL and meniscus in left knee."
       ],
       "answer": {
         "pass": true,
@@ -2487,86 +2539,85 @@
       },
       "citations": [
         {
-          "source": "query:2",
+          "source": "query:1",
           "kind": "query",
           "case_id": "HRF-2024-0086",
           "cited_text": "HRF-2024-0086 — Dorothy Rodriguez — car accident, in litigation, Whitfield Injury Law, funding $50,000 (approved), surgery not required, Dr. Jonathan Blake, Lakewood Regional Medical Center, accident 2023-01-10, injury: torn rotator cuff and bilateral knee contusions."
         },
         {
-          "source": "query:2",
+          "source": "query:1",
           "kind": "query",
           "case_id": "HRF-2024-0087",
           "cited_text": "HRF-2024-0087 — Kevin Anderson — slip and fall, in litigation, Summit Legal Services, funding $15,000 (pending), surgery completed, Dr. Howard Kim, Harborview Medical Center, accident 2024-03-17, injury: torn ACL and meniscus in left knee."
         },
         {
-          "source": "query:2",
+          "source": "query:1",
           "kind": "query",
           "case_id": "HRF-2024-0105",
           "cited_text": "HRF-2024-0105 — Mark Barnes — slip and fall, settled, Morgan Legal Group, funding $75,000 (disbursed), surgery completed, Dr. Priya Sharma, Riverside General Hospital, accident 2024-04-22, injury: fractured kneecap in right knee."
         },
         {
-          "source": "query:2",
+          "source": "query:1",
           "kind": "query",
           "case_id": "HRF-2024-0113",
           "cited_text": "HRF-2024-0113 — Jennifer Clark — pedestrian, settled, Whitfield Injury Law, funding $25,000 (disbursed), surgery completed, Dr. Dmitri Volkov, Kingsport General Hospital, accident 2023-09-13, injury: shattered right kneecap."
         },
         {
-          "source": "query:2",
+          "source": "query:1",
           "kind": "query",
           "case_id": "HRF-2024-0125",
           "cited_text": "HRF-2024-0125 — Sandra Robinson — pedestrian, in litigation, Castellan Law Office, funding $5,000 (disbursed), surgery not required, Dr. Benjamin Hale, Pinnacle Spine & Joint Clinic, accident 2023-06-07, injury: shattered right kneecap."
         },
         {
-          "source": "query:2",
+          "source": "query:1",
           "kind": "query",
           "case_id": "HRF-2024-0165",
           "cited_text": "HRF-2024-0165 — Betty Coleman — slip and fall, active, Garrison & Cole, funding $60,000 (pending), surgery not required, Dr. Chloe Lindgren, Cedar Ridge Hospital, accident 2023-02-04, injury: fractured kneecap in right knee."
         },
         {
-          "source": "query:2",
+          "source": "query:1",
           "kind": "query",
           "case_id": "HRF-2024-0172",
           "cited_text": "HRF-2024-0172 — Daniel Ito — pedestrian, settled, Aldridge & Finch, funding $50,000 (disbursed), surgery not required, Dr. Raymond Chen, St. Mary's Medical Center, accident 2024-06-03, injury: shattered right kneecap."
         },
         {
-          "source": "query:2",
+          "source": "query:1",
           "kind": "query",
           "case_id": "HRF-2024-0209",
           "cited_text": "HRF-2024-0209 — Joseph Gallagher — slip and fall, active, Carter & Phillips LLP, funding $35,000 (pending), surgery completed, Dr. Catherine Okafor, Fairmont Orthopedic Clinic, accident 2023-08-09, injury: torn ACL and meniscus in left knee."
         },
         {
-          "source": "query:2",
+          "source": "query:1",
           "kind": "query",
           "case_id": "HRF-2024-0212",
           "cited_text": "HRF-2024-0212 — Yusuf Carver — slip and fall, in litigation, Carter & Phillips LLP, funding $20,000 (approved), surgery not required, Dr. Esther Goldman, Suncoast Rehabilitation Center, accident 2023-02-04, injury: torn ACL and meniscus in left knee."
         },
         {
-          "source": "query:2",
+          "source": "query:1",
           "kind": "query",
           "case_id": "HRF-2024-0243",
           "cited_text": "HRF-2024-0243 — Margaret Hill — car accident, active, Foxworth & Lane, funding $10,000 (pending), surgery not required, Dr. Dmitri Volkov, Granville Memorial Hospital, accident 2023-11-11, injury: torn rotator cuff and bilateral knee contusions."
         },
         {
-          "source": "query:2",
+          "source": "query:1",
           "kind": "query",
           "case_id": "HRF-2024-0244",
           "cited_text": "HRF-2024-0244 — Diego Kowalski — slip and fall, in litigation, Everhart Legal, funding $50,000 (pending), surgery scheduled, Dr. Marcus Webb, Juniper Pain & Spine Center, accident 2024-12-04, injury: torn ACL and meniscus in left knee."
         },
         {
-          "source": "query:2",
+          "source": "query:1",
           "kind": "query",
           "case_id": "HRF-2024-0360",
           "cited_text": "HRF-2024-0360 — Jennifer King — slip and fall, active, Everhart Legal, funding $30,000 (pending), surgery completed, Dr. Natalie Cross, Cedar Ridge Hospital, accident 2024-06-28, injury: fractured kneecap in right knee."
         },
         {
-          "source": "query:2",
+          "source": "query:1",
           "kind": "query",
           "case_id": "HRF-2024-0369",
           "cited_text": "HRF-2024-0369 — Camille Garcia — slip and fall, in litigation, Blackwell Law Firm, funding $50,000 (disbursed), surgery completed, Dr. Howard Kim, Cedar Ridge Hospital, accident 2024-10-24, injury: torn ACL and meniscus in left knee."
         }
       ],
       "retrieved_cases": [
-        "HRF-2024-0019",
         "HRF-2024-0086",
         "HRF-2024-0087",
         "HRF-2024-0105",
@@ -2582,7 +2633,6 @@
         "HRF-2024-0168",
         "HRF-2024-0172",
         "HRF-2024-0179",
-        "HRF-2024-0202",
         "HRF-2024-0209",
         "HRF-2024-0212",
         "HRF-2024-0227",
@@ -2590,7 +2640,6 @@
         "HRF-2024-0243",
         "HRF-2024-0244",
         "HRF-2024-0328",
-        "HRF-2024-0333",
         "HRF-2024-0360",
         "HRF-2024-0362",
         "HRF-2024-0369"
@@ -2612,51 +2661,21 @@
                   "MCL",
                   "tibia",
                   "tibial",
-                  "femur"
+                  "kneecap"
                 ]
               },
               "aggregate": "list"
             },
             "filters": [
-              "injury mentions \"knee\" or \"patella\" or \"patellar\" or \"meniscus\" or \"meniscal\" or \"ACL\" or \"MCL\" or \"tibia\" or \"tibial\" or \"femur\""
+              "injury mentions \"knee\" or \"patella\" or \"patellar\" or \"meniscus\" or \"meniscal\" or \"ACL\" or \"MCL\" or \"tibia\" or \"tibial\" or \"kneecap\""
             ],
             "group_by": null,
             "aggregate": "list",
             "records_checked": 300,
             "records_unit": "case records",
-            "matched": 28,
+            "matched": 25,
             "aggregate_value": null,
-            "ms": 7,
-            "ok": true
-          },
-          {
-            "tool": "query_cases",
-            "reason": "Find clients whose injury mentions the knee itself (knee, kneecap, patella, meniscus, ACL, MCL), leaving out bones further down the leg.",
-            "input": {
-              "filters": {
-                "injury_contains": [
-                  "knee",
-                  "kneecap",
-                  "patella",
-                  "patellar",
-                  "meniscus",
-                  "meniscal",
-                  "ACL",
-                  "MCL"
-                ]
-              },
-              "aggregate": "list"
-            },
-            "filters": [
-              "injury mentions \"knee\" or \"kneecap\" or \"patella\" or \"patellar\" or \"meniscus\" or \"meniscal\" or \"ACL\" or \"MCL\""
-            ],
-            "group_by": null,
-            "aggregate": "list",
-            "records_checked": 300,
-            "records_unit": "case records",
-            "matched": 13,
-            "aggregate_value": null,
-            "ms": 2,
+            "ms": 3,
             "ok": true
           }
         ],
@@ -2664,25 +2683,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1171,
+            "ms": 1125,
             "input_tokens": 86,
-            "output_tokens": 179,
+            "output_tokens": 181,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
-            "stop_reason": "tool_use",
-            "ms": 1684,
-            "input_tokens": 1800,
-            "output_tokens": 342,
-            "cache_read_tokens": 6219
-          },
-          {
-            "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 3347,
-            "input_tokens": 4006,
-            "output_tokens": 873,
+            "ms": 8959,
+            "input_tokens": 3628,
+            "output_tokens": 2790,
             "cache_read_tokens": 6219
           }
         ],
@@ -2690,23 +2701,24 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 6212,
-        "cost_usd": 0.00146
+        "total_ms": 10089,
+        "cost_usd": 0.00197
       },
-      "model_calls": 3,
+      "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 5892,
-          "output_tokens": 1394,
+          "input_tokens": 3714,
+          "output_tokens": 2971,
           "cache_creation_input_tokens": 0,
-          "cache_read_input_tokens": 17860
+          "cache_read_input_tokens": 11641
         }
       },
-      "ms": 6212,
-      "cost_usd": 0.00146,
-      "judge_cost_usd": 0.0002
+      "raw_answer": "The case files list 13 clients with a knee injury, counting kneecap fractures, knee contusions, and ACL or meniscus tears. I left out 12 clients with tibia or fibula fractures only, since the shin bone is not the knee.\n\n- HRF-2024-0086, Dorothy Rodriguez: bilateral knee contusions, alongside a torn rotator cuff HRF-2024-0086 — Dorothy Rodriguez — car accident, in litigation, Whitfield Injury Law, funding $50,000 (approved), surgery not required, Dr. Jonathan Blake, Lakewood Regional Medical Center, accident 2023-01-10, injury: torn rotator cuff and bilateral knee contusions.\n- HRF-2024-0087, Kevin Anderson: torn ACL and meniscus in the left knee HRF-2024-0087 — Kevin Anderson — slip and fall, in litigation, Summit Legal Services, funding $15,000 (pending), surgery completed, Dr. Howard Kim, Harborview Medical Center, accident 2024-03-17, injury: torn ACL and meniscus in left knee.\n- HRF-2024-0105, Mark Barnes: fractured kneecap, right knee HRF-2024-0105 — Mark Barnes — slip and fall, settled, Morgan Legal Group, funding $75,000 (disbursed), surgery completed, Dr. Priya Sharma, Riverside General Hospital, accident 2024-04-22, injury: fractured kneecap in right knee.\n- HRF-2024-0113, Jennifer Clark: shattered right kneecap HRF-2024-0113 — Jennifer Clark — pedestrian, settled, Whitfield Injury Law, funding $25,000 (disbursed), surgery completed, Dr. Dmitri Volkov, Kingsport General Hospital, accident 2023-09-13, injury: shattered right kneecap.\n- HRF-2024-0125, Sandra Robinson: shattered right kneecap HRF-2024-0125 — Sandra Robinson — pedestrian, in litigation, Castellan Law Office, funding $5,000 (disbursed), surgery not required, Dr. Benjamin Hale, Pinnacle Spine & Joint Clinic, accident 2023-06-07, injury: shattered right kneecap.\n- HRF-2024-0165, Betty Coleman: fractured kneecap, right knee HRF-2024-0165 — Betty Coleman — slip and fall, active, Garrison & Cole, funding $60,000 (pending), surgery not required, Dr. Chloe Lindgren, Cedar Ridge Hospital, accident 2023-02-04, injury: fractured kneecap in right knee.\n- HRF-2024-0172, Daniel Ito: shattered right kneecap HRF-2024-0172 — Daniel Ito — pedestrian, settled, Aldridge & Finch, funding $50,000 (disbursed), surgery not required, Dr. Raymond Chen, St. Mary's Medical Center, accident 2024-06-03, injury: shattered right kneecap.\n- HRF-2024-0209, Joseph Gallagher: torn ACL and meniscus, left knee HRF-2024-0209 — Joseph Gallagher — slip and fall, active, Carter & Phillips LLP, funding $35,000 (pending), surgery completed, Dr. Catherine Okafor, Fairmont Orthopedic Clinic, accident 2023-08-09, injury: torn ACL and meniscus in left knee.\n- HRF-2024-0212, Yusuf Carver: torn ACL and meniscus, left knee HRF-2024-0212 — Yusuf Carver — slip and fall, in litigation, Carter & Phillips LLP, funding $20,000 (approved), surgery not required, Dr. Esther Goldman, Suncoast Rehabilitation Center, accident 2023-02-04, injury: torn ACL and meniscus in left knee.\n- HRF-2024-0243, Margaret Hill: bilateral knee contusions, alongside a torn rotator cuff HRF-2024-0243 — Margaret Hill — car accident, active, Foxworth & Lane, funding $10,000 (pending), surgery not required, Dr. Dmitri Volkov, Granville Memorial Hospital, accident 2023-11-11, injury: torn rotator cuff and bilateral knee contusions.\n- HRF-2024-0244, Diego Kowalski: torn ACL and meniscus, left knee HRF-2024-0244 — Diego Kowalski — slip and fall, in litigation, Everhart Legal, funding $50,000 (pending), surgery scheduled, Dr. Marcus Webb, Juniper Pain & Spine Center, accident 2024-12-04, injury: torn ACL and meniscus in left knee.\n- HRF-2024-0360, Jennifer King: fractured kneecap, right knee HRF-2024-0360 — Jennifer King — slip and fall, active, Everhart Legal, funding $30,000 (pending), surgery completed, Dr. Natalie Cross, Cedar Ridge Hospital, accident 2024-06-28, injury: fractured kneecap in right knee.\n- HRF-2024-0369, Camille Garcia: torn ACL and meniscus, left knee HRF-2024-0369 — Camille Garcia — slip and fall, in litigation, Blackwell Law Firm, funding $50,000 (disbursed), surgery completed, Dr. Howard Kim, Cedar Ridge Hospital, accident 2024-10-24, injury: torn ACL and meniscus in left knee.",
+      "ms": 10089,
+      "cost_usd": 0.00197,
+      "judge_cost_usd": 0.00031
     },
     {
       "id": "d12",
@@ -2716,7 +2728,7 @@
         "Which clients have forearm injuries?"
       ],
       "answers": [
-        "The case files hold 17 clients with forearm injuries, counting \"forearm\" plus the radius and ulna bones:\n\n- HRF-2024-0081, Mark Jones: deep lacerations to right forearm requiring reconstructive surgery\n- HRF-2024-0089, Sarah Thompson: degloving injury to left forearm\n- HRF-2024-0114, Joseph Wong: chemical burns to forearms and chest\n- HRF-2024-0115, Barbara Farrell: deep lacerations to right forearm requiring reconstructive surgery\n- HRF-2024-0156, Ashley Turner: chemical burns to forearms and chest\n- HRF-2024-0157, Diego Martin: torn muscle in left forearm\n- HRF-2024-0158, Leila Turner: torn muscle in left forearm\n- HRF-2024-0192, Imani Scott: chemical burns to forearms and chest\n- HRF-2024-0231, Rafael Chowdhury: deep lacerations to right forearm requiring reconstructive surgery\n- HRF-2024-0234, Emeka Rodriguez: chemical burns to forearms and chest\n- HRF-2024-0235, Samuel Lee: torn muscle in left forearm\n- HRF-2024-0256, Carlos Diaz: degloving injury to left forearm\n- HRF-2024-0302, Gloria Kaplan: degloving injury to left forearm\n- HRF-2024-0349, Linda Singh: degloving injury to left forearm\n- HRF-2024-0356, Daniel Park: deep lacerations to right forearm requiring reconstructive surgery\n- HRF-2024-0358, William Gallagher: deep lacerations to right forearm requiring reconstructive surgery\n- HRF-2024-0365, Barbara Moore: degloving injury to left forearm"
+        "Seventeen clients have forearm injuries, counting \"forearm\" and its bones (radius, ulna) in the injury description. Every match is listed below:\n\n- HRF-2024-0081 — Mark Jones — deep lacerations to right forearm requiring reconstructive surgery.\n- HRF-2024-0089 — Sarah Thompson — degloving injury to left forearm.\n- HRF-2024-0114 — Joseph Wong — chemical burns to forearms and chest.\n- HRF-2024-0115 — Barbara Farrell — deep lacerations to right forearm requiring reconstructive surgery.\n- HRF-2024-0156 — Ashley Turner — chemical burns to forearms and chest.\n- HRF-2024-0157 — Diego Martin — torn muscle in left forearm.\n- HRF-2024-0158 — Leila Turner — torn muscle in left forearm.\n- HRF-2024-0192 — Imani Scott — chemical burns to forearms and chest.\n- HRF-2024-0231 — Rafael Chowdhury — deep lacerations to right forearm requiring reconstructive surgery.\n- HRF-2024-0234 — Emeka Rodriguez — chemical burns to forearms and chest.\n- HRF-2024-0235 — Samuel Lee — torn muscle in left forearm.\n- HRF-2024-0256 — Carlos Diaz — degloving injury to left forearm.\n- HRF-2024-0302 — Gloria Kaplan — degloving injury to left forearm.\n- HRF-2024-0349 — Linda Singh — degloving injury to left forearm.\n- HRF-2024-0356 — Daniel Park — deep lacerations to right forearm requiring reconstructive surgery.\n- HRF-2024-0358 — William Gallagher — deep lacerations to right forearm requiring reconstructive surgery.\n- HRF-2024-0365 — Barbara Moore — degloving injury to left forearm."
       ],
       "answer": {
         "pass": true,
@@ -2889,7 +2901,7 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Find cases whose injury description mentions the forearm or its bones (radius, ulna).",
+            "reason": "Find clients whose injury description mentions the forearm or its bones (radius, ulna).",
             "input": {
               "filters": {
                 "injury_contains": [
@@ -2909,7 +2921,7 @@
             "records_unit": "case records",
             "matched": 17,
             "aggregate_value": null,
-            "ms": 6,
+            "ms": 4,
             "ok": true
           }
         ],
@@ -2917,17 +2929,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1543,
+            "ms": 1381,
             "input_tokens": 88,
-            "output_tokens": 291,
+            "output_tokens": 243,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 3814,
-            "input_tokens": 2676,
-            "output_tokens": 1057,
+            "ms": 3764,
+            "input_tokens": 2628,
+            "output_tokens": 1061,
             "cache_read_tokens": 6219
           }
         ],
@@ -2935,22 +2947,22 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 5363,
-        "cost_usd": 0.00107
+        "total_ms": 5151,
+        "cost_usd": 0.00104
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 2764,
-          "output_tokens": 1348,
+          "input_tokens": 2716,
+          "output_tokens": 1304,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "ms": 5363,
-      "cost_usd": 0.00107,
+      "ms": 5151,
+      "cost_usd": 0.00104,
       "judge_cost_usd": 0.00023
     },
     {
@@ -2961,7 +2973,7 @@
         "Which clients have gone back to work, but only on light duty or reduced hours?"
       ],
       "answers": [
-        "The case files show 35 clients who are back at work on light duty or reduced hours, per. Another 144 of all 300 files checked for work status say nothing about it, so they are not counted. Here are the first 10. The full list is under Sources.\n\n- HRF-2024-0107, Victor Donovan: Victor Donovan has gone back to work on light duty.\n- HRF-2024-0109, Samuel Mitchell: The client has returned to work with restrictions on lifting.\n- HRF-2024-0116, Mark White: The client is back at work on reduced hours.\n- HRF-2024-0119, Jamal Farrell: The client has returned to work with restrictions on lifting.\n- HRF-2024-0123, Mark Foster: The client is back at work on reduced hours.\n- HRF-2024-0138, Nadia Young: The client has returned to work with restrictions on lifting.\n- HRF-2024-0145, Brian Scott: The client is back at work on reduced hours.\n- HRF-2024-0171, Fatima Stewart: The client is back at work on reduced hours.\n- HRF-2024-0173, Imani Clark: The client is back at work on reduced hours.\n- HRF-2024-0176, Steven Gallagher: Steven Gallagher has gone back to work on light duty."
+        "Of the cases on file, 35 clients are back at work on light duty or reduced hours, and 144 files say nothing about work status. The first 10 are below; the full list is under Sources.\n\n- HRF-2024-0107, Victor Donovan: light duty\n- HRF-2024-0109, Samuel Mitchell: returned to work with restrictions on lifting\n- HRF-2024-0116, Mark White: back at work on reduced hours\n- HRF-2024-0119, Jamal Farrell: restrictions on lifting\n- HRF-2024-0123, Mark Foster: reduced hours\n- HRF-2024-0138, Nadia Young: restrictions on lifting\n- HRF-2024-0145, Brian Scott: reduced hours\n- HRF-2024-0171, Fatima Stewart: reduced hours\n- HRF-2024-0173, Imani Clark: reduced hours\n- HRF-2024-0176, Steven Gallagher: light duty"
       ],
       "answer": {
         "pass": true,
@@ -2992,7 +3004,7 @@
       },
       "citations_grade": {
         "scored": true,
-        "count": 12,
+        "count": 10,
         "bound": 10,
         "on_target": 10,
         "off_target": [],
@@ -3001,18 +3013,6 @@
         "unsupported": []
       },
       "citations": [
-        {
-          "source": "query:1",
-          "kind": "query",
-          "case_id": null,
-          "cited_text": "Filters: work status = light duty. Checked 300 case records; 35 matched."
-        },
-        {
-          "source": "query:1",
-          "kind": "query",
-          "case_id": null,
-          "cited_text": "144 of all 300 files checked for work status say nothing about it, so they are not counted."
-        },
         {
           "source": "query:1",
           "kind": "query",
@@ -3115,7 +3115,7 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Find clients whose work status is light duty, meaning back at work with restrictions or reduced hours.",
+            "reason": "Filter cases whose work status is light duty, meaning back at work with restrictions or reduced hours.",
             "input": {
               "filters": {
                 "work_status": [
@@ -3141,17 +3141,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 950,
+            "ms": 914,
             "input_tokens": 100,
-            "output_tokens": 138,
+            "output_tokens": 139,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 3320,
-            "input_tokens": 1771,
-            "output_tokens": 856,
+            "ms": 3126,
+            "input_tokens": 1772,
+            "output_tokens": 700,
             "cache_read_tokens": 6219
           }
         ],
@@ -3159,24 +3159,23 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 4279,
-        "cost_usd": 0.0008
+        "total_ms": 4047,
+        "cost_usd": 0.00072
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1871,
-          "output_tokens": 994,
+          "input_tokens": 1872,
+          "output_tokens": 839,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "raw_answer": "The case files show 35 clients who are back at work on light duty or reduced hours, per Checked 300 case records; 35 matched. Another 144 of all 300 files checked for work status say nothing about it, so they are not counted. Here are the first 10. The full list is under Sources.\n\n- HRF-2024-0107, Victor Donovan: Victor Donovan has gone back to work on light duty.\n- HRF-2024-0109, Samuel Mitchell: The client has returned to work with restrictions on lifting.\n- HRF-2024-0116, Mark White: The client is back at work on reduced hours.\n- HRF-2024-0119, Jamal Farrell: The client has returned to work with restrictions on lifting.\n- HRF-2024-0123, Mark Foster: The client is back at work on reduced hours.\n- HRF-2024-0138, Nadia Young: The client has returned to work with restrictions on lifting.\n- HRF-2024-0145, Brian Scott: The client is back at work on reduced hours.\n- HRF-2024-0171, Fatima Stewart: The client is back at work on reduced hours.\n- HRF-2024-0173, Imani Clark: The client is back at work on reduced hours.\n- HRF-2024-0176, Steven Gallagher: Steven Gallagher has gone back to work on light duty.",
-      "ms": 4279,
-      "cost_usd": 0.0008,
-      "judge_cost_usd": 0.00017
+      "ms": 4047,
+      "cost_usd": 0.00072,
+      "judge_cost_usd": 0.00016
     }
   ]
 }

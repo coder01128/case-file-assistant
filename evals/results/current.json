@@ -4,18 +4,19 @@
   "label": "current",
   "repeat": 1,
   "model": "claude-haiku-5-5",
+  "effort": "low",
   "judge_model": "claude-haiku-5-5",
   "case_count": 300,
   "database": "local",
-  "run_at": "2026-12-25T17:49:45.369Z",
-  "git_commit": "1c21cbe",
+  "run_at": "2026-12-25T18:52:16.203Z",
+  "git_commit": "4c8d9a1",
   "overall": {
     "citation_scored": 32,
-    "citation_pass": 29,
-    "citation_pct": 90.6,
-    "citation_mean_recall": 0.906,
+    "citation_pass": 30,
+    "citation_pct": 93.8,
+    "citation_mean_recall": 0.938,
     "citation_precision": 1,
-    "citations_total": 183,
+    "citations_total": 181,
     "questions": 37,
     "answer_pass": 37,
     "answer_pct": 100,
@@ -32,7 +33,7 @@
       "citation_pct": 90,
       "citation_mean_recall": 0.9,
       "citation_precision": 1,
-      "citations_total": 17,
+      "citations_total": 21,
       "questions": 10,
       "answer_pass": 10,
       "answer_pct": 100,
@@ -48,7 +49,7 @@
       "citation_pct": 90,
       "citation_mean_recall": 0.9,
       "citation_precision": 1,
-      "citations_total": 131,
+      "citations_total": 134,
       "questions": 10,
       "answer_pass": 10,
       "answer_pct": 100,
@@ -60,11 +61,11 @@
     },
     "total": {
       "citation_scored": 7,
-      "citation_pass": 6,
-      "citation_pct": 85.7,
-      "citation_mean_recall": 0.857,
+      "citation_pass": 7,
+      "citation_pct": 100,
+      "citation_mean_recall": 1,
       "citation_precision": 1,
-      "citations_total": 17,
+      "citations_total": 18,
       "questions": 7,
       "answer_pass": 7,
       "answer_pct": 100,
@@ -80,7 +81,7 @@
       "citation_pct": 100,
       "citation_mean_recall": 1,
       "citation_precision": 1,
-      "citations_total": 18,
+      "citations_total": 8,
       "questions": 5,
       "answer_pass": 5,
       "answer_pct": 100,
@@ -108,12 +109,12 @@
     }
   },
   "latency_ms": {
-    "median": 2848,
-    "p90": 6920
+    "median": 2536,
+    "p90": 5855
   },
   "cost_usd": {
-    "pipeline": 0.0399,
-    "judge": 0.0033
+    "pipeline": 0.0241,
+    "judge": 0.0034
   },
   "results": [
     {
@@ -124,7 +125,7 @@
         "Has the Martinez client had surgery?"
       ],
       "answers": [
-        "Yes. The one Martinez on file, Maria Martinez (HRF-2024-0042), has had surgery: her record lists surgery status as completed. Her treatment notes add that the operation was carried out by her treating surgeon at St. Mary's Medical Center, and she is now in recovery with ongoing physical therapy Maria Martinez underwent surgery performed by Dr. Raymond Chen at St. Mary's Medical Center. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+        "Yes. The only Martinez client on file is Maria Martinez (HRF-2024-0042), and her surgery status is completed. Maria Martinez underwent surgery performed by Dr. Raymond Chen at St. Mary's Medical Center. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
       ],
       "answer": {
         "pass": true,
@@ -149,16 +150,16 @@
       },
       "citations": [
         {
-          "source": "case:HRF-2024-0042",
-          "kind": "record",
+          "source": "doc:2",
+          "kind": "document",
           "case_id": "HRF-2024-0042",
-          "cited_text": "Surgery status: completed"
+          "cited_text": "Maria Martinez underwent surgery performed by Dr. Raymond Chen at St. Mary's Medical Center."
         },
         {
           "source": "doc:2",
           "kind": "document",
           "case_id": "HRF-2024-0042",
-          "cited_text": "Maria Martinez underwent surgery performed by Dr. Raymond Chen at St. Mary's Medical Center.The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
+          "cited_text": "The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy."
         }
       ],
       "retrieved_cases": [
@@ -168,7 +169,7 @@
         "steps": [
           {
             "tool": "get_case",
-            "reason": "Look up the client named Martinez to check surgery status.",
+            "reason": "Look up the Martinez client record to check surgery status.",
             "input": {
               "client_name": "Martinez"
             },
@@ -179,7 +180,7 @@
             "records_unit": "case records",
             "matched": 1,
             "passages": 4,
-            "ms": 0,
+            "ms": 1,
             "ok": true
           }
         ],
@@ -187,40 +188,40 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1034,
+            "ms": 1233,
             "input_tokens": 89,
             "output_tokens": 90,
-            "cache_read_tokens": 0
+            "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 1810,
+            "ms": 1031,
             "input_tokens": 1611,
-            "output_tokens": 292,
-            "cache_read_tokens": 0
+            "output_tokens": 164,
+            "cache_read_tokens": 6219
           }
         ],
         "model": "claude-haiku-5-5",
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 2848,
-        "cost_usd": 0.00182
+        "total_ms": 2273,
+        "cost_usd": 0.00041
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
           "input_tokens": 1700,
-          "output_tokens": 382,
-          "cache_creation_input_tokens": 11641,
-          "cache_read_input_tokens": 0
+          "output_tokens": 254,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11641
         }
       },
-      "ms": 2848,
-      "cost_usd": 0.00182,
+      "ms": 2273,
+      "cost_usd": 0.00041,
       "judge_cost_usd": 0
     },
     {
@@ -231,7 +232,7 @@
         "Which doctor is treating the Johnson case?"
       ],
       "answers": [
-        "The Johnson case on file is James Johnson (HRF-2024-0015), and his treating doctor is Dr. Priya Sharma at Metro Orthopedic Institute."
+        "The Johnson case on file is James Johnson (HRF-2024-0015), and his treating doctor is Dr. Priya Sharma at Metro Orthopedic Institute. Note that this is the only Johnson record I found."
       ],
       "answer": {
         "pass": true,
@@ -275,7 +276,7 @@
         "steps": [
           {
             "tool": "get_case",
-            "reason": "Look up the Johnson case to find the treating doctor.",
+            "reason": "Look up the client named Johnson to find the treating doctor.",
             "input": {
               "client_name": "Johnson"
             },
@@ -286,7 +287,7 @@
             "records_unit": "case records",
             "matched": 1,
             "passages": 4,
-            "ms": 40,
+            "ms": 0,
             "ok": true
           }
         ],
@@ -294,40 +295,40 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 980,
+            "ms": 1202,
             "input_tokens": 91,
-            "output_tokens": 91,
-            "cache_read_tokens": 0
+            "output_tokens": 92,
+            "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 1210,
-            "input_tokens": 1614,
-            "output_tokens": 188,
-            "cache_read_tokens": 0
+            "ms": 956,
+            "input_tokens": 1615,
+            "output_tokens": 113,
+            "cache_read_tokens": 6219
           }
         ],
         "model": "claude-haiku-5-5",
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 2239,
-        "cost_usd": 0.00177
+        "total_ms": 2173,
+        "cost_usd": 0.00039
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1705,
-          "output_tokens": 279,
-          "cache_creation_input_tokens": 11641,
-          "cache_read_input_tokens": 0
+          "input_tokens": 1706,
+          "output_tokens": 205,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11641
         }
       },
-      "ms": 2239,
-      "cost_usd": 0.00177,
+      "ms": 2173,
+      "cost_usd": 0.00039,
       "judge_cost_usd": 0
     },
     {
@@ -338,7 +339,7 @@
         "What's the funding amount on the Williams file?"
       ],
       "answers": [
-        "The Williams file is HRF-2024-0019 (Robert Williams), and its Funding amount: $50,000. The funding status is disbursed."
+        "The Williams file is HRF-2024-0019 (Robert Williams), and its funding amount is $50,000. The funding status is disbursed."
       ],
       "answer": {
         "pass": true,
@@ -389,7 +390,7 @@
         "steps": [
           {
             "tool": "get_case",
-            "reason": "Look up the Williams case record to find its funding amount.",
+            "reason": "Look up the Williams case to find its funding amount.",
             "input": {
               "client_name": "Williams"
             },
@@ -408,40 +409,41 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1069,
+            "ms": 1171,
             "input_tokens": 90,
-            "output_tokens": 89,
-            "cache_read_tokens": 0
+            "output_tokens": 88,
+            "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 1266,
-            "input_tokens": 1081,
-            "output_tokens": 164,
-            "cache_read_tokens": 0
+            "ms": 878,
+            "input_tokens": 1080,
+            "output_tokens": 106,
+            "cache_read_tokens": 6219
           }
         ],
         "model": "claude-haiku-5-5",
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 2344,
-        "cost_usd": 0.0017
+        "total_ms": 2073,
+        "cost_usd": 0.00033
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1171,
-          "output_tokens": 253,
-          "cache_creation_input_tokens": 11641,
-          "cache_read_input_tokens": 0
+          "input_tokens": 1170,
+          "output_tokens": 194,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11641
         }
       },
-      "ms": 2344,
-      "cost_usd": 0.0017,
+      "raw_answer": "The Williams file is HRF-2024-0019 (Robert Williams), and its funding amount is $50,000. Funding amount: $50,000. The funding status is disbursed Funding status: disbursed.",
+      "ms": 2073,
+      "cost_usd": 0.00033,
       "judge_cost_usd": 0.00009
     },
     {
@@ -509,41 +511,41 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1023,
+            "ms": 1151,
             "input_tokens": 91,
             "output_tokens": 96,
-            "cache_read_tokens": 0
+            "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 804,
+            "ms": 696,
             "input_tokens": 1109,
             "output_tokens": 65,
-            "cache_read_tokens": 0
+            "cache_read_tokens": 6219
           }
         ],
         "model": "claude-haiku-5-5",
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 1836,
-        "cost_usd": 0.00166
+        "total_ms": 1874,
+        "cost_usd": 0.00032
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
           "input_tokens": 1200,
           "output_tokens": 161,
-          "cache_creation_input_tokens": 11641,
-          "cache_read_input_tokens": 0
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11641
         }
       },
       "raw_answer": "Sandra Scott (HRF-2024-0052) is represented by Garrison & Cole. Law firm: Garrison & Cole",
-      "ms": 1836,
-      "cost_usd": 0.00166,
+      "ms": 1874,
+      "cost_usd": 0.00032,
       "judge_cost_usd": 0
     },
     {
@@ -554,7 +556,7 @@
         "What is the current status of Daniel Thompson's case?"
       ],
       "answers": [
-        "Daniel Thompson's case (HRF-2024-0070) is **active**. The file shows surgery surgery status: scheduled, and his treatment notes add that the client is currently undergoing conservative treatment while awaiting the surgical date. His funding is $2,500, with funding status disbursed."
+        "Daniel Thompson (HRF-2024-0070) has an active case. The record shows compression fracture of T12 vertebra from a slip and fall on May 10, 2023, with surgery status scheduled. The client is currently undergoing conservative treatment while awaiting the surgical date. Funding of $2,500 is disbursed."
       ],
       "answer": {
         "pass": true,
@@ -569,9 +571,9 @@
       },
       "citations_grade": {
         "scored": true,
-        "count": 3,
-        "bound": 3,
-        "on_target": 3,
+        "count": 6,
+        "bound": 6,
+        "on_target": 6,
         "off_target": [],
         "pass": false,
         "recall": 0,
@@ -580,6 +582,18 @@
         ]
       },
       "citations": [
+        {
+          "source": "case:HRF-2024-0070",
+          "kind": "record",
+          "case_id": "HRF-2024-0070",
+          "cited_text": "Injury: compression fracture of T12 vertebra"
+        },
+        {
+          "source": "case:HRF-2024-0070",
+          "kind": "record",
+          "case_id": "HRF-2024-0070",
+          "cited_text": "Accident: slip and fall on May 10, 2023 (2023-05-10)"
+        },
         {
           "source": "case:HRF-2024-0070",
           "kind": "record",
@@ -596,7 +610,13 @@
           "source": "case:HRF-2024-0070",
           "kind": "record",
           "case_id": "HRF-2024-0070",
-          "cited_text": "Funding amount: $2,500Funding status: disbursed"
+          "cited_text": "Funding amount: $2,500"
+        },
+        {
+          "source": "case:HRF-2024-0070",
+          "kind": "record",
+          "case_id": "HRF-2024-0070",
+          "cited_text": "Funding status: disbursed"
         }
       ],
       "retrieved_cases": [
@@ -606,7 +626,7 @@
         "steps": [
           {
             "tool": "get_case",
-            "reason": "Look up the named client Daniel Thompson to report the current status of his case.",
+            "reason": "Look up Daniel Thompson's case record and documents to report its current status.",
             "input": {
               "client_name": "Daniel Thompson"
             },
@@ -617,7 +637,7 @@
             "records_unit": "case records",
             "matched": 1,
             "passages": 2,
-            "ms": 1,
+            "ms": 32,
             "ok": true
           }
         ],
@@ -625,40 +645,41 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1133,
+            "ms": 1116,
             "input_tokens": 93,
             "output_tokens": 100,
-            "cache_read_tokens": 0
+            "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 1609,
+            "ms": 1297,
             "input_tokens": 1142,
             "output_tokens": 224,
-            "cache_read_tokens": 0
+            "cache_read_tokens": 6219
           }
         ],
         "model": "claude-haiku-5-5",
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 2751,
-        "cost_usd": 0.00174
+        "total_ms": 2471,
+        "cost_usd": 0.0004
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
           "input_tokens": 1235,
           "output_tokens": 324,
-          "cache_creation_input_tokens": 11641,
-          "cache_read_input_tokens": 0
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11641
         }
       },
-      "ms": 2751,
-      "cost_usd": 0.00174,
+      "raw_answer": "Daniel Thompson (HRF-2024-0070) has an active case. The record shows compression fracture of T12 vertebra from a slip and fall on May 10, 2023, with surgery status: scheduled. The client is currently undergoing conservative treatment while awaiting the surgical date. Funding of $2,500 is disbursed.",
+      "ms": 2471,
+      "cost_usd": 0.0004,
       "judge_cost_usd": 0
     },
     {
@@ -669,7 +690,7 @@
         "Which medical facility treated Barbara King?"
       ],
       "answers": [
-        "Barbara King (HRF-2024-0076) was treated at Metro Orthopedic Institute. Her record lists it as the Medical facility: Metro Orthopedic Institute, and her incident report says she was transported to Metro Orthopedic Institute for emergency evaluation and treatment."
+        "Barbara King (HRF-2024-0076) was treated at Metro Orthopedic Institute. Her record lists that facility as the medical facility as Metro Orthopedic Institute, and her incident report says she was transported to Metro Orthopedic Institute for emergency evaluation and treatment."
       ],
       "answer": {
         "pass": true,
@@ -713,7 +734,7 @@
         "steps": [
           {
             "tool": "get_case",
-            "reason": "Look up Barbara King's record to find the medical facility that treated her.",
+            "reason": "Look up Barbara King's record to find the treating medical facility.",
             "input": {
               "client_name": "Barbara King"
             },
@@ -732,40 +753,41 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1032,
+            "ms": 1184,
             "input_tokens": 90,
-            "output_tokens": 96,
-            "cache_read_tokens": 0
+            "output_tokens": 94,
+            "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 1011,
-            "input_tokens": 1350,
-            "output_tokens": 136,
-            "cache_read_tokens": 0
+            "ms": 1499,
+            "input_tokens": 1348,
+            "output_tokens": 142,
+            "cache_read_tokens": 6219
           }
         ],
         "model": "claude-haiku-5-5",
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 2051,
-        "cost_usd": 0.00172
+        "total_ms": 2710,
+        "cost_usd": 0.00038
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1440,
-          "output_tokens": 232,
-          "cache_creation_input_tokens": 11641,
-          "cache_read_input_tokens": 0
+          "input_tokens": 1438,
+          "output_tokens": 236,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11641
         }
       },
-      "ms": 2051,
-      "cost_usd": 0.00172,
+      "raw_answer": "Barbara King (HRF-2024-0076) was treated at Metro Orthopedic Institute. Her record lists that facility as the medical facility Medical facility: Metro Orthopedic Institute, and her incident report says she was transported to Metro Orthopedic Institute for emergency evaluation and treatment.",
+      "ms": 2710,
+      "cost_usd": 0.00038,
       "judge_cost_usd": 0
     },
     {
@@ -776,7 +798,7 @@
         "What type of accident was case HRF-2024-0074?"
       ],
       "answers": [
-        "Case HRF-2024-0074 (client Patricia Moore) is a dog bite. Accident: dog bite on July 7, 2023 (2023-07-07)"
+        "Case HRF-2024-0074 (client Patricia Moore) was a dog bite. Accident: dog bite on July 7, 2023 (2023-07-07)"
       ],
       "answer": {
         "pass": true,
@@ -814,7 +836,7 @@
         "steps": [
           {
             "tool": "get_case",
-            "reason": "User asked for the accident type of this specific case ID.",
+            "reason": "The user asked for the accident type of this specific case ID.",
             "input": {
               "case_id": "HRF-2024-0074"
             },
@@ -825,7 +847,7 @@
             "records_unit": "case records",
             "matched": 1,
             "passages": 2,
-            "ms": 0,
+            "ms": 1,
             "ok": true
           }
         ],
@@ -833,40 +855,40 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1034,
+            "ms": 1153,
             "input_tokens": 93,
-            "output_tokens": 94,
-            "cache_read_tokens": 0
+            "output_tokens": 95,
+            "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 771,
-            "input_tokens": 1100,
+            "ms": 809,
+            "input_tokens": 1101,
             "output_tokens": 75,
-            "cache_read_tokens": 0
+            "cache_read_tokens": 6219
           }
         ],
         "model": "claude-haiku-5-5",
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 1817,
-        "cost_usd": 0.00166
+        "total_ms": 1989,
+        "cost_usd": 0.00032
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1193,
-          "output_tokens": 169,
-          "cache_creation_input_tokens": 11641,
-          "cache_read_input_tokens": 0
+          "input_tokens": 1194,
+          "output_tokens": 170,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11641
         }
       },
-      "ms": 1817,
-      "cost_usd": 0.00166,
+      "ms": 1989,
+      "cost_usd": 0.00032,
       "judge_cost_usd": 0
     },
     {
@@ -877,7 +899,7 @@
         "When did Daniel Martin's accident happen?"
       ],
       "answers": [
-        "Daniel Martin's accident (case HRF-2024-0072) was a pedestrian incident on July 20, 2024 (2024-07-20)."
+        "Daniel Martin (HRF-2024-0072) was hit as a pedestrian on July 20, 2024."
       ],
       "answer": {
         "pass": true,
@@ -915,7 +937,7 @@
         "steps": [
           {
             "tool": "get_case",
-            "reason": "Look up the client Daniel Martin's record to find the accident date.",
+            "reason": "Look up the accident date for the client named Daniel Martin.",
             "input": {
               "client_name": "Daniel Martin"
             },
@@ -934,40 +956,41 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1090,
+            "ms": 1164,
             "input_tokens": 91,
-            "output_tokens": 97,
-            "cache_read_tokens": 0
+            "output_tokens": 95,
+            "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 1395,
-            "input_tokens": 1614,
-            "output_tokens": 189,
-            "cache_read_tokens": 0
+            "ms": 843,
+            "input_tokens": 1612,
+            "output_tokens": 84,
+            "cache_read_tokens": 6219
           }
         ],
         "model": "claude-haiku-5-5",
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 2492,
-        "cost_usd": 0.00177
+        "total_ms": 2033,
+        "cost_usd": 0.00038
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1705,
-          "output_tokens": 286,
-          "cache_creation_input_tokens": 11641,
-          "cache_read_input_tokens": 0
+          "input_tokens": 1703,
+          "output_tokens": 179,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11641
         }
       },
-      "ms": 2492,
-      "cost_usd": 0.00177,
+      "raw_answer": "Daniel Martin (HRF-2024-0072) was hit as a pedestrian on July 20, 2024. Accident: pedestrian on July 20, 2024 (2024-07-20)",
+      "ms": 2033,
+      "cost_usd": 0.00038,
       "judge_cost_usd": 0
     },
     {
@@ -978,7 +1001,7 @@
         "What is the funding status on Ashley Robinson's case?"
       ],
       "answers": [
-        "Ashley Robinson's funding status (case HRF-2024-0071) is approved. Funding amount: $5,000. Funding status: approved, and the lawyer's funding application of $5,000 has been submitted, with the current funding status listed as approved."
+        "Ashley Robinson's funding status (case HRF-2024-0071) is approved. Funding amount: $5,000. Funding status: approved. The legal & funding memo agrees: A funding application of $5,000 has been submitted, with the current funding status listed as approved."
       ],
       "answer": {
         "pass": true,
@@ -1022,7 +1045,7 @@
         "steps": [
           {
             "tool": "get_case",
-            "reason": "Look up Ashley Robinson's case to find its funding status.",
+            "reason": "Look up Ashley Robinson's case record to find its funding status.",
             "input": {
               "client_name": "Ashley Robinson"
             },
@@ -1033,7 +1056,7 @@
             "records_unit": "case records",
             "matched": 1,
             "passages": 3,
-            "ms": 0,
+            "ms": 1,
             "ok": true
           }
         ],
@@ -1041,40 +1064,40 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1042,
+            "ms": 941,
             "input_tokens": 94,
-            "output_tokens": 97,
-            "cache_read_tokens": 0
+            "output_tokens": 98,
+            "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 1026,
-            "input_tokens": 1382,
-            "output_tokens": 125,
-            "cache_read_tokens": 0
+            "ms": 940,
+            "input_tokens": 1383,
+            "output_tokens": 131,
+            "cache_read_tokens": 6219
           }
         ],
         "model": "claude-haiku-5-5",
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 2075,
-        "cost_usd": 0.00171
+        "total_ms": 1883,
+        "cost_usd": 0.00038
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1476,
-          "output_tokens": 222,
-          "cache_creation_input_tokens": 11641,
-          "cache_read_input_tokens": 0
+          "input_tokens": 1477,
+          "output_tokens": 229,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11641
         }
       },
-      "ms": 2075,
-      "cost_usd": 0.00171,
+      "ms": 1883,
+      "cost_usd": 0.00038,
       "judge_cost_usd": 0
     },
     {
@@ -1085,7 +1108,7 @@
         "What injury did Kevin Brown sustain?"
       ],
       "answers": [
-        "Kevin Brown (HRF-2024-0080) suffered road rash on his right leg from a motorcycle accident on April 7, 2024. Injury: road rash with skin grafting required on right leg"
+        "Kevin Brown (HRF-2024-0080) sustained road rash with skin grafting required on his right leg, from a motorcycle accident on April 7, 2024. Injury: road rash with skin grafting required on right leg. His treating doctor is Dr. Priya Sharma, and surgical intervention is not required for Kevin Brown at this time."
       ],
       "answer": {
         "pass": true,
@@ -1100,9 +1123,9 @@
       },
       "citations_grade": {
         "scored": true,
-        "count": 1,
-        "bound": 1,
-        "on_target": 1,
+        "count": 2,
+        "bound": 2,
+        "on_target": 2,
         "off_target": [],
         "pass": true,
         "recall": 1,
@@ -1114,6 +1137,12 @@
           "kind": "record",
           "case_id": "HRF-2024-0080",
           "cited_text": "Injury: road rash with skin grafting required on right leg"
+        },
+        {
+          "source": "doc:61",
+          "kind": "document",
+          "case_id": "HRF-2024-0080",
+          "cited_text": "Dr. Priya Sharma at Suncoast Rehabilitation Center determined that surgical intervention is not required for Kevin Brown at this time."
         }
       ],
       "retrieved_cases": [
@@ -1123,7 +1152,7 @@
         "steps": [
           {
             "tool": "get_case",
-            "reason": "Look up the client Kevin Brown to find his injury.",
+            "reason": "Look up Kevin Brown's case record to find his injury.",
             "input": {
               "client_name": "Kevin Brown"
             },
@@ -1142,40 +1171,40 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1043,
+            "ms": 938,
             "input_tokens": 91,
-            "output_tokens": 94,
-            "cache_read_tokens": 0
+            "output_tokens": 95,
+            "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 1618,
-            "input_tokens": 1302,
-            "output_tokens": 231,
-            "cache_read_tokens": 0
+            "ms": 1177,
+            "input_tokens": 1303,
+            "output_tokens": 155,
+            "cache_read_tokens": 6219
           }
         ],
         "model": "claude-haiku-5-5",
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 2670,
-        "cost_usd": 0.00176
+        "total_ms": 2116,
+        "cost_usd": 0.00038
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1393,
-          "output_tokens": 325,
-          "cache_creation_input_tokens": 11641,
-          "cache_read_input_tokens": 0
+          "input_tokens": 1394,
+          "output_tokens": 250,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11641
         }
       },
-      "ms": 2670,
-      "cost_usd": 0.00176,
+      "ms": 2116,
+      "cost_usd": 0.00038,
       "judge_cost_usd": 0
     },
     {
@@ -1407,7 +1436,7 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Filter cases by the law firm Henderson & Associates to list them.",
+            "reason": "Filter cases by the law firm Henderson & Associates.",
             "input": {
               "filters": {
                 "law_firm": [
@@ -1425,7 +1454,7 @@
             "records_unit": "case records",
             "matched": 23,
             "aggregate_value": null,
-            "ms": 17,
+            "ms": 3,
             "ok": true
           }
         ],
@@ -1433,17 +1462,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 971,
+            "ms": 972,
             "input_tokens": 91,
-            "output_tokens": 135,
+            "output_tokens": 132,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 3898,
-            "input_tokens": 2808,
-            "output_tokens": 1056,
+            "ms": 3689,
+            "input_tokens": 2805,
+            "output_tokens": 1047,
             "cache_read_tokens": 6219
           }
         ],
@@ -1451,21 +1480,21 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 4888,
+        "total_ms": 4665,
         "cost_usd": 0.001
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 2899,
-          "output_tokens": 1191,
+          "input_tokens": 2896,
+          "output_tokens": 1179,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "ms": 4888,
+      "ms": 4665,
       "cost_usd": 0.001,
       "judge_cost_usd": 0.00024
     },
@@ -1477,7 +1506,7 @@
         "Which cases are currently in litigation?"
       ],
       "answers": [
-        "There are 97 cases currently in litigation. The first 10 are:\n\n- HRF-2024-0019, Robert Williams: truck accident, in litigation, Rivera & Partners\n- HRF-2024-0036, Sarah Nguyen: premises liability, in litigation, Henderson & Associates\n- HRF-2024-0069, Robert Jackson: premises liability, in litigation, Morgan Legal Group\n- HRF-2024-0071, Ashley Robinson: dog bite, in litigation, Whitfield Injury Law\n- HRF-2024-0073, Kevin Rodriguez: premises liability, in litigation, Henderson & Associates\n- HRF-2024-0076, Barbara King: medical malpractice, in litigation, Morgan Legal Group\n- HRF-2024-0078, Susan Allen: premises liability, in litigation, Henderson & Associates\n- HRF-2024-0081, Mark Jones: dog bite, in litigation, Blackwell Law Firm\n- HRF-2024-0083, Mark Walker: car accident, in litigation, Garrison & Cole\n- HRF-2024-0086, Dorothy Rodriguez: car accident, in litigation, Whitfield Injury Law\n\nThe full list of 97 is under Sources."
+        "There are 97 cases in litigation. The first 10 are:\n\n- HRF-2024-0019, Robert Williams (truck accident, in litigation, Rivera & Partners)\n- HRF-2024-0036, Sarah Nguyen (premises liability, in litigation, Henderson & Associates)\n- HRF-2024-0069, Robert Jackson (premises liability, in litigation, Morgan Legal Group)\n- HRF-2024-0071, Ashley Robinson (dog bite, in litigation, Whitfield Injury Law)\n- HRF-2024-0073, Kevin Rodriguez (premises liability, in litigation, Henderson & Associates)\n- HRF-2024-0076, Barbara King (medical malpractice, in litigation, Morgan Legal Group)\n- HRF-2024-0078, Susan Allen (premises liability, in litigation, Henderson & Associates)\n- HRF-2024-0081, Mark Jones (dog bite, in litigation, Blackwell Law Firm)\n- HRF-2024-0083, Mark Walker (car accident, in litigation, Garrison & Cole)\n- HRF-2024-0086, Dorothy Rodriguez (car accident, in litigation, Whitfield Injury Law)\n\nThe full list of 97 cases is under Sources."
       ],
       "answer": {
         "pass": true,
@@ -1687,7 +1716,7 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Filter records for cases whose status is in litigation.",
+            "reason": "Filter cases by case status \"in litigation\" to answer which are in litigation.",
             "input": {
               "filters": {
                 "case_status": [
@@ -1705,7 +1734,7 @@
             "records_unit": "case records",
             "matched": 97,
             "aggregate_value": null,
-            "ms": 27,
+            "ms": 8,
             "ok": true
           }
         ],
@@ -1713,17 +1742,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 982,
+            "ms": 1135,
             "input_tokens": 88,
-            "output_tokens": 124,
+            "output_tokens": 132,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 3162,
-            "input_tokens": 1475,
-            "output_tokens": 915,
+            "ms": 2626,
+            "input_tokens": 1483,
+            "output_tokens": 715,
             "cache_read_tokens": 6219
           }
         ],
@@ -1731,23 +1760,23 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 4172,
-        "cost_usd": 0.00079
+        "total_ms": 3769,
+        "cost_usd": 0.0007
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1563,
-          "output_tokens": 1039,
+          "input_tokens": 1571,
+          "output_tokens": 847,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "raw_answer": "There are 97 cases currently in litigation. Filters: case_status = in litigation. Checked 300 case records; 97 matched. The first 10 are:\n\n- HRF-2024-0019, Robert Williams: HRF-2024-0019 — Robert Williams — truck accident, in litigation, Rivera & Partners\n- HRF-2024-0036, Sarah Nguyen: HRF-2024-0036 — Sarah Nguyen — premises liability, in litigation, Henderson & Associates\n- HRF-2024-0069, Robert Jackson: HRF-2024-0069 — Robert Jackson — premises liability, in litigation, Morgan Legal Group\n- HRF-2024-0071, Ashley Robinson: HRF-2024-0071 — Ashley Robinson — dog bite, in litigation, Whitfield Injury Law\n- HRF-2024-0073, Kevin Rodriguez: HRF-2024-0073 — Kevin Rodriguez — premises liability, in litigation, Henderson & Associates\n- HRF-2024-0076, Barbara King: HRF-2024-0076 — Barbara King — medical malpractice, in litigation, Morgan Legal Group\n- HRF-2024-0078, Susan Allen: HRF-2024-0078 — Susan Allen — premises liability, in litigation, Henderson & Associates\n- HRF-2024-0081, Mark Jones: HRF-2024-0081 — Mark Jones — dog bite, in litigation, Blackwell Law Firm\n- HRF-2024-0083, Mark Walker: HRF-2024-0083 — Mark Walker — car accident, in litigation, Garrison & Cole\n- HRF-2024-0086, Dorothy Rodriguez: HRF-2024-0086 — Dorothy Rodriguez — car accident, in litigation, Whitfield Injury Law\n\nThe full list of 97 is under Sources.",
-      "ms": 4172,
-      "cost_usd": 0.00079,
+      "raw_answer": "There are 97 cases in litigation. Filters: case_status = in litigation. Checked 300 case records; 97 matched. The first 10 are:\n\n- HRF-2024-0019, Robert Williams (truck accident, in litigation, Rivera & Partners)\n- HRF-2024-0036, Sarah Nguyen (premises liability, in litigation, Henderson & Associates)\n- HRF-2024-0069, Robert Jackson (premises liability, in litigation, Morgan Legal Group)\n- HRF-2024-0071, Ashley Robinson (dog bite, in litigation, Whitfield Injury Law)\n- HRF-2024-0073, Kevin Rodriguez (premises liability, in litigation, Henderson & Associates)\n- HRF-2024-0076, Barbara King (medical malpractice, in litigation, Morgan Legal Group)\n- HRF-2024-0078, Susan Allen (premises liability, in litigation, Henderson & Associates)\n- HRF-2024-0081, Mark Jones (dog bite, in litigation, Blackwell Law Firm)\n- HRF-2024-0083, Mark Walker (car accident, in litigation, Garrison & Cole)\n- HRF-2024-0086, Dorothy Rodriguez (car accident, in litigation, Whitfield Injury Law)\n\nThe full list of 97 cases is under Sources.",
+      "ms": 3769,
+      "cost_usd": 0.0007,
       "judge_cost_usd": 0.00017
     },
     {
@@ -1758,7 +1787,7 @@
         "Which clients have surgery scheduled?"
       ],
       "answers": [
-        "There are 62 clients with surgery scheduled, Checked 300 case records; 62 matched. The first 10 are below. The full list is under Sources.\n\n- HRF-2024-0015: James Johnson, Metro Orthopedic Institute (workplace injury, active, Morgan Legal Group)\n- HRF-2024-0070: Daniel Thompson, Suncoast Rehabilitation Center (slip and fall, active, Garrison & Cole)\n- HRF-2024-0071: Ashley Robinson, Valley Trauma Center (dog bite, in litigation, Whitfield Injury Law)\n- HRF-2024-0073: Kevin Rodriguez, Metro Orthopedic Institute (premises liability, in litigation, Henderson & Associates)\n- HRF-2024-0075: Margaret Scott, St. Mary's Medical Center (truck accident, active, Morgan Legal Group)\n- HRF-2024-0081: Mark Jones, St. Mary's Medical Center (dog bite, in litigation, Blackwell Law Firm)\n- HRF-2024-0089: Sarah Thompson, Northside Community Hospital (motorcycle, settled, Carter & Phillips LLP)\n- HRF-2024-0107: Victor Donovan, Pinnacle Spine & Joint Clinic (car accident, in litigation, Aldridge & Finch)\n- HRF-2024-0116: Mark White, Riverside General Hospital (premises liability, settled, Garrison & Cole)\n- HRF-2024-0127: Sarah Mitchell, Cedar Ridge Hospital (dog bite, in litigation, Castellan Law Office)"
+        "There are 62 clients with surgery scheduled, according to Checked 300 case records; 62 matched. Showing the first 10 of 62 matching cases. The full list is under Sources. The first 10 are:\n\n- HRF-2024-0015 — James Johnson\n- HRF-2024-0070 — Daniel Thompson\n- HRF-2024-0071 — Ashley Robinson\n- HRF-2024-0073 — Kevin Rodriguez\n- HRF-2024-0075 — Margaret Scott\n- HRF-2024-0081 — Mark Jones\n- HRF-2024-0089 — Sarah Thompson\n- HRF-2024-0107 — Victor Donovan\n- HRF-2024-0116 — Mark White\n- HRF-2024-0127 — Sarah Mitchell"
       ],
       "answer": {
         "pass": true,
@@ -1789,7 +1818,7 @@
       },
       "citations_grade": {
         "scored": true,
-        "count": 11,
+        "count": 12,
         "bound": 10,
         "on_target": 10,
         "off_target": [],
@@ -1803,6 +1832,12 @@
           "kind": "query",
           "case_id": null,
           "cited_text": "Filters: surgery_status = scheduled. Checked 300 case records; 62 matched."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": null,
+          "cited_text": "Showing the first 10 of 62 matching cases."
         },
         {
           "source": "query:1",
@@ -1933,7 +1968,7 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Filter structured records for surgery status scheduled to list those clients.",
+            "reason": "Filter cases by surgery status scheduled to list those clients.",
             "input": {
               "filters": {
                 "surgery_status": [
@@ -1951,7 +1986,7 @@
             "records_unit": "case records",
             "matched": 62,
             "aggregate_value": null,
-            "ms": 10,
+            "ms": 7,
             "ok": true
           }
         ],
@@ -1959,17 +1994,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1055,
+            "ms": 941,
             "input_tokens": 89,
-            "output_tokens": 131,
+            "output_tokens": 130,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 3394,
-            "input_tokens": 1490,
-            "output_tokens": 923,
+            "ms": 2449,
+            "input_tokens": 1489,
+            "output_tokens": 599,
             "cache_read_tokens": 6219
           }
         ],
@@ -1977,23 +2012,23 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 4460,
-        "cost_usd": 0.0008
+        "total_ms": 3398,
+        "cost_usd": 0.00064
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1579,
-          "output_tokens": 1054,
+          "input_tokens": 1578,
+          "output_tokens": 729,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "ms": 4460,
-      "cost_usd": 0.0008,
-      "judge_cost_usd": 0.00019
+      "ms": 3398,
+      "cost_usd": 0.00064,
+      "judge_cost_usd": 0.00016
     },
     {
       "id": "f04",
@@ -2210,7 +2245,7 @@
             "records_unit": "case records",
             "matched": 19,
             "aggregate_value": null,
-            "ms": 1,
+            "ms": 2,
             "ok": true
           }
         ],
@@ -2218,7 +2253,7 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 917,
+            "ms": 926,
             "input_tokens": 95,
             "output_tokens": 141,
             "cache_read_tokens": 5422
@@ -2226,9 +2261,9 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 4166,
+            "ms": 4926,
             "input_tokens": 2393,
-            "output_tokens": 1228,
+            "output_tokens": 1521,
             "cache_read_tokens": 6219
           }
         ],
@@ -2236,23 +2271,23 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 5085,
-        "cost_usd": 0.00105
+        "total_ms": 5855,
+        "cost_usd": 0.0012
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
           "input_tokens": 2488,
-          "output_tokens": 1369,
+          "output_tokens": 1662,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "raw_answer": "Dr. Natalie Cross is the treating doctor on 19 cases:\n\n- HRF-2024-0036, Sarah Nguyen premises liability, in litigation, Henderson & Associates\n- HRF-2024-0050, Susan Brown car accident, active, Blackwell Law Firm\n- HRF-2024-0053, Michael Nguyen car accident, active, Garrison & Cole\n- HRF-2024-0070, Daniel Thompson slip and fall, active, Garrison & Cole\n- HRF-2024-0078, Susan Allen premises liability, in litigation, Henderson & Associates\n- HRF-2024-0082, Susan Wright car accident, settled, Summit Legal Services\n- HRF-2024-0111, Fatima Barnes dog bite, active, Castellan Law Office\n- HRF-2024-0114, Joseph Wong workplace injury, active, Aldridge & Finch\n- HRF-2024-0170, Fatima Allen slip and fall, active, Aldridge & Finch\n- HRF-2024-0216, Betty Park medical malpractice, active, Morgan Legal Group\n- HRF-2024-0266, Lisa Torres slip and fall, in litigation, Foxworth & Lane\n- HRF-2024-0269, Renee Carver premises liability, in litigation, Morgan Legal Group\n- HRF-2024-0292, Patricia Torres premises liability, in litigation, Rivera & Partners\n- HRF-2024-0298, Mei Ito truck accident, in litigation, Dunmore & Reyes\n- HRF-2024-0315, Tessa Zhang workplace injury, settled, Foxworth & Lane\n- HRF-2024-0323, Nadia Lee motorcycle, active, Hollis & Trent LLP\n- HRF-2024-0334, Sarah Patel car accident, active, Everhart Legal\n- HRF-2024-0342, Patricia Zhang premises liability, in litigation, Everhart Legal\n- HRF-2024-0360, Jennifer King slip and fall, active, Everhart Legal",
-      "ms": 5085,
-      "cost_usd": 0.00105,
+      "raw_answer": "Dr. Natalie Cross is the treating doctor on 19 cases:\n\n- HRF-2024-0036, Sarah Nguyen HRF-2024-0036 — Sarah Nguyen — premises liability, in litigation, Henderson & Associates\n- HRF-2024-0050, Susan Brown HRF-2024-0050 — Susan Brown — car accident, active, Blackwell Law Firm\n- HRF-2024-0053, Michael Nguyen HRF-2024-0053 — Michael Nguyen — car accident, active, Garrison & Cole\n- HRF-2024-0070, Daniel Thompson HRF-2024-0070 — Daniel Thompson — slip and fall, active, Garrison & Cole\n- HRF-2024-0078, Susan Allen HRF-2024-0078 — Susan Allen — premises liability, in litigation, Henderson & Associates\n- HRF-2024-0082, Susan Wright HRF-2024-0082 — Susan Wright — car accident, settled, Summit Legal Services\n- HRF-2024-0111, Fatima Barnes HRF-2024-0111 — Fatima Barnes — dog bite, active, Castellan Law Office\n- HRF-2024-0114, Joseph Wong HRF-2024-0114 — Joseph Wong — workplace injury, active, Aldridge & Finch\n- HRF-2024-0170, Fatima Allen HRF-2024-0170 — Fatima Allen — slip and fall, active, Aldridge & Finch\n- HRF-2024-0216, Betty Park HRF-2024-0216 — Betty Park — medical malpractice, active, Morgan Legal Group\n- HRF-2024-0266, Lisa Torres HRF-2024-0266 — Lisa Torres — slip and fall, in litigation, Foxworth & Lane\n- HRF-2024-0269, Renee Carver HRF-2024-0269 — Renee Carver — premises liability, in litigation, Morgan Legal Group\n- HRF-2024-0292, Patricia Torres HRF-2024-0292 — Patricia Torres — premises liability, in litigation, Rivera & Partners\n- HRF-2024-0298, Mei Ito HRF-2024-0298 — Mei Ito — truck accident, in litigation, Dunmore & Reyes\n- HRF-2024-0315, Tessa Zhang HRF-2024-0315 — Tessa Zhang — workplace injury, settled, Foxworth & Lane\n- HRF-2024-0323, Nadia Lee HRF-2024-0323 — Nadia Lee — motorcycle, active, Hollis & Trent LLP\n- HRF-2024-0334, Sarah Patel HRF-2024-0334 — Sarah Patel — car accident, active, Everhart Legal\n- HRF-2024-0342, Patricia Zhang HRF-2024-0342 — Patricia Zhang — premises liability, in litigation, Everhart Legal\n- HRF-2024-0360, Jennifer King HRF-2024-0360 — Jennifer King — slip and fall, active, Everhart Legal",
+      "ms": 5855,
+      "cost_usd": 0.0012,
       "judge_cost_usd": 0.00025
     },
     {
@@ -2263,7 +2298,7 @@
         "List the motorcycle accident cases."
       ],
       "answers": [
-        "The case files hold 28 motorcycle accident cases: 12 active, 11 settled and 5 in litigation.\n\n**Active (12)**\n- HRF-2024-0108, Steven Donovan — motorcycle, active, Summit Legal Services\n- HRF-2024-0154, Victor Foster — motorcycle, active, Morgan Legal Group\n- HRF-2024-0160, Samuel Sullivan — motorcycle, active, Foxworth & Lane\n- HRF-2024-0179, Angela Rodriguez — motorcycle, active, Henderson & Associates\n- HRF-2024-0202, Jennifer Novak — motorcycle, active, Foxworth & Lane\n- HRF-2024-0213, Gloria Turner — motorcycle, active, Granite State Injury Group\n- HRF-2024-0238, William Perez — motorcycle, active, Castellan Law Office\n- HRF-2024-0257, Lucas White — motorcycle, active, Beacon Trial Lawyers\n- HRF-2024-0323, Nadia Lee — motorcycle, active, Hollis & Trent LLP\n- HRF-2024-0349, Linda Singh — motorcycle, active, Garrison & Cole\n- HRF-2024-0352, Hannah Petrov — motorcycle, active, Foxworth & Lane\n- HRF-2024-0364, Frank Russell — motorcycle, active, Blackwell Law Firm\n\n**Settled (11)**\n- HRF-2024-0080, Kevin Brown — motorcycle, settled, Blackwell Law Firm\n- HRF-2024-0088, Dorothy Lewis — motorcycle, settled, Rivera & Partners\n- HRF-2024-0089, Sarah Thompson — motorcycle, settled, Carter & Phillips LLP\n- HRF-2024-0130, Tessa King — motorcycle, settled, Castellan Law Office\n- HRF-2024-0140, Richard Mitchell — motorcycle, settled, Foxworth & Lane\n- HRF-2024-0150, Margaret Ito — motorcycle, settled, Everhart Legal\n- HRF-2024-0161, Lucas Khan — motorcycle, settled, Aldridge & Finch\n- HRF-2024-0229, Hannah Ramirez — motorcycle, settled, Hollis & Trent LLP\n- HRF-2024-0274, Rafael Turner — motorcycle, settled, Rivera & Partners\n- HRF-2024-0275, Tessa Lee — motorcycle, settled, Everhart Legal\n- HRF-2024-0302, Gloria Kaplan — motorcycle, settled, Garrison & Cole\n\n**In litigation (5)**\n- HRF-2024-0188, Joseph Young — motorcycle, in litigation, Dunmore & Reyes\n- HRF-2024-0253, Hector Taylor — motorcycle, in litigation, Summit Legal Services\n- HRF-2024-0256, Carlos Diaz — motorcycle, in litigation, Carter & Phillips LLP\n- HRF-2024-0324, Omar Walker — motorcycle, in litigation, Beacon Trial Lawyers\n- HRF-2024-0365, Barbara Moore — motorcycle, in litigation, Everhart Legal"
+        "The case files hold 28 motorcycle accident cases: 15 with accidents in 2023 and 13 in 2024.\n\n2023 accidents:\n- HRF-2024-0108 — Steven Donovan\n- HRF-2024-0130 — Tessa King\n- HRF-2024-0160 — Samuel Sullivan\n- HRF-2024-0179 — Angela Rodriguez\n- HRF-2024-0188 — Joseph Young\n- HRF-2024-0202 — Jennifer Novak\n- HRF-2024-0229 — Hannah Ramirez\n- HRF-2024-0253 — Hector Taylor\n- HRF-2024-0256 — Carlos Diaz\n- HRF-2024-0274 — Rafael Turner\n- HRF-2024-0275 — Tessa Lee\n- HRF-2024-0302 — Gloria Kaplan\n- HRF-2024-0323 — Nadia Lee\n- HRF-2024-0324 — Omar Walker\n- HRF-2024-0365 — Barbara Moore\n\n2024 accidents:\n- HRF-2024-0080 — Kevin Brown\n- HRF-2024-0088 — Dorothy Lewis\n- HRF-2024-0089 — Sarah Thompson\n- HRF-2024-0140 — Richard Mitchell\n- HRF-2024-0150 — Margaret Ito\n- HRF-2024-0154 — Victor Foster\n- HRF-2024-0161 — Lucas Khan\n- HRF-2024-0213 — Gloria Turner\n- HRF-2024-0238 — William Perez\n- HRF-2024-0257 — Lucas White\n- HRF-2024-0349 — Linda Singh\n- HRF-2024-0352 — Hannah Petrov\n- HRF-2024-0364 — Frank Russell"
       ],
       "answer": {
         "pass": true,
@@ -2272,33 +2307,33 @@
         "claims": {
           "cases": [
             "HRF-2024-0108",
-            "HRF-2024-0154",
+            "HRF-2024-0130",
             "HRF-2024-0160",
             "HRF-2024-0179",
+            "HRF-2024-0188",
             "HRF-2024-0202",
-            "HRF-2024-0213",
-            "HRF-2024-0238",
-            "HRF-2024-0257",
-            "HRF-2024-0323",
-            "HRF-2024-0349",
-            "HRF-2024-0352",
-            "HRF-2024-0364",
-            "HRF-2024-0080",
-            "HRF-2024-0088",
-            "HRF-2024-0089",
-            "HRF-2024-0130",
-            "HRF-2024-0140",
-            "HRF-2024-0150",
-            "HRF-2024-0161",
             "HRF-2024-0229",
+            "HRF-2024-0253",
+            "HRF-2024-0256",
             "HRF-2024-0274",
             "HRF-2024-0275",
             "HRF-2024-0302",
-            "HRF-2024-0188",
-            "HRF-2024-0253",
-            "HRF-2024-0256",
+            "HRF-2024-0323",
             "HRF-2024-0324",
-            "HRF-2024-0365"
+            "HRF-2024-0365",
+            "HRF-2024-0080",
+            "HRF-2024-0088",
+            "HRF-2024-0089",
+            "HRF-2024-0140",
+            "HRF-2024-0150",
+            "HRF-2024-0154",
+            "HRF-2024-0161",
+            "HRF-2024-0213",
+            "HRF-2024-0238",
+            "HRF-2024-0257",
+            "HRF-2024-0349",
+            "HRF-2024-0352",
+            "HRF-2024-0364"
           ],
           "context": [],
           "figure": 28
@@ -2332,8 +2367,8 @@
         {
           "source": "query:2",
           "kind": "query",
-          "case_id": "HRF-2024-0154",
-          "cited_text": "HRF-2024-0154 — Victor Foster — motorcycle, active, Morgan Legal Group, funding $12,500 (pending), surgery completed, Dr. Steven Reeves, Pacific Coast Medical Group, accident 2024-05-03."
+          "case_id": "HRF-2024-0130",
+          "cited_text": "HRF-2024-0130 — Tessa King — motorcycle, settled, Castellan Law Office, funding $2,500 (disbursed), surgery completed, Dr. Raymond Chen, Pacific Coast Medical Group, accident 2023-10-28."
         },
         {
           "source": "query:2",
@@ -2350,26 +2385,50 @@
         {
           "source": "query:2",
           "kind": "query",
+          "case_id": "HRF-2024-0188",
+          "cited_text": "HRF-2024-0188 — Joseph Young — motorcycle, in litigation, Dunmore & Reyes, funding $25,000 (approved), surgery completed, Dr. Amara Nwosu, Pinnacle Spine & Joint Clinic, accident 2023-07-16."
+        },
+        {
+          "source": "query:2",
+          "kind": "query",
           "case_id": "HRF-2024-0202",
           "cited_text": "HRF-2024-0202 — Jennifer Novak — motorcycle, active, Foxworth & Lane, funding $100,000 (approved), surgery scheduled, Dr. Steven Reeves, Pinnacle Spine & Joint Clinic, accident 2023-03-29."
         },
         {
           "source": "query:2",
           "kind": "query",
-          "case_id": "HRF-2024-0213",
-          "cited_text": "HRF-2024-0213 — Gloria Turner — motorcycle, active, Granite State Injury Group, funding $20,000 (disbursed), surgery scheduled, Dr. Amara Nwosu, Juniper Pain & Spine Center, accident 2024-06-18."
+          "case_id": "HRF-2024-0229",
+          "cited_text": "HRF-2024-0229 — Hannah Ramirez — motorcycle, settled, Hollis & Trent LLP, funding $2,500 (disbursed), surgery not required, Dr. Jonathan Blake, Suncoast Rehabilitation Center, accident 2023-08-13."
         },
         {
           "source": "query:2",
           "kind": "query",
-          "case_id": "HRF-2024-0238",
-          "cited_text": "HRF-2024-0238 — William Perez — motorcycle, active, Castellan Law Office, funding $15,000 (disbursed), surgery completed, Dr. Elena Vasquez, Harborview Medical Center, accident 2024-10-14."
+          "case_id": "HRF-2024-0253",
+          "cited_text": "HRF-2024-0253 — Hector Taylor — motorcycle, in litigation, Summit Legal Services, funding $8,000 (pending), surgery completed, Dr. Priya Sharma, Northside Community Hospital, accident 2023-04-12."
         },
         {
           "source": "query:2",
           "kind": "query",
-          "case_id": "HRF-2024-0257",
-          "cited_text": "HRF-2024-0257 — Lucas White — motorcycle, active, Beacon Trial Lawyers, funding $18,000 (approved), surgery completed, Dr. Grace Yamada, Valley Trauma Center, accident 2024-12-30."
+          "case_id": "HRF-2024-0256",
+          "cited_text": "HRF-2024-0256 — Carlos Diaz — motorcycle, in litigation, Carter & Phillips LLP, funding $2,500 (pending), surgery scheduled, Dr. Jonathan Blake, Northside Community Hospital, accident 2023-07-30."
+        },
+        {
+          "source": "query:2",
+          "kind": "query",
+          "case_id": "HRF-2024-0274",
+          "cited_text": "HRF-2024-0274 — Rafael Turner — motorcycle, settled, Rivera & Partners, funding $15,000 (disbursed), surgery scheduled, Dr. Dmitri Volkov, St. Mary's Medical Center, accident 2023-07-21."
+        },
+        {
+          "source": "query:2",
+          "kind": "query",
+          "case_id": "HRF-2024-0275",
+          "cited_text": "HRF-2024-0275 — Tessa Lee — motorcycle, settled, Everhart Legal, funding $10,000 (disbursed), surgery not required, Dr. Steven Reeves, Valley Trauma Center, accident 2023-03-25."
+        },
+        {
+          "source": "query:2",
+          "kind": "query",
+          "case_id": "HRF-2024-0302",
+          "cited_text": "HRF-2024-0302 — Gloria Kaplan — motorcycle, settled, Garrison & Cole, funding $2,500 (disbursed), surgery scheduled, Dr. Howard Kim, Lakewood Regional Medical Center, accident 2023-08-16."
         },
         {
           "source": "query:2",
@@ -2380,20 +2439,14 @@
         {
           "source": "query:2",
           "kind": "query",
-          "case_id": "HRF-2024-0349",
-          "cited_text": "HRF-2024-0349 — Linda Singh — motorcycle, active, Garrison & Cole, funding $50,000 (disbursed), surgery not required, Dr. Chloe Lindgren, Lakewood Regional Medical Center, accident 2024-12-03."
+          "case_id": "HRF-2024-0324",
+          "cited_text": "HRF-2024-0324 — Omar Walker — motorcycle, in litigation, Beacon Trial Lawyers, funding $18,000 (approved), surgery scheduled, Dr. Benjamin Hale, St. Mary's Medical Center, accident 2023-07-08."
         },
         {
           "source": "query:2",
           "kind": "query",
-          "case_id": "HRF-2024-0352",
-          "cited_text": "HRF-2024-0352 — Hannah Petrov — motorcycle, active, Foxworth & Lane, funding $2,500 (disbursed), surgery completed, Dr. Hassan Rahimi, Pinnacle Spine & Joint Clinic, accident 2024-05-03."
-        },
-        {
-          "source": "query:2",
-          "kind": "query",
-          "case_id": "HRF-2024-0364",
-          "cited_text": "HRF-2024-0364 — Frank Russell — motorcycle, active, Blackwell Law Firm, funding $45,000 (approved), surgery not required, Dr. Felix Marchetti, Cedar Ridge Hospital, accident 2024-06-05."
+          "case_id": "HRF-2024-0365",
+          "cited_text": "HRF-2024-0365 — Barbara Moore — motorcycle, in litigation, Everhart Legal, funding $18,000 (pending), surgery completed, Dr. Julian Prescott, Riverside General Hospital, accident 2023-11-19."
         },
         {
           "source": "query:3",
@@ -2416,12 +2469,6 @@
         {
           "source": "query:3",
           "kind": "query",
-          "case_id": "HRF-2024-0130",
-          "cited_text": "HRF-2024-0130 — Tessa King — motorcycle, settled, Castellan Law Office, funding $2,500 (disbursed), surgery completed, Dr. Raymond Chen, Pacific Coast Medical Group, accident 2023-10-28."
-        },
-        {
-          "source": "query:3",
-          "kind": "query",
           "case_id": "HRF-2024-0140",
           "cited_text": "HRF-2024-0140 — Richard Mitchell — motorcycle, settled, Foxworth & Lane, funding $35,000 (disbursed), surgery scheduled, Dr. Julian Prescott, Juniper Pain & Spine Center, accident 2024-02-07."
         },
@@ -2434,62 +2481,50 @@
         {
           "source": "query:3",
           "kind": "query",
+          "case_id": "HRF-2024-0154",
+          "cited_text": "HRF-2024-0154 — Victor Foster — motorcycle, active, Morgan Legal Group, funding $12,500 (pending), surgery completed, Dr. Steven Reeves, Pacific Coast Medical Group, accident 2024-05-03."
+        },
+        {
+          "source": "query:3",
+          "kind": "query",
           "case_id": "HRF-2024-0161",
           "cited_text": "HRF-2024-0161 — Lucas Khan — motorcycle, settled, Aldridge & Finch, funding $18,000 (disbursed), surgery completed, Dr. Howard Kim, Harborview Medical Center, accident 2024-10-12."
         },
         {
           "source": "query:3",
           "kind": "query",
-          "case_id": "HRF-2024-0229",
-          "cited_text": "HRF-2024-0229 — Hannah Ramirez — motorcycle, settled, Hollis & Trent LLP, funding $2,500 (disbursed), surgery not required, Dr. Jonathan Blake, Suncoast Rehabilitation Center, accident 2023-08-13."
+          "case_id": "HRF-2024-0213",
+          "cited_text": "HRF-2024-0213 — Gloria Turner — motorcycle, active, Granite State Injury Group, funding $20,000 (disbursed), surgery scheduled, Dr. Amara Nwosu, Juniper Pain & Spine Center, accident 2024-06-18."
         },
         {
           "source": "query:3",
           "kind": "query",
-          "case_id": "HRF-2024-0274",
-          "cited_text": "HRF-2024-0274 — Rafael Turner — motorcycle, settled, Rivera & Partners, funding $15,000 (disbursed), surgery scheduled, Dr. Dmitri Volkov, St. Mary's Medical Center, accident 2023-07-21."
+          "case_id": "HRF-2024-0238",
+          "cited_text": "HRF-2024-0238 — William Perez — motorcycle, active, Castellan Law Office, funding $15,000 (disbursed), surgery completed, Dr. Elena Vasquez, Harborview Medical Center, accident 2024-10-14."
         },
         {
           "source": "query:3",
           "kind": "query",
-          "case_id": "HRF-2024-0275",
-          "cited_text": "HRF-2024-0275 — Tessa Lee — motorcycle, settled, Everhart Legal, funding $10,000 (disbursed), surgery not required, Dr. Steven Reeves, Valley Trauma Center, accident 2023-03-25."
+          "case_id": "HRF-2024-0257",
+          "cited_text": "HRF-2024-0257 — Lucas White — motorcycle, active, Beacon Trial Lawyers, funding $18,000 (approved), surgery completed, Dr. Grace Yamada, Valley Trauma Center, accident 2024-12-30."
         },
         {
           "source": "query:3",
           "kind": "query",
-          "case_id": "HRF-2024-0302",
-          "cited_text": "HRF-2024-0302 — Gloria Kaplan — motorcycle, settled, Garrison & Cole, funding $2,500 (disbursed), surgery scheduled, Dr. Howard Kim, Lakewood Regional Medical Center, accident 2023-08-16."
+          "case_id": "HRF-2024-0349",
+          "cited_text": "HRF-2024-0349 — Linda Singh — motorcycle, active, Garrison & Cole, funding $50,000 (disbursed), surgery not required, Dr. Chloe Lindgren, Lakewood Regional Medical Center, accident 2024-12-03."
         },
         {
-          "source": "query:4",
+          "source": "query:3",
           "kind": "query",
-          "case_id": "HRF-2024-0188",
-          "cited_text": "HRF-2024-0188 — Joseph Young — motorcycle, in litigation, Dunmore & Reyes, funding $25,000 (approved), surgery completed, Dr. Amara Nwosu, Pinnacle Spine & Joint Clinic, accident 2023-07-16."
+          "case_id": "HRF-2024-0352",
+          "cited_text": "HRF-2024-0352 — Hannah Petrov — motorcycle, active, Foxworth & Lane, funding $2,500 (disbursed), surgery completed, Dr. Hassan Rahimi, Pinnacle Spine & Joint Clinic, accident 2024-05-03."
         },
         {
-          "source": "query:4",
+          "source": "query:3",
           "kind": "query",
-          "case_id": "HRF-2024-0253",
-          "cited_text": "HRF-2024-0253 — Hector Taylor — motorcycle, in litigation, Summit Legal Services, funding $8,000 (pending), surgery completed, Dr. Priya Sharma, Northside Community Hospital, accident 2023-04-12."
-        },
-        {
-          "source": "query:4",
-          "kind": "query",
-          "case_id": "HRF-2024-0256",
-          "cited_text": "HRF-2024-0256 — Carlos Diaz — motorcycle, in litigation, Carter & Phillips LLP, funding $2,500 (pending), surgery scheduled, Dr. Jonathan Blake, Northside Community Hospital, accident 2023-07-30."
-        },
-        {
-          "source": "query:4",
-          "kind": "query",
-          "case_id": "HRF-2024-0324",
-          "cited_text": "HRF-2024-0324 — Omar Walker — motorcycle, in litigation, Beacon Trial Lawyers, funding $18,000 (approved), surgery scheduled, Dr. Benjamin Hale, St. Mary's Medical Center, accident 2023-07-08."
-        },
-        {
-          "source": "query:4",
-          "kind": "query",
-          "case_id": "HRF-2024-0365",
-          "cited_text": "HRF-2024-0365 — Barbara Moore — motorcycle, in litigation, Everhart Legal, funding $18,000 (pending), surgery completed, Dr. Julian Prescott, Riverside General Hospital, accident 2023-11-19."
+          "case_id": "HRF-2024-0364",
+          "cited_text": "HRF-2024-0364 — Frank Russell — motorcycle, active, Blackwell Law Firm, funding $45,000 (approved), surgery not required, Dr. Felix Marchetti, Cedar Ridge Hospital, accident 2024-06-05."
         }
       ],
       "retrieved_cases": [
@@ -2526,7 +2561,7 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Filter all cases by accident type motorcycle to list them.",
+            "reason": "Filter cases by accident type motorcycle to list them all.",
             "input": {
               "filters": {
                 "accident_type": [
@@ -2544,88 +2579,61 @@
             "records_unit": "case records",
             "matched": 28,
             "aggregate_value": null,
-            "ms": 6,
+            "ms": 3,
             "ok": true
           },
           {
             "tool": "query_cases",
-            "reason": "Get the motorcycle cases that are active.",
+            "reason": "Get motorcycle cases with accidents in 2023 so the full list is covered.",
             "input": {
               "filters": {
                 "accident_type": [
                   "motorcycle"
                 ],
-                "case_status": [
-                  "active"
-                ]
+                "accident_date_from": "2023-01-01",
+                "accident_date_to": "2023-12-31"
               },
               "aggregate": "list"
             },
             "filters": [
               "accident_type = motorcycle",
-              "case_status = active"
+              "accident on/after 2023-01-01",
+              "accident on/before 2023-12-31"
             ],
             "group_by": null,
             "aggregate": "list",
             "records_checked": 300,
             "records_unit": "case records",
-            "matched": 12,
+            "matched": 15,
             "aggregate_value": null,
-            "ms": 6,
+            "ms": 3,
             "ok": true
           },
           {
             "tool": "query_cases",
-            "reason": "Get the motorcycle cases that are settled.",
+            "reason": "Get motorcycle cases with accidents in 2024 so the full list is covered.",
             "input": {
               "filters": {
                 "accident_type": [
                   "motorcycle"
                 ],
-                "case_status": [
-                  "settled"
-                ]
+                "accident_date_from": "2024-01-01",
+                "accident_date_to": "2024-12-31"
               },
               "aggregate": "list"
             },
             "filters": [
               "accident_type = motorcycle",
-              "case_status = settled"
+              "accident on/after 2024-01-01",
+              "accident on/before 2024-12-31"
             ],
             "group_by": null,
             "aggregate": "list",
             "records_checked": 300,
             "records_unit": "case records",
-            "matched": 11,
+            "matched": 13,
             "aggregate_value": null,
-            "ms": 5,
-            "ok": true
-          },
-          {
-            "tool": "query_cases",
-            "reason": "Get the motorcycle cases that are in litigation.",
-            "input": {
-              "filters": {
-                "accident_type": [
-                  "motorcycle"
-                ],
-                "case_status": [
-                  "in litigation"
-                ]
-              },
-              "aggregate": "list"
-            },
-            "filters": [
-              "accident_type = motorcycle",
-              "case_status = in litigation"
-            ],
-            "group_by": null,
-            "aggregate": "list",
-            "records_checked": 300,
-            "records_unit": "case records",
-            "matched": 5,
-            "aggregate_value": null,
-            "ms": 5,
+            "ms": 3,
             "ok": true
           }
         ],
@@ -2633,7 +2641,7 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 968,
+            "ms": 928,
             "input_tokens": 88,
             "output_tokens": 129,
             "cache_read_tokens": 5422
@@ -2641,17 +2649,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 2289,
+            "ms": 2365,
             "input_tokens": 1474,
-            "output_tokens": 512,
+            "output_tokens": 511,
             "cache_read_tokens": 6219
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 7463,
-            "input_tokens": 5582,
-            "output_tokens": 2362,
+            "ms": 6216,
+            "input_tokens": 5469,
+            "output_tokens": 1687,
             "cache_read_tokens": 6219
           }
         ],
@@ -2659,24 +2667,23 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 10736,
-        "cost_usd": 0.00239
+        "total_ms": 9517,
+        "cost_usd": 0.00205
       },
       "model_calls": 3,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 7144,
-          "output_tokens": 3003,
+          "input_tokens": 7031,
+          "output_tokens": 2327,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 17860
         }
       },
-      "raw_answer": "The case files hold 28 motorcycle accident cases: 12 active, 11 settled and 5 in litigation.\n\n**Active (12)**\n- HRF-2024-0108, Steven Donovan HRF-2024-0108 — Steven Donovan — motorcycle, active, Summit Legal Services\n- HRF-2024-0154, Victor Foster HRF-2024-0154 — Victor Foster — motorcycle, active, Morgan Legal Group\n- HRF-2024-0160, Samuel Sullivan HRF-2024-0160 — Samuel Sullivan — motorcycle, active, Foxworth & Lane\n- HRF-2024-0179, Angela Rodriguez HRF-2024-0179 — Angela Rodriguez — motorcycle, active, Henderson & Associates\n- HRF-2024-0202, Jennifer Novak HRF-2024-0202 — Jennifer Novak — motorcycle, active, Foxworth & Lane\n- HRF-2024-0213, Gloria Turner HRF-2024-0213 — Gloria Turner — motorcycle, active, Granite State Injury Group\n- HRF-2024-0238, William Perez HRF-2024-0238 — William Perez — motorcycle, active, Castellan Law Office\n- HRF-2024-0257, Lucas White HRF-2024-0257 — Lucas White — motorcycle, active, Beacon Trial Lawyers\n- HRF-2024-0323, Nadia Lee HRF-2024-0323 — Nadia Lee — motorcycle, active, Hollis & Trent LLP\n- HRF-2024-0349, Linda Singh HRF-2024-0349 — Linda Singh — motorcycle, active, Garrison & Cole\n- HRF-2024-0352, Hannah Petrov HRF-2024-0352 — Hannah Petrov — motorcycle, active, Foxworth & Lane\n- HRF-2024-0364, Frank Russell HRF-2024-0364 — Frank Russell — motorcycle, active, Blackwell Law Firm\n\n**Settled (11)**\n- HRF-2024-0080, Kevin Brown HRF-2024-0080 — Kevin Brown — motorcycle, settled, Blackwell Law Firm\n- HRF-2024-0088, Dorothy Lewis HRF-2024-0088 — Dorothy Lewis — motorcycle, settled, Rivera & Partners\n- HRF-2024-0089, Sarah Thompson HRF-2024-0089 — Sarah Thompson — motorcycle, settled, Carter & Phillips LLP\n- HRF-2024-0130, Tessa King HRF-2024-0130 — Tessa King — motorcycle, settled, Castellan Law Office\n- HRF-2024-0140, Richard Mitchell HRF-2024-0140 — Richard Mitchell — motorcycle, settled, Foxworth & Lane\n- HRF-2024-0150, Margaret Ito HRF-2024-0150 — Margaret Ito — motorcycle, settled, Everhart Legal\n- HRF-2024-0161, Lucas Khan HRF-2024-0161 — Lucas Khan — motorcycle, settled, Aldridge & Finch\n- HRF-2024-0229, Hannah Ramirez HRF-2024-0229 — Hannah Ramirez — motorcycle, settled, Hollis & Trent LLP\n- HRF-2024-0274, Rafael Turner HRF-2024-0274 — Rafael Turner — motorcycle, settled, Rivera & Partners\n- HRF-2024-0275, Tessa Lee HRF-2024-0275 — Tessa Lee — motorcycle, settled, Everhart Legal\n- HRF-2024-0302, Gloria Kaplan HRF-2024-0302 — Gloria Kaplan — motorcycle, settled, Garrison & Cole\n\n**In litigation (5)**\n- HRF-2024-0188, Joseph Young HRF-2024-0188 — Joseph Young — motorcycle, in litigation, Dunmore & Reyes\n- HRF-2024-0253, Hector Taylor HRF-2024-0253 — Hector Taylor — motorcycle, in litigation, Summit Legal Services\n- HRF-2024-0256, Carlos Diaz HRF-2024-0256 — Carlos Diaz — motorcycle, in litigation, Carter & Phillips LLP\n- HRF-2024-0324, Omar Walker HRF-2024-0324 — Omar Walker — motorcycle, in litigation, Beacon Trial Lawyers\n- HRF-2024-0365, Barbara Moore HRF-2024-0365 — Barbara Moore — motorcycle, in litigation, Everhart Legal",
-      "ms": 10736,
-      "cost_usd": 0.00239,
-      "judge_cost_usd": 0.00033
+      "ms": 9517,
+      "cost_usd": 0.00205,
+      "judge_cost_usd": 0.00028
     },
     {
       "id": "f06",
@@ -2686,7 +2693,7 @@
         "Which cases have funding pending?"
       ],
       "answers": [
-        "There are 79 cases with funding pending. The first 10 are below, and the full list is under Sources:\n\n- HRF-2024-0015, James Johnson: $15,000 pending\n- HRF-2024-0075, Margaret Scott: $20,000 pending\n- HRF-2024-0076, Barbara King: $75,000 pending\n- HRF-2024-0080, Kevin Brown: $35,000 pending\n- HRF-2024-0084, Margaret Wilson: $15,000 pending\n- HRF-2024-0087, Kevin Anderson: $15,000 pending\n- HRF-2024-0088, Dorothy Lewis: $5,000 pending\n- HRF-2024-0089, Sarah Thompson: $7,500 pending\n- HRF-2024-0109, Samuel Mitchell: $18,000 pending\n- HRF-2024-0110, William Murphy: $45,000 pending"
+        "There are 79 cases with funding pending. Showing the first 10 of 79 matching cases. The first 10 are:\n\n- HRF-2024-0015, James Johnson: funding $15,000 (pending)\n- HRF-2024-0075, Margaret Scott: funding $20,000 (pending)\n- HRF-2024-0076, Barbara King: funding $75,000 (pending)\n- HRF-2024-0080, Kevin Brown: funding $35,000 (pending)\n- HRF-2024-0084, Margaret Wilson: funding $15,000 (pending)\n- HRF-2024-0087, Kevin Anderson: funding $15,000 (pending)\n- HRF-2024-0088, Dorothy Lewis: funding $5,000 (pending)\n- HRF-2024-0089, Sarah Thompson: funding $7,500 (pending)\n- HRF-2024-0109, Samuel Mitchell: funding $18,000 (pending)\n- HRF-2024-0110, William Murphy: funding $45,000 (pending)\n\nThe full list of all 79 is under Sources."
       ],
       "answer": {
         "pass": true,
@@ -2717,7 +2724,7 @@
       },
       "citations_grade": {
         "scored": true,
-        "count": 11,
+        "count": 12,
         "bound": 10,
         "on_target": 10,
         "off_target": [],
@@ -2731,6 +2738,12 @@
           "kind": "query",
           "case_id": null,
           "cited_text": "Filters: funding_status = pending. Checked 300 case records; 79 matched."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": null,
+          "cited_text": "Showing the first 10 of 79 matching cases."
         },
         {
           "source": "query:1",
@@ -2896,7 +2909,7 @@
             "records_unit": "case records",
             "matched": 79,
             "aggregate_value": null,
-            "ms": 18,
+            "ms": 9,
             "ok": true
           }
         ],
@@ -2904,7 +2917,7 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 906,
+            "ms": 940,
             "input_tokens": 86,
             "output_tokens": 122,
             "cache_read_tokens": 5422
@@ -2912,9 +2925,9 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 2699,
+            "ms": 2686,
             "input_tokens": 1448,
-            "output_tokens": 684,
+            "output_tokens": 670,
             "cache_read_tokens": 6219
           }
         ],
@@ -2922,24 +2935,24 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 3625,
+        "total_ms": 3636,
         "cost_usd": 0.00067
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
           "input_tokens": 1534,
-          "output_tokens": 806,
+          "output_tokens": 792,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "raw_answer": "There are 79 cases with funding pending. Checked 300 case records; 79 matched. The first 10 are below, and the full list is under Sources:\n\n- HRF-2024-0015, James Johnson: $15,000 pending\n- HRF-2024-0075, Margaret Scott: $20,000 pending\n- HRF-2024-0076, Barbara King: $75,000 pending\n- HRF-2024-0080, Kevin Brown: $35,000 pending\n- HRF-2024-0084, Margaret Wilson: $15,000 pending\n- HRF-2024-0087, Kevin Anderson: $15,000 pending\n- HRF-2024-0088, Dorothy Lewis: $5,000 pending\n- HRF-2024-0089, Sarah Thompson: $7,500 pending\n- HRF-2024-0109, Samuel Mitchell: $18,000 pending\n- HRF-2024-0110, William Murphy: $45,000 pending",
-      "ms": 3625,
+      "raw_answer": "There are 79 cases with funding pending. Checked 300 case records; 79 matched. Showing the first 10 of 79 matching cases. The first 10 are:\n\n- HRF-2024-0015, James Johnson: funding $15,000 (pending)\n- HRF-2024-0075, Margaret Scott: funding $20,000 (pending)\n- HRF-2024-0076, Barbara King: funding $75,000 (pending)\n- HRF-2024-0080, Kevin Brown: funding $35,000 (pending)\n- HRF-2024-0084, Margaret Wilson: funding $15,000 (pending)\n- HRF-2024-0087, Kevin Anderson: funding $15,000 (pending)\n- HRF-2024-0088, Dorothy Lewis: funding $5,000 (pending)\n- HRF-2024-0089, Sarah Thompson: funding $7,500 (pending)\n- HRF-2024-0109, Samuel Mitchell: funding $18,000 (pending)\n- HRF-2024-0110, William Murphy: funding $45,000 (pending)\n\nThe full list of all 79 is under Sources.",
+      "ms": 3636,
       "cost_usd": 0.00067,
-      "judge_cost_usd": 0.00016
+      "judge_cost_usd": 0.00017
     },
     {
       "id": "f07",
@@ -2949,7 +2962,7 @@
         "Which active cases are with Morgan Legal Group?"
       ],
       "answers": [
-        "Morgan Legal Group has 15 active cases in the files:\n\n- HRF-2024-0015 — James Johnson — workplace injury, active, Morgan Legal Group\n- HRF-2024-0075 — Margaret Scott — truck accident, active, Morgan Legal Group\n- HRF-2024-0119 — Jamal Farrell — dog bite, active, Morgan Legal Group\n- HRF-2024-0121 — Michael Kelly — truck accident, active, Morgan Legal Group\n- HRF-2024-0134 — Renee Robinson — truck accident, active, Morgan Legal Group\n- HRF-2024-0147 — Nadia Torres — slip and fall, active, Morgan Legal Group\n- HRF-2024-0154 — Victor Foster — motorcycle, active, Morgan Legal Group\n- HRF-2024-0216 — Betty Park — medical malpractice, active, Morgan Legal Group\n- HRF-2024-0268 — Camille Flores — dog bite, active, Morgan Legal Group\n- HRF-2024-0281 — Kenji Stewart — slip and fall, active, Morgan Legal Group\n- HRF-2024-0282 — Jamal Anderson — dog bite, active, Morgan Legal Group\n- HRF-2024-0283 — Barbara Quinn — workplace injury, active, Morgan Legal Group\n- HRF-2024-0289 — Susan Garcia — dog bite, active, Morgan Legal Group\n- HRF-2024-0310 — Irene Ibrahim — premises liability, active, Morgan Legal Group\n- HRF-2024-0358 — William Gallagher — dog bite, active, Morgan Legal Group"
+        "There are 15 active cases with Morgan Legal Group. They are:\n\n- HRF-2024-0015 (James Johnson): workplace injury, active, Morgan Legal Group, funding $15,000 (pending)\n- HRF-2024-0075 (Margaret Scott): truck accident, active, Morgan Legal Group, funding $20,000 (pending)\n- HRF-2024-0119 (Jamal Farrell): dog bite, active, Morgan Legal Group, funding $12,500 (approved)\n- HRF-2024-0121 (Michael Kelly): truck accident, active, Morgan Legal Group, funding $18,000 (pending)\n- HRF-2024-0134 (Renee Robinson): truck accident, active, Morgan Legal Group, funding $18,000 (disbursed)\n- HRF-2024-0147 (Nadia Torres): slip and fall, active, Morgan Legal Group, funding $20,000 (disbursed)\n- HRF-2024-0154 (Victor Foster): motorcycle, active, Morgan Legal Group, funding $12,500 (pending)\n- HRF-2024-0216 (Betty Park): medical malpractice, active, Morgan Legal Group, funding $75,000 (pending)\n- HRF-2024-0268 (Camille Flores): dog bite, active, Morgan Legal Group, funding $12,500 (pending)\n- HRF-2024-0281 (Kenji Stewart): slip and fall, active, Morgan Legal Group, funding $18,000 (disbursed)\n- HRF-2024-0282 (Jamal Anderson): dog bite, active, Morgan Legal Group, funding $3,500 (pending)\n- HRF-2024-0283 (Barbara Quinn): workplace injury, active, Morgan Legal Group, funding $30,000 (disbursed)\n- HRF-2024-0289 (Susan Garcia): dog bite, active, Morgan Legal Group, funding $15,000 (pending)\n- HRF-2024-0310 (Irene Ibrahim): premises liability, active, Morgan Legal Group, funding $12,500 (approved)\n- HRF-2024-0358 (William Gallagher): dog bite, active, Morgan Legal Group, funding $18,000 (disbursed)"
       ],
       "answer": {
         "pass": true,
@@ -2985,7 +2998,7 @@
       },
       "citations_grade": {
         "scored": true,
-        "count": 15,
+        "count": 16,
         "bound": 15,
         "on_target": 15,
         "off_target": [],
@@ -2994,6 +3007,12 @@
         "unsupported": []
       },
       "citations": [
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": null,
+          "cited_text": "Filters: law_firm = Morgan Legal Group; case_status = active. Checked 300 case records; 15 matched."
+        },
         {
           "source": "query:1",
           "kind": "query",
@@ -3106,7 +3125,7 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "List active cases handled by Morgan Legal Group.",
+            "reason": "Filter for active cases handled by Morgan Legal Group.",
             "input": {
               "filters": {
                 "case_status": [
@@ -3128,7 +3147,7 @@
             "records_unit": "case records",
             "matched": 15,
             "aggregate_value": null,
-            "ms": 6,
+            "ms": 1,
             "ok": true
           }
         ],
@@ -3136,17 +3155,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 942,
+            "ms": 988,
             "input_tokens": 93,
-            "output_tokens": 141,
+            "output_tokens": 144,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 3355,
-            "input_tokens": 1974,
-            "output_tokens": 979,
+            "ms": 3636,
+            "input_tokens": 1977,
+            "output_tokens": 1094,
             "cache_read_tokens": 6219
           }
         ],
@@ -3154,23 +3173,24 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 4303,
-        "cost_usd": 0.00088
+        "total_ms": 4626,
+        "cost_usd": 0.00094
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 2067,
-          "output_tokens": 1120,
+          "input_tokens": 2070,
+          "output_tokens": 1238,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "ms": 4303,
-      "cost_usd": 0.00088,
-      "judge_cost_usd": 0.00021
+      "raw_answer": "There are 15 active cases with Morgan Legal Group. Checked 300 case records; 15 matched. They are:\n\n- HRF-2024-0015 (James Johnson): workplace injury, active, Morgan Legal Group, funding $15,000 (pending)\n- HRF-2024-0075 (Margaret Scott): truck accident, active, Morgan Legal Group, funding $20,000 (pending)\n- HRF-2024-0119 (Jamal Farrell): dog bite, active, Morgan Legal Group, funding $12,500 (approved)\n- HRF-2024-0121 (Michael Kelly): truck accident, active, Morgan Legal Group, funding $18,000 (pending)\n- HRF-2024-0134 (Renee Robinson): truck accident, active, Morgan Legal Group, funding $18,000 (disbursed)\n- HRF-2024-0147 (Nadia Torres): slip and fall, active, Morgan Legal Group, funding $20,000 (disbursed)\n- HRF-2024-0154 (Victor Foster): motorcycle, active, Morgan Legal Group, funding $12,500 (pending)\n- HRF-2024-0216 (Betty Park): medical malpractice, active, Morgan Legal Group, funding $75,000 (pending)\n- HRF-2024-0268 (Camille Flores): dog bite, active, Morgan Legal Group, funding $12,500 (pending)\n- HRF-2024-0281 (Kenji Stewart): slip and fall, active, Morgan Legal Group, funding $18,000 (disbursed)\n- HRF-2024-0282 (Jamal Anderson): dog bite, active, Morgan Legal Group, funding $3,500 (pending)\n- HRF-2024-0283 (Barbara Quinn): workplace injury, active, Morgan Legal Group, funding $30,000 (disbursed)\n- HRF-2024-0289 (Susan Garcia): dog bite, active, Morgan Legal Group, funding $15,000 (pending)\n- HRF-2024-0310 (Irene Ibrahim): premises liability, active, Morgan Legal Group, funding $12,500 (approved)\n- HRF-2024-0358 (William Gallagher): dog bite, active, Morgan Legal Group, funding $18,000 (disbursed)",
+      "ms": 4626,
+      "cost_usd": 0.00094,
+      "judge_cost_usd": 0.00023
     },
     {
       "id": "f08",
@@ -3180,7 +3200,7 @@
         "Which cases had their accident in 2024?"
       ],
       "answers": [
-        "The case files show 142 cases with an accident in 2024. The first 10 are below. The full list is under Sources.\n\n- HRF-2024-0015, James Johnson: workplace injury, accident on 28 May 2024 — workplace injury, active, Morgan Legal Group, funding $15,000 (pending), surgery scheduled, Dr. Priya Sharma, Metro Orthopedic Institute, accident 2024-05-28.\n- HRF-2024-0019, Robert Williams: truck accident, 17 July 2024 — truck accident, in litigation, Rivera & Partners, funding $50,000 (disbursed), surgery completed, Dr. Marcus Webb, Valley Trauma Center, accident 2024-07-17.\n- HRF-2024-0050, Susan Brown: car accident, 13 April 2024 — car accident, active, Blackwell Law Firm, funding $15,000 (approved), surgery completed, Dr. Natalie Cross, Valley Trauma Center, accident 2024-04-13.\n- HRF-2024-0052, Sandra Scott: car accident, 28 November 2024 — car accident, active, Garrison & Cole, funding $5,000 (approved), surgery completed, Dr. Catherine Okafor, Riverside General Hospital, accident 2024-11-28.\n- HRF-2024-0053, Michael Nguyen: car accident, 2 August 2024 — car accident, active, Garrison & Cole, funding $75,000 (disbursed), surgery completed, Dr. Natalie Cross, Northside Community Hospital, accident 2024-08-02.\n- HRF-2024-0071, Ashley Robinson: dog bite, 1 November 2024 — dog bite, in litigation, Whitfield Injury Law, funding $5,000 (approved), surgery scheduled, Dr. Catherine Okafor, Valley Trauma Center, accident 2024-11-01.\n- HRF-2024-0072, Daniel Martin: pedestrian, 20 July 2024 — pedestrian, active, Whitfield Injury Law, funding $75,000 (approved), surgery not required, Dr. Steven Reeves, St. Mary's Medical Center, accident 2024-07-20.\n- HRF-2024-0075, Margaret Scott: truck accident, 1 August 2024 — truck accident, active, Morgan Legal Group, funding $20,000 (pending), surgery scheduled, Dr. Howard Kim, St. Mary's Medical Center, accident 2024-08-01.\n- HRF-2024-0080, Kevin Brown: motorcycle, 7 April 2024 — motorcycle, settled, Blackwell Law Firm, funding $35,000 (pending), surgery not required, Dr. Priya Sharma, Suncoast Rehabilitation Center, accident 2024-04-07.\n- HRF-2024-0081, Mark Jones: dog bite, 18 January 2024 — dog bite, in litigation, Blackwell Law Firm, funding $10,000 (approved), surgery scheduled, Dr. Jonathan Blake, St. Mary's Medical Center, accident 2024-01-18."
+        "The case files hold 142 cases with a 2024 accident date. Showing the first 10 of 142 matching cases. The first ten are:\n\n- HRF-2024-0015, James Johnson, accident on 2024-05-28 (workplace injury, active, Morgan Legal Group)\n- HRF-2024-0019, Robert Williams, accident on 2024-07-17 (truck accident, in litigation, Rivera & Partners)\n- HRF-2024-0050, Susan Brown, accident on 2024-04-13 (car accident, active, Blackwell Law Firm)\n- HRF-2024-0052, Sandra Scott, accident on 2024-11-28 (car accident, active, Garrison & Cole)\n- HRF-2024-0053, Michael Nguyen, accident on 2024-08-02 (car accident, active, Garrison & Cole)\n- HRF-2024-0071, Ashley Robinson, accident on 2024-11-01 (dog bite, in litigation, Whitfield Injury Law)\n- HRF-2024-0072, Daniel Martin, accident on 2024-07-20 (pedestrian, active, Whitfield Injury Law)\n- HRF-2024-0075, Margaret Scott, accident on 2024-08-01 (truck accident, active, Morgan Legal Group)\n- HRF-2024-0080, Kevin Brown, accident on 2024-04-07 (motorcycle, settled, Blackwell Law Firm)\n- HRF-2024-0081, Mark Jones, accident on 2024-01-18 (dog bite, in litigation, Blackwell Law Firm)\n\nThese are only the first 10 of the 142; the full list is under Sources."
       ],
       "answer": {
         "pass": true,
@@ -3224,7 +3244,7 @@
           "source": "query:1",
           "kind": "query",
           "case_id": null,
-          "cited_text": "Filters: accident on/after 2024-01-01; accident on/before 2024-12-31. Checked 300 case records; 142 matched."
+          "cited_text": "Showing the first 10 of 142 matching cases."
         },
         {
           "source": "query:1",
@@ -3435,7 +3455,7 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Filter cases by accident date within calendar year 2024 to list them.",
+            "reason": "List all cases with an accident date in 2024.",
             "input": {
               "filters": {
                 "accident_date_from": "2024-01-01",
@@ -3453,7 +3473,7 @@
             "records_unit": "case records",
             "matched": 142,
             "aggregate_value": null,
-            "ms": 38,
+            "ms": 12,
             "ok": true
           }
         ],
@@ -3461,17 +3481,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1551,
+            "ms": 956,
             "input_tokens": 89,
-            "output_tokens": 258,
+            "output_tokens": 142,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 5329,
-            "input_tokens": 1608,
-            "output_tokens": 1597,
+            "ms": 3369,
+            "input_tokens": 1491,
+            "output_tokens": 894,
             "cache_read_tokens": 6219
           }
         ],
@@ -3479,24 +3499,23 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 6920,
-        "cost_usd": 0.00121
+        "total_ms": 4337,
+        "cost_usd": 0.00079
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1697,
-          "output_tokens": 1855,
+          "input_tokens": 1580,
+          "output_tokens": 1036,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "raw_answer": "The case files show 142 cases with an accident in 2024 Checked 300 case records; 142 matched. The first 10 are below. The full list is under Sources.\n\n- HRF-2024-0015, James Johnson: workplace injury, accident on 28 May 2024 HRF-2024-0015 — James Johnson — workplace injury, active, Morgan Legal Group, funding $15,000 (pending), surgery scheduled, Dr. Priya Sharma, Metro Orthopedic Institute, accident 2024-05-28.\n- HRF-2024-0019, Robert Williams: truck accident, 17 July 2024 HRF-2024-0019 — Robert Williams — truck accident, in litigation, Rivera & Partners, funding $50,000 (disbursed), surgery completed, Dr. Marcus Webb, Valley Trauma Center, accident 2024-07-17.\n- HRF-2024-0050, Susan Brown: car accident, 13 April 2024 HRF-2024-0050 — Susan Brown — car accident, active, Blackwell Law Firm, funding $15,000 (approved), surgery completed, Dr. Natalie Cross, Valley Trauma Center, accident 2024-04-13.\n- HRF-2024-0052, Sandra Scott: car accident, 28 November 2024 HRF-2024-0052 — Sandra Scott — car accident, active, Garrison & Cole, funding $5,000 (approved), surgery completed, Dr. Catherine Okafor, Riverside General Hospital, accident 2024-11-28.\n- HRF-2024-0053, Michael Nguyen: car accident, 2 August 2024 HRF-2024-0053 — Michael Nguyen — car accident, active, Garrison & Cole, funding $75,000 (disbursed), surgery completed, Dr. Natalie Cross, Northside Community Hospital, accident 2024-08-02.\n- HRF-2024-0071, Ashley Robinson: dog bite, 1 November 2024 HRF-2024-0071 — Ashley Robinson — dog bite, in litigation, Whitfield Injury Law, funding $5,000 (approved), surgery scheduled, Dr. Catherine Okafor, Valley Trauma Center, accident 2024-11-01.\n- HRF-2024-0072, Daniel Martin: pedestrian, 20 July 2024 HRF-2024-0072 — Daniel Martin — pedestrian, active, Whitfield Injury Law, funding $75,000 (approved), surgery not required, Dr. Steven Reeves, St. Mary's Medical Center, accident 2024-07-20.\n- HRF-2024-0075, Margaret Scott: truck accident, 1 August 2024 HRF-2024-0075 — Margaret Scott — truck accident, active, Morgan Legal Group, funding $20,000 (pending), surgery scheduled, Dr. Howard Kim, St. Mary's Medical Center, accident 2024-08-01.\n- HRF-2024-0080, Kevin Brown: motorcycle, 7 April 2024 HRF-2024-0080 — Kevin Brown — motorcycle, settled, Blackwell Law Firm, funding $35,000 (pending), surgery not required, Dr. Priya Sharma, Suncoast Rehabilitation Center, accident 2024-04-07.\n- HRF-2024-0081, Mark Jones: dog bite, 18 January 2024 HRF-2024-0081 — Mark Jones — dog bite, in litigation, Blackwell Law Firm, funding $10,000 (approved), surgery scheduled, Dr. Jonathan Blake, St. Mary's Medical Center, accident 2024-01-18.",
-      "ms": 6920,
-      "cost_usd": 0.00121,
-      "judge_cost_usd": 0.00024
+      "ms": 4337,
+      "cost_usd": 0.00079,
+      "judge_cost_usd": 0.00019
     },
     {
       "id": "f09",
@@ -3506,7 +3525,7 @@
         "How many cases are settled?"
       ],
       "answers": [
-        "There are 71 settled cases out of 300 case records."
+        "There are 71 settled cases."
       ],
       "answer": {
         "pass": true,
@@ -3637,7 +3656,7 @@
             "records_unit": "case records",
             "matched": 71,
             "aggregate_value": 71,
-            "ms": 17,
+            "ms": 6,
             "ok": true
           }
         ],
@@ -3645,7 +3664,7 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 848,
+            "ms": 804,
             "input_tokens": 84,
             "output_tokens": 118,
             "cache_read_tokens": 5422
@@ -3653,9 +3672,9 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 901,
+            "ms": 724,
             "input_tokens": 1487,
-            "output_tokens": 48,
+            "output_tokens": 42,
             "cache_read_tokens": 6219
           }
         ],
@@ -3663,23 +3682,23 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 1766,
-        "cost_usd": 0.00036
+        "total_ms": 1534,
+        "cost_usd": 0.00035
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
           "input_tokens": 1571,
-          "output_tokens": 166,
+          "output_tokens": 160,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "raw_answer": "There are 71 settled cases out of 300 case records Count of matching cases: 71.",
-      "ms": 1766,
-      "cost_usd": 0.00036,
+      "raw_answer": "There are 71 settled cases. Count of matching cases: 71.",
+      "ms": 1534,
+      "cost_usd": 0.00035,
       "judge_cost_usd": 0.00008
     },
     {
@@ -3769,7 +3788,7 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Count cases whose accident type is slip and fall.",
+            "reason": "Count cases with accident type slip and fall.",
             "input": {
               "filters": {
                 "accident_type": [
@@ -3787,7 +3806,7 @@
             "records_unit": "case records",
             "matched": 37,
             "aggregate_value": 37,
-            "ms": 13,
+            "ms": 4,
             "ok": true
           }
         ],
@@ -3795,16 +3814,16 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 854,
+            "ms": 883,
             "input_tokens": 88,
-            "output_tokens": 126,
+            "output_tokens": 124,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 723,
-            "input_tokens": 1497,
+            "ms": 706,
+            "input_tokens": 1495,
             "output_tokens": 47,
             "cache_read_tokens": 6219
           }
@@ -3813,22 +3832,22 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 1590,
+        "total_ms": 1593,
         "cost_usd": 0.00036
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1585,
-          "output_tokens": 173,
+          "input_tokens": 1583,
+          "output_tokens": 171,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
       "raw_answer": "There are 37 slip and fall cases in the files Count of matching cases: 37.",
-      "ms": 1590,
+      "ms": 1593,
       "cost_usd": 0.00036,
       "judge_cost_usd": 0.00008
     },
@@ -3840,7 +3859,7 @@
         "What's the total funding across active car accident cases?"
       ],
       "answers": [
-        "The active car accident cases total $516,500 in funding across the 23 matching cases."
+        "The total funding across active car accident cases is $516,500. That covers 23 matching cases. The sum is Total funding (sum of funding amounts) across the 23 matching cases: $516,500."
       ],
       "answer": {
         "pass": true,
@@ -3860,7 +3879,7 @@
       },
       "citations_grade": {
         "scored": true,
-        "count": 1,
+        "count": 2,
         "bound": 0,
         "on_target": 0,
         "off_target": [],
@@ -3869,6 +3888,12 @@
         "unsupported": []
       },
       "citations": [
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": null,
+          "cited_text": "Filters: accident_type = car accident; case_status = active. Checked 300 case records; 23 matched."
+        },
         {
           "source": "query:1",
           "kind": "query",
@@ -3905,14 +3930,14 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Total funding for cases that are active and of accident type car accident.",
+            "reason": "Total funding for active car accident cases requires a filtered complete sum.",
             "input": {
               "filters": {
-                "case_status": [
-                  "active"
-                ],
                 "accident_type": [
                   "car accident"
+                ],
+                "case_status": [
+                  "active"
                 ]
               },
               "aggregate": "sum",
@@ -3928,7 +3953,7 @@
             "records_unit": "case records",
             "matched": 23,
             "aggregate_value": 516500,
-            "ms": 9,
+            "ms": 2,
             "ok": true
           }
         ],
@@ -3936,17 +3961,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1181,
+            "ms": 1085,
             "input_tokens": 90,
-            "output_tokens": 164,
+            "output_tokens": 167,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 1215,
-            "input_tokens": 2836,
-            "output_tokens": 110,
+            "ms": 1071,
+            "input_tokens": 2839,
+            "output_tokens": 134,
             "cache_read_tokens": 6219
           }
         ],
@@ -3954,23 +3979,24 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 2405,
-        "cost_usd": 0.00055
+        "total_ms": 2158,
+        "cost_usd": 0.00056
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 2926,
-          "output_tokens": 274,
+          "input_tokens": 2929,
+          "output_tokens": 301,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "ms": 2405,
-      "cost_usd": 0.00055,
-      "judge_cost_usd": 0.00008
+      "raw_answer": "The total funding across active car accident cases is $516,500. That covers 23 matching cases Filters: accident_type = car accident; case_status = active. Checked 300 case records; 23 matched. The sum is Total funding (sum of funding amounts) across the 23 matching cases: $516,500.",
+      "ms": 2158,
+      "cost_usd": 0.00056,
+      "judge_cost_usd": 0.00009
     },
     {
       "id": "t02",
@@ -3980,7 +4006,7 @@
         "What's the total funding for Henderson & Associates cases?"
       ],
       "answers": [
-        "The total funding for Henderson & Associates is $688,000 across 23 matching cases."
+        "The total funding for Henderson & Associates is $688,000 across 23 cases."
       ],
       "answer": {
         "pass": true,
@@ -4064,7 +4090,7 @@
             "records_unit": "case records",
             "matched": 23,
             "aggregate_value": 688000,
-            "ms": 8,
+            "ms": 3,
             "ok": true
           }
         ],
@@ -4072,7 +4098,7 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1122,
+            "ms": 1010,
             "input_tokens": 94,
             "output_tokens": 159,
             "cache_read_tokens": 5422
@@ -4080,9 +4106,9 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 745,
+            "ms": 805,
             "input_tokens": 2880,
-            "output_tokens": 77,
+            "output_tokens": 76,
             "cache_read_tokens": 6219
           }
         ],
@@ -4090,22 +4116,22 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 1875,
+        "total_ms": 1819,
         "cost_usd": 0.00053
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
           "input_tokens": 2974,
-          "output_tokens": 236,
+          "output_tokens": 235,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "raw_answer": "The total funding for Henderson & Associates is $688,000 across 23 matching cases Total funding (sum of funding amounts) across the 23 matching cases: $688,000.",
-      "ms": 1875,
+      "raw_answer": "The total funding for Henderson & Associates is $688,000 across 23 cases. Total funding (sum of funding amounts) across the 23 matching cases: $688,000.",
+      "ms": 1819,
       "cost_usd": 0.00053,
       "judge_cost_usd": 0.00008
     },
@@ -4117,7 +4143,7 @@
         "How much funding has been disbursed in total?"
       ],
       "answers": [
-        "The total disbursed funding is $3,570,500 across 120 cases with disbursed status."
+        "The total disbursed funding is $3,570,500, across 120 cases with disbursed status."
       ],
       "answer": {
         "pass": true,
@@ -4279,7 +4305,7 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Total funding across cases whose funding status is disbursed.",
+            "reason": "Total funding across cases with disbursed status is needed.",
             "input": {
               "filters": {
                 "funding_status": [
@@ -4298,7 +4324,7 @@
             "records_unit": "case records",
             "matched": 120,
             "aggregate_value": 3570500,
-            "ms": 16,
+            "ms": 10,
             "ok": true
           }
         ],
@@ -4306,16 +4332,16 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 949,
+            "ms": 1151,
             "input_tokens": 89,
-            "output_tokens": 154,
+            "output_tokens": 153,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 862,
-            "input_tokens": 1554,
+            "ms": 903,
+            "input_tokens": 1553,
             "output_tokens": 81,
             "cache_read_tokens": 6219
           }
@@ -4324,22 +4350,22 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 1827,
+        "total_ms": 2065,
         "cost_usd": 0.0004
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1643,
-          "output_tokens": 235,
+          "input_tokens": 1642,
+          "output_tokens": 234,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "raw_answer": "The total disbursed funding is $3,570,500 across 120 cases with disbursed status. Total funding (sum of funding amounts) across the 120 matching cases: $3,570,500.",
-      "ms": 1827,
+      "raw_answer": "The total disbursed funding is $3,570,500, across 120 cases with disbursed status. Total funding (sum of funding amounts) across the 120 matching cases: $3,570,500.",
+      "ms": 2065,
       "cost_usd": 0.0004,
       "judge_cost_usd": 0.00008
     },
@@ -4351,7 +4377,7 @@
         "What's the average funding amount across all cases?"
       ],
       "answers": [
-        "The average funding amount across all 300 case files is $29,275."
+        "The average funding amount across all 300 cases is $29,275."
       ],
       "answer": {
         "pass": true,
@@ -4693,7 +4719,7 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "The user wants the average funding amount across all cases, which is a computed aggregate over every record.",
+            "reason": "Average funding amount across all cases is an aggregate over every record.",
             "input": {
               "filters": {},
               "aggregate": "avg",
@@ -4706,7 +4732,7 @@
             "records_unit": "case records",
             "matched": 300,
             "aggregate_value": 29275,
-            "ms": 59,
+            "ms": 50,
             "ok": true
           }
         ],
@@ -4714,16 +4740,16 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 924,
+            "ms": 1096,
             "input_tokens": 89,
-            "output_tokens": 150,
+            "output_tokens": 142,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 703,
-            "input_tokens": 1485,
+            "ms": 808,
+            "input_tokens": 1477,
             "output_tokens": 61,
             "cache_read_tokens": 6219
           }
@@ -4732,23 +4758,23 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 1686,
-        "cost_usd": 0.00038
+        "total_ms": 1954,
+        "cost_usd": 0.00037
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1574,
-          "output_tokens": 211,
+          "input_tokens": 1566,
+          "output_tokens": 203,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "raw_answer": "The average funding amount across all 300 case files is $29,275 Average funding amount across the 300 matching cases: $29,275.",
-      "ms": 1686,
-      "cost_usd": 0.00038,
+      "raw_answer": "The average funding amount across all 300 cases is $29,275 Average funding amount across the 300 matching cases: $29,275.",
+      "ms": 1954,
+      "cost_usd": 0.00037,
       "judge_cost_usd": 0.00008
     },
     {
@@ -4759,7 +4785,7 @@
         "Which case has the largest funding amount?"
       ],
       "answers": [
-        "Nine cases tie for the largest funding amount, at $100,000 each. The 1 highest by funding amount, in order. 9 cases are listed because several tie at $100,000. They are:\n\n- HRF-2024-0131, Steven Gupta, Carter & Phillips LLP (disbursed) premises liability, active, funding $100,000 (disbursed)\n- HRF-2024-0159, Lucas Garcia, Granite State Injury Group (disbursed) medical malpractice, active, funding $100,000 (disbursed)\n- HRF-2024-0166, Elaine Taylor, Rivera & Partners (approved) pedestrian, active, funding $100,000 (approved)\n- HRF-2024-0202, Jennifer Novak, Foxworth & Lane (approved) motorcycle, active, funding $100,000 (approved)\n- HRF-2024-0214, Camille Jones, Everhart Legal (disbursed) car accident, in litigation, funding $100,000 (disbursed)\n- HRF-2024-0301, Steven Baker, Beacon Trial Lawyers (disbursed) truck accident, in litigation, funding $100,000 (disbursed)\n- HRF-2024-0306, Jamal Garcia, Hollis & Trent LLP (disbursed) dog bite, active, funding $100,000 (disbursed)\n- HRF-2024-0329, Brian Walker, Dunmore & Reyes (pending) premises liability, in litigation, funding $100,000 (pending)\n- HRF-2024-0340, Nadia O'Brien, Dunmore & Reyes (approved) dog bite, in litigation, funding $100,000 (approved)"
+        "The largest funding amount is $100,000, and nine cases tie at that figure. The query found 9 cases are listed because several tie at $100,000. They are:\n\n- HRF-2024-0131, Steven Gupta: premises liability, active, Carter & Phillips LLP, funding $100,000 (disbursed)\n- HRF-2024-0159, Lucas Garcia: medical malpractice, active, Granite State Injury Group, funding $100,000 (disbursed)\n- HRF-2024-0166, Elaine Taylor: pedestrian, active, Rivera & Partners, funding $100,000 (approved)\n- HRF-2024-0202, Jennifer Novak: motorcycle, active, Foxworth & Lane, funding $100,000 (approved)\n- HRF-2024-0214, Camille Jones: car accident, in litigation, Everhart Legal, funding $100,000 (disbursed)\n- HRF-2024-0301, Steven Baker: truck accident, in litigation, Beacon Trial Lawyers, funding $100,000 (disbursed)\n- HRF-2024-0306, Jamal Garcia: dog bite, active, Hollis & Trent LLP, funding $100,000 (disbursed)\n- HRF-2024-0329, Brian Walker: premises liability, in litigation, Dunmore & Reyes, funding $100,000 (pending)\n- HRF-2024-0340, Nadia O'Brien: dog bite, in litigation, Dunmore & Reyes, funding $100,000 (approved)"
       ],
       "answer": {
         "pass": true,
@@ -5165,7 +5191,7 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Find the case with the highest funding amount by sorting all cases on funding amount.",
+            "reason": "Find the case with the highest funding amount.",
             "input": {
               "filters": {},
               "aggregate": "list",
@@ -5188,17 +5214,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1171,
+            "ms": 1097,
             "input_tokens": 88,
-            "output_tokens": 191,
+            "output_tokens": 179,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 3504,
-            "input_tokens": 1456,
-            "output_tokens": 920,
+            "ms": 2604,
+            "input_tokens": 1444,
+            "output_tokens": 706,
             "cache_read_tokens": 6219
           }
         ],
@@ -5206,22 +5232,22 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 4701,
-        "cost_usd": 0.00083
+        "total_ms": 3727,
+        "cost_usd": 0.00071
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1544,
-          "output_tokens": 1111,
+          "input_tokens": 1532,
+          "output_tokens": 885,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "ms": 4701,
-      "cost_usd": 0.00083,
+      "ms": 3727,
+      "cost_usd": 0.00071,
       "judge_cost_usd": 0.00018
     },
     {
@@ -5232,7 +5258,7 @@
         "What's the total funding for cases in litigation?"
       ],
       "answers": [
-        "The cases in litigation carry a total funding of $3,035,500 across 97 matching cases."
+        "The total funding for cases in litigation is $3,035,500 across 97 matching cases."
       ],
       "answer": {
         "pass": true,
@@ -5371,7 +5397,7 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Total funding across cases whose status is in litigation.",
+            "reason": "Total funding for cases whose status is in litigation.",
             "input": {
               "filters": {
                 "case_status": [
@@ -5390,7 +5416,7 @@
             "records_unit": "case records",
             "matched": 97,
             "aggregate_value": 3035500,
-            "ms": 15,
+            "ms": 10,
             "ok": true
           }
         ],
@@ -5398,7 +5424,7 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1003,
+            "ms": 1029,
             "input_tokens": 90,
             "output_tokens": 151,
             "cache_read_tokens": 5422
@@ -5406,9 +5432,9 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 918,
+            "ms": 925,
             "input_tokens": 1551,
-            "output_tokens": 113,
+            "output_tokens": 111,
             "cache_read_tokens": 6219
           }
         ],
@@ -5416,22 +5442,22 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 1937,
+        "total_ms": 1965,
         "cost_usd": 0.00041
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
           "input_tokens": 1641,
-          "output_tokens": 264,
+          "output_tokens": 262,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "raw_answer": "The cases in litigation carry a total funding of $3,035,500 across 97 matching cases Filters: case_status = in litigation. Checked 300 case records; 97 matched. Total funding (sum of funding amounts) across the 97 matching cases: $3,035,500.",
-      "ms": 1937,
+      "raw_answer": "The total funding for cases in litigation is $3,035,500 across 97 matching cases Filters: case_status = in litigation. Checked 300 case records; 97 matched. Total funding (sum of funding amounts) across the 97 matching cases: $3,035,500.",
+      "ms": 1965,
       "cost_usd": 0.00041,
       "judge_cost_usd": 0.00008
     },
@@ -5443,7 +5469,7 @@
         "How much funding is still pending?"
       ],
       "answers": [
-        "The case files show $1,992,500 in funding still pending. That total covers 79 matching cases out of 300 records, and the count is 79."
+        "Across the files, $1,992,500 in funding is still pending, spread over 79 cases (Filters: funding_status = pending. Checked 300 case records; 79 matched. and Total funding (sum of funding amounts) across the 79 matching cases: $1,992,500.). This counts only cases whose funding status is \"pending\", not \"approved\" or \"disbursed\" amounts."
       ],
       "answer": {
         "pass": true,
@@ -5467,11 +5493,9 @@
         "bound": 0,
         "on_target": 0,
         "off_target": [],
-        "pass": false,
-        "recall": 0,
-        "unsupported": [
-          "(number)"
-        ]
+        "pass": true,
+        "recall": 1,
+        "unsupported": []
       },
       "citations": [
         {
@@ -5481,10 +5505,10 @@
           "cited_text": "Filters: funding_status = pending. Checked 300 case records; 79 matched."
         },
         {
-          "source": "query:2",
+          "source": "query:1",
           "kind": "query",
           "case_id": null,
-          "cited_text": "Count of matching cases: 79."
+          "cited_text": "Total funding (sum of funding amounts) across the 79 matching cases: $1,992,500."
         }
       ],
       "retrieved_cases": [
@@ -5572,7 +5596,7 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Summing funding amounts for cases whose funding status is pending.",
+            "reason": "Total funding amount for cases whose funding status is pending.",
             "input": {
               "filters": {
                 "funding_status": [
@@ -5591,12 +5615,12 @@
             "records_unit": "case records",
             "matched": 79,
             "aggregate_value": 1992500,
-            "ms": 44,
+            "ms": 18,
             "ok": true
           },
           {
             "tool": "query_cases",
-            "reason": "Counting cases whose funding status is pending.",
+            "reason": "Count of cases whose funding status is pending.",
             "input": {
               "filters": {
                 "funding_status": [
@@ -5614,7 +5638,7 @@
             "records_unit": "case records",
             "matched": 79,
             "aggregate_value": 79,
-            "ms": 44,
+            "ms": 18,
             "ok": true
           }
         ],
@@ -5622,17 +5646,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1258,
+            "ms": 1308,
             "input_tokens": 85,
-            "output_tokens": 272,
+            "output_tokens": 270,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 1251,
-            "input_tokens": 2959,
-            "output_tokens": 121,
+            "ms": 1210,
+            "input_tokens": 2957,
+            "output_tokens": 161,
             "cache_read_tokens": 6219
           }
         ],
@@ -5640,22 +5664,22 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 2553,
-        "cost_usd": 0.00062
+        "total_ms": 2536,
+        "cost_usd": 0.00064
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 3044,
-          "output_tokens": 393,
+          "input_tokens": 3042,
+          "output_tokens": 431,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "ms": 2553,
-      "cost_usd": 0.00062,
+      "ms": 2536,
+      "cost_usd": 0.00064,
       "judge_cost_usd": 0.00009
     },
     {
@@ -5667,8 +5691,8 @@
         "Who performed it?"
       ],
       "answers": [
-        "Yes. Maria Martinez (HRF-2024-0042) has had surgery, and her record lists its status as completed. Her treatment notes say Dr. Raymond Chen performed the operation at St. Mary's Medical Center, and that it went well, with the client now in post-operative recovery. Maria Martinez underwent surgery performed by Dr. Raymond Chen at St. Mary's Medical Center. The surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy.",
-        "Dr. Raymond Chen performed the surgery. Maria Martinez underwent surgery performed by Dr. Raymond Chen at St. Mary's Medical Center. The structured record also lists Dr. Raymond Chen as her treating doctor (HRF-2024-0042), and surgery status: completed.\n\nMy earlier answer gave the same facts without citing the files, so please rely on this one."
+        "Yes. The Martinez client on file is Maria Martinez (HRF-2024-0042), and her surgery status is completed. Maria Martinez underwent surgery performed by Dr. Raymond Chen at St. Mary's Medical Center.",
+        "Dr. Raymond Chen performed Maria Martinez's surgery (HRF-2024-0042) at St. Mary's Medical Center. Maria Martinez underwent surgery performed by Dr. Raymond Chen at St. Mary's Medical Center. He is also her treating doctor on the record, and Dr. Raymond Chen has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline."
       ],
       "answer": {
         "pass": true,
@@ -5699,10 +5723,10 @@
           "cited_text": "Maria Martinez underwent surgery performed by Dr. Raymond Chen at St. Mary's Medical Center."
         },
         {
-          "source": "case:HRF-2024-0042",
-          "kind": "record",
+          "source": "doc:4",
+          "kind": "document",
           "case_id": "HRF-2024-0042",
-          "cited_text": "Surgery status: completed"
+          "cited_text": "Dr. Raymond Chen has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline."
         }
       ],
       "retrieved_cases": [
@@ -5712,7 +5736,7 @@
         "steps": [
           {
             "tool": "get_case",
-            "reason": "Re-checking the Martinez record and documents to answer who performed the surgery.",
+            "reason": "Re-check who performed the surgery for the Martinez client, since the record lists a treating doctor and the documents may name the surgeon.",
             "input": {
               "client_name": "Martinez"
             },
@@ -5731,17 +5755,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1360,
-            "input_tokens": 276,
-            "output_tokens": 189,
+            "ms": 1630,
+            "input_tokens": 180,
+            "output_tokens": 276,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 1538,
-            "input_tokens": 1897,
-            "output_tokens": 265,
+            "ms": 1077,
+            "input_tokens": 1888,
+            "output_tokens": 185,
             "cache_read_tokens": 6219
           }
         ],
@@ -5749,22 +5773,22 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 2,
-        "total_ms": 2899,
-        "cost_usd": 0.00056
+        "total_ms": 2708,
+        "cost_usd": 0.00055
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 3873,
-          "output_tokens": 842,
+          "input_tokens": 3769,
+          "output_tokens": 681,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 23282
         }
       },
-      "ms": 5232,
-      "cost_usd": 0.00104,
+      "ms": 4491,
+      "cost_usd": 0.00095,
       "judge_cost_usd": 0
     },
     {
@@ -5776,8 +5800,8 @@
         "What's the funding status on that case?"
       ],
       "answers": [
-        "The Johnson case is HRF-2024-0015 for James Johnson, and his treating doctor is Dr. Priya Sharma. This is the only Johnson case on file.",
-        "The Johnson case (HRF-2024-0015, James Johnson) has a funding amount of $15,000, and that funding is still pending. A funding application of $15,000 has been submitted, with the current funding status listed as pending.\n\nI also need to correct my last reply. I said this was the only Johnson case on file, but I didn't check that against the records. I can run that check if you need it."
+        "The Johnson case on file is James Johnson, case HRF-2024-0015. Treating doctor: Dr. Priya Sharma, at Metro Orthopedic Institute.",
+        "The funding status on the Johnson case (HRF-2024-0015, James Johnson) is pending. Funding amount: $15,000. Funding status: pending. The legal memo also says A funding application of $15,000 has been submitted, with the current funding status listed as pending."
       ],
       "answer": {
         "pass": true,
@@ -5792,15 +5816,21 @@
       },
       "citations_grade": {
         "scored": true,
-        "count": 1,
-        "bound": 1,
-        "on_target": 1,
+        "count": 2,
+        "bound": 2,
+        "on_target": 2,
         "off_target": [],
         "pass": true,
         "recall": 1,
         "unsupported": []
       },
       "citations": [
+        {
+          "source": "case:HRF-2024-0015",
+          "kind": "record",
+          "case_id": "HRF-2024-0015",
+          "cited_text": "Funding amount: $15,000Funding status: pending"
+        },
         {
           "source": "doc:7",
           "kind": "document",
@@ -5815,7 +5845,7 @@
         "steps": [
           {
             "tool": "get_case",
-            "reason": "Fetching the Johnson case record to find its funding status.",
+            "reason": "Retrieve the funding status for the Johnson case HRF-2024-0015.",
             "input": {
               "case_id": "HRF-2024-0015"
             },
@@ -5834,17 +5864,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1129,
-            "input_tokens": 161,
-            "output_tokens": 151,
+            "ms": 910,
+            "input_tokens": 164,
+            "output_tokens": 104,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 2480,
-            "input_tokens": 1744,
-            "output_tokens": 385,
+            "ms": 1101,
+            "input_tokens": 1700,
+            "output_tokens": 130,
             "cache_read_tokens": 6219
           }
         ],
@@ -5852,22 +5882,22 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 2,
-        "total_ms": 3609,
-        "cost_usd": 0.00057
+        "total_ms": 2012,
+        "cost_usd": 0.00042
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 3610,
-          "output_tokens": 809,
+          "input_tokens": 3569,
+          "output_tokens": 424,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 23282
         }
       },
-      "ms": 5865,
-      "cost_usd": 0.001,
+      "ms": 3734,
+      "cost_usd": 0.0008,
       "judge_cost_usd": 0
     },
     {
@@ -5879,15 +5909,17 @@
         "What's their combined funding?"
       ],
       "answers": [
-        "Henderson & Associates has 23 cases on file:\n\n- HRF-2024-0028, David Robinson — slip and fall, settled\n- HRF-2024-0036, Sarah Nguyen — premises liability, in litigation\n- HRF-2024-0042, Maria Martinez — car accident, active\n- HRF-2024-0073, Kevin Rodriguez — premises liability, in litigation\n- HRF-2024-0078, Susan Allen — premises liability, in litigation\n- HRF-2024-0104, Angela Donovan — dog bite, in litigation\n- HRF-2024-0141, Imani Ortiz — workplace injury, active\n- HRF-2024-0167, Renee Diaz — workplace injury, active\n- HRF-2024-0168, Anthony Allen — pedestrian, settled\n- HRF-2024-0175, Linda Torres — truck accident, in litigation\n- HRF-2024-0179, Angela Rodriguez — motorcycle, active\n- HRF-2024-0180, Caleb Wright — slip and fall, active\n- HRF-2024-0189, Diego Turner — premises liability, active\n- HRF-2024-0200, Imani Rossi — dog bite, active\n- HRF-2024-0232, Andre Donovan — pedestrian, active\n- HRF-2024-0233, Emeka Thompson — premises liability, settled\n- HRF-2024-0317, Renee Farrell — car accident, active\n- HRF-2024-0330, Ashley Campbell — workplace injury, settled\n- HRF-2024-0331, Robert Tanaka — premises liability, in litigation\n- HRF-2024-0332, Ashley Mitchell — pedestrian, active\n- HRF-2024-0335, Diego Brown — truck accident, active\n- HRF-2024-0357, Steven Young — workplace injury, in litigation\n- HRF-2024-0359, Deepa Cruz — car accident, active",
-        "The 23 Henderson & Associates cases have combined funding of $688,000."
+        "Henderson & Associates has 23 cases on file:\n\n- HRF-2024-0028 — David Robinson\n- HRF-2024-0036 — Sarah Nguyen\n- HRF-2024-0042 — Maria Martinez\n- HRF-2024-0073 — Kevin Rodriguez\n- HRF-2024-0078 — Susan Allen\n- HRF-2024-0104 — Angela Donovan\n- HRF-2024-0141 — Imani Ortiz\n- HRF-2024-0167 — Renee Diaz\n- HRF-2024-0168 — Anthony Allen\n- HRF-2024-0175 — Linda Torres\n- HRF-2024-0179 — Angela Rodriguez\n- HRF-2024-0180 — Caleb Wright\n- HRF-2024-0189 — Diego Turner\n- HRF-2024-0200 — Imani Rossi\n- HRF-2024-0232 — Andre Donovan\n- HRF-2024-0233 — Emeka Thompson\n- HRF-2024-0317 — Renee Farrell\n- HRF-2024-0330 — Ashley Campbell\n- HRF-2024-0331 — Robert Tanaka\n- HRF-2024-0332 — Ashley Mitchell\n- HRF-2024-0335 — Diego Brown\n- HRF-2024-0357 — Steven Young\n- HRF-2024-0359 — Deepa Cruz",
+        "The 23 Henderson & Associates cases have a combined funding total of $688,000."
       ],
       "answer": {
         "pass": true,
         "why": "ok",
         "strict_pass": true,
         "claims": {
-          "cases": [],
+          "cases": [
+            "Henderson & Associates"
+          ],
           "context": [],
           "figure": 688000
         }
@@ -5945,7 +5977,7 @@
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Total funding across all cases handled by Henderson & Associates.",
+            "reason": "Sum funding across all cases with Henderson & Associates.",
             "input": {
               "filters": {
                 "law_firm": [
@@ -5964,7 +5996,7 @@
             "records_unit": "case records",
             "matched": 23,
             "aggregate_value": 688000,
-            "ms": 8,
+            "ms": 2,
             "ok": true
           }
         ],
@@ -5972,17 +6004,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 984,
-            "input_tokens": 756,
-            "output_tokens": 160,
+            "ms": 1104,
+            "input_tokens": 586,
+            "output_tokens": 159,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 829,
-            "input_tokens": 3543,
-            "output_tokens": 75,
+            "ms": 963,
+            "input_tokens": 3372,
+            "output_tokens": 77,
             "cache_read_tokens": 6219
           }
         ],
@@ -5990,24 +6022,24 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 2,
-        "total_ms": 1821,
-        "cost_usd": 0.00066
+        "total_ms": 2069,
+        "cost_usd": 0.00063
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 7199,
-          "output_tokens": 1625,
+          "input_tokens": 6854,
+          "output_tokens": 1420,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 23282
         }
       },
-      "raw_answer": "The 23 Henderson & Associates cases have combined funding of $688,000 Total funding (sum of funding amounts) across the 23 matching cases: $688,000.",
-      "ms": 7263,
-      "cost_usd": 0.00177,
-      "judge_cost_usd": 0.00008
+      "raw_answer": "The 23 Henderson & Associates cases have a combined funding total of $688,000 Total funding (sum of funding amounts) across the 23 matching cases: $688,000.",
+      "ms": 6788,
+      "cost_usd": 0.00163,
+      "judge_cost_usd": 0.00009
     },
     {
       "id": "u04",
@@ -6018,8 +6050,8 @@
         "Which law firm is handling it?"
       ],
       "answers": [
-        "Case HRF-2024-0019 belongs to Robert Williams. The record shows a truck accident on July 17, 2024, with a crushed femur with compartment syndrome. Treatment is with Dr. Marcus Webb at Valley Trauma Center, and surgery status: completed. The case is handled by Rivera & Partners, with Funding amount: $50,000 and Funding status: disbursed. The case status is in litigation.\n\nThe incident report says Following the incident, Robert Williams was transported to Valley Trauma Center for emergency evaluation and treatment. The treatment notes add that the surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy.",
-        "The case file lists Rivera & Partners as the law firm handling case HRF-2024-0019 for Robert Williams."
+        "Case HRF-2024-0019 belongs to Robert Williams. Accident: truck accident on July 17, 2024 (2024-07-17). The injury is crushed femur with compartment syndrome. Treatment is with Dr. Marcus Webb at Valley Trauma Center, and the surgical procedure was completed successfully, and the client is currently in the post-operative recovery phase with ongoing physical therapy.\n\nThe case is handled by Rivera & Partners. Funding is $50,000 with status disbursed, and the case status is in litigation.",
+        "Case HRF-2024-0019 (client Robert Williams) is handled by Rivera & Partners."
       ],
       "answer": {
         "pass": true,
@@ -6057,7 +6089,7 @@
         "steps": [
           {
             "tool": "get_case",
-            "reason": "Re-checking the law firm on record for this case before answering.",
+            "reason": "Confirming the law firm on record for this case.",
             "input": {
               "case_id": "HRF-2024-0019"
             },
@@ -6076,17 +6108,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1171,
-            "input_tokens": 341,
-            "output_tokens": 172,
+            "ms": 1001,
+            "input_tokens": 285,
+            "output_tokens": 138,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 1279,
-            "input_tokens": 1415,
-            "output_tokens": 73,
+            "ms": 774,
+            "input_tokens": 1325,
+            "output_tokens": 68,
             "cache_read_tokens": 6219
           }
         ],
@@ -6094,23 +6126,23 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 2,
-        "total_ms": 2451,
-        "cost_usd": 0.00041
+        "total_ms": 1776,
+        "cost_usd": 0.00038
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 2933,
-          "output_tokens": 762,
+          "input_tokens": 2787,
+          "output_tokens": 649,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 23282
         }
       },
-      "raw_answer": "The case file lists Rivera & Partners as the law firm handling case HRF-2024-0019 for Robert Williams Law firm: Rivera & Partners.",
-      "ms": 5275,
-      "cost_usd": 0.00091,
+      "raw_answer": "Case HRF-2024-0019 (client Robert Williams) is handled by Rivera & Partners. Law firm: Rivera & Partners",
+      "ms": 4331,
+      "cost_usd": 0.00084,
       "judge_cost_usd": 0
     },
     {
@@ -6122,28 +6154,18 @@
         "How many of those are car accidents?"
       ],
       "answers": [
-        "There are 97 cases currently in litigation. Showing the first 10 of 97 matching cases. The full list is under Sources. The first 10 are:\n\n- HRF-2024-0019 — Robert Williams\n- HRF-2024-0036 — Sarah Nguyen\n- HRF-2024-0069 — Robert Jackson\n- HRF-2024-0071 — Ashley Robinson\n- HRF-2024-0073 — Kevin Rodriguez\n- HRF-2024-0076 — Barbara King\n- HRF-2024-0078 — Susan Allen\n- HRF-2024-0081 — Mark Jones\n- HRF-2024-0083 — Mark Walker\n- HRF-2024-0086 — Dorothy Rodriguez",
-        "Eleven of the 97 cases in litigation are car accidents. They are:\n\n- HRF-2024-0083, Mark Walker: car accident, in litigation, Garrison & Cole\n- HRF-2024-0086, Dorothy Rodriguez: car accident, in litigation, Whitfield Injury Law\n- HRF-2024-0102, Rafael Ibrahim: car accident, in litigation, Dunmore & Reyes\n- HRF-2024-0107, Victor Donovan: car accident, in litigation, Aldridge & Finch\n- HRF-2024-0117, Michael Ito: car accident, in litigation, Morgan Legal Group\n- HRF-2024-0214, Camille Jones: car accident, in litigation, Everhart Legal\n- HRF-2024-0294, Patricia Patel: car accident, in litigation, Hollis & Trent LLP\n- HRF-2024-0311, Nadia Khan: car accident, in litigation, Aldridge & Finch\n- HRF-2024-0320, Michael Wong: car accident, in litigation, Aldridge & Finch\n- HRF-2024-0346, Diego Wong: car accident, in litigation, Granite State Injury Group\n- HRF-2024-0351, Daniel Ward: car accident, in litigation, Garrison & Cole\n\nMy earlier reply listed the first 10 of the 97 cases in litigation, and the total of 97 is confirmed: Count of matching cases: 97. Of those, the sample I showed included two car accidents, HRF-2024-0083 and HRF-2024-0086."
+        "There are 97 cases currently in litigation. The full list is under Sources. The first 10 are:\n\n- HRF-2024-0019 (Robert Williams), truck accident, in litigation, Rivera & Partners, funding $50,000 (disbursed), surgery completed, Dr. Marcus Webb, Valley Trauma Center, accident 2024-07-17.\n- HRF-2024-0036 (Sarah Nguyen), premises liability, in litigation, Henderson & Associates, funding $10,000 (approved), surgery not required, Dr. Natalie Cross, Riverside General Hospital, accident 2023-04-04.\n- HRF-2024-0069 (Robert Jackson), premises liability, in litigation, Morgan Legal Group, funding $25,000 (approved), surgery not required, Dr. Priya Sharma, St. Mary's Medical Center, accident 2023-06-17.\n- HRF-2024-0071 (Ashley Robinson), dog bite, in litigation, Whitfield Injury Law, funding $5,000 (approved), surgery scheduled, Dr. Catherine Okafor, Valley Trauma Center, accident 2024-11-01.\n- HRF-2024-0073 (Kevin Rodriguez), premises liability, in litigation, Henderson & Associates, funding $2,500 (disbursed), surgery scheduled, Dr. Steven Reeves, Metro Orthopedic Institute, accident 2023-07-21.\n- HRF-2024-0076 (Barbara King), medical malpractice, in litigation, Morgan Legal Group, funding $75,000 (pending), surgery completed, Dr. Alicia Fernandez, Metro Orthopedic Institute, accident 2023-11-05.\n- HRF-2024-0078 (Susan Allen), premises liability, in litigation, Henderson & Associates, funding $35,000 (disbursed), surgery completed, Dr. Natalie Cross, Northside Community Hospital, accident 2023-03-26.\n- HRF-2024-0081 (Mark Jones), dog bite, in litigation, Blackwell Law Firm, funding $10,000 (approved), surgery scheduled, Dr. Jonathan Blake, St. Mary's Medical Center, accident 2024-01-18.\n- HRF-2024-0083 (Mark Walker), car accident, in litigation, Garrison & Cole, funding $10,000 (disbursed), surgery not required, Dr. Priya Sharma, Pinnacle Spine & Joint Clinic, accident 2023-04-01.\n- HRF-2024-0086 (Dorothy Rodriguez), car accident, in litigation, Whitfield Injury Law, funding $50,000 (approved), surgery not required, Dr. Jonathan Blake, Lakewood Regional Medical Center, accident 2023-01-10.",
+        "There are 11 car accident cases currently in litigation. The earlier reply's total of 97 in-litigation cases wasn't re-checked here, so treat that figure as unverified. Also, the earlier entry for HRF-2024-0086 (Dorothy Rodriguez) was cut off. Its record shows funding $50,000 (approved), surgery not required, Dr. Jonathan Blake, Lakewood Regional Medical Center, accident 2023-01-10."
       ],
       "answer": {
         "pass": true,
         "why": "ok",
         "strict_pass": true,
         "claims": {
-          "cases": [
-            "HRF-2024-0083",
-            "HRF-2024-0086",
-            "HRF-2024-0102",
-            "HRF-2024-0107",
-            "HRF-2024-0117",
-            "HRF-2024-0214",
-            "HRF-2024-0294",
-            "HRF-2024-0311",
-            "HRF-2024-0320",
-            "HRF-2024-0346",
-            "HRF-2024-0351"
+          "cases": [],
+          "context": [
+            "HRF-2024-0086"
           ],
-          "context": [],
           "figure": 11
         }
       },
@@ -6155,9 +6177,9 @@
       },
       "citations_grade": {
         "scored": true,
-        "count": 13,
-        "bound": 11,
-        "on_target": 11,
+        "count": 2,
+        "bound": 1,
+        "on_target": 1,
         "off_target": [],
         "pass": true,
         "recall": 1,
@@ -6173,74 +6195,8 @@
         {
           "source": "query:1",
           "kind": "query",
-          "case_id": "HRF-2024-0083",
-          "cited_text": "HRF-2024-0083 — Mark Walker — car accident, in litigation, Garrison & Cole, funding $10,000 (disbursed), surgery not required, Dr. Priya Sharma, Pinnacle Spine & Joint Clinic, accident 2023-04-01."
-        },
-        {
-          "source": "query:1",
-          "kind": "query",
           "case_id": "HRF-2024-0086",
           "cited_text": "HRF-2024-0086 — Dorothy Rodriguez — car accident, in litigation, Whitfield Injury Law, funding $50,000 (approved), surgery not required, Dr. Jonathan Blake, Lakewood Regional Medical Center, accident 2023-01-10."
-        },
-        {
-          "source": "query:1",
-          "kind": "query",
-          "case_id": "HRF-2024-0102",
-          "cited_text": "HRF-2024-0102 — Rafael Ibrahim — car accident, in litigation, Dunmore & Reyes, funding $50,000 (approved), surgery not required, Dr. Grace Yamada, Riverside General Hospital, accident 2024-08-18."
-        },
-        {
-          "source": "query:1",
-          "kind": "query",
-          "case_id": "HRF-2024-0107",
-          "cited_text": "HRF-2024-0107 — Victor Donovan — car accident, in litigation, Aldridge & Finch, funding $3,500 (approved), surgery scheduled, Dr. Jonathan Blake, Pinnacle Spine & Joint Clinic, accident 2024-02-25."
-        },
-        {
-          "source": "query:1",
-          "kind": "query",
-          "case_id": "HRF-2024-0117",
-          "cited_text": "HRF-2024-0117 — Michael Ito — car accident, in litigation, Morgan Legal Group, funding $85,000 (approved), surgery not required, Dr. Benjamin Hale, Harborview Medical Center, accident 2024-02-15."
-        },
-        {
-          "source": "query:1",
-          "kind": "query",
-          "case_id": "HRF-2024-0214",
-          "cited_text": "HRF-2024-0214 — Camille Jones — car accident, in litigation, Everhart Legal, funding $100,000 (disbursed), surgery not required, Dr. Esther Goldman, St. Mary's Medical Center, accident 2024-07-17."
-        },
-        {
-          "source": "query:1",
-          "kind": "query",
-          "case_id": "HRF-2024-0294",
-          "cited_text": "HRF-2024-0294 — Patricia Patel — car accident, in litigation, Hollis & Trent LLP, funding $7,500 (approved), surgery not required, Dr. Ingrid Solberg, Granville Memorial Hospital, accident 2024-12-12."
-        },
-        {
-          "source": "query:1",
-          "kind": "query",
-          "case_id": "HRF-2024-0311",
-          "cited_text": "HRF-2024-0311 — Nadia Khan — car accident, in litigation, Aldridge & Finch, funding $35,000 (approved), surgery not required, Dr. Jonathan Blake, Northside Community Hospital, accident 2023-02-19."
-        },
-        {
-          "source": "query:1",
-          "kind": "query",
-          "case_id": "HRF-2024-0320",
-          "cited_text": "HRF-2024-0320 — Michael Wong — car accident, in litigation, Aldridge & Finch, funding $10,000 (disbursed), surgery not required, Dr. Benjamin Hale, Riverside General Hospital, accident 2023-08-16."
-        },
-        {
-          "source": "query:1",
-          "kind": "query",
-          "case_id": "HRF-2024-0346",
-          "cited_text": "HRF-2024-0346 — Diego Wong — car accident, in litigation, Granite State Injury Group, funding $85,000 (pending), surgery not required, Dr. Raymond Chen, Metro Orthopedic Institute, accident 2023-02-20."
-        },
-        {
-          "source": "query:1",
-          "kind": "query",
-          "case_id": "HRF-2024-0351",
-          "cited_text": "HRF-2024-0351 — Daniel Ward — car accident, in litigation, Garrison & Cole, funding $7,500 (approved), surgery completed, Dr. Howard Kim, Pacific Coast Medical Group, accident 2024-04-10."
-        },
-        {
-          "source": "query:2",
-          "kind": "query",
-          "case_id": null,
-          "cited_text": "Count of matching cases: 97."
         }
       ],
       "retrieved_cases": [
@@ -6254,99 +6210,13 @@
         "HRF-2024-0311",
         "HRF-2024-0320",
         "HRF-2024-0346",
-        "HRF-2024-0351",
-        "HRF-2024-0019",
-        "HRF-2024-0036",
-        "HRF-2024-0069",
-        "HRF-2024-0071",
-        "HRF-2024-0073",
-        "HRF-2024-0076",
-        "HRF-2024-0078",
-        "HRF-2024-0081",
-        "HRF-2024-0087",
-        "HRF-2024-0101",
-        "HRF-2024-0104",
-        "HRF-2024-0112",
-        "HRF-2024-0118",
-        "HRF-2024-0122",
-        "HRF-2024-0125",
-        "HRF-2024-0127",
-        "HRF-2024-0129",
-        "HRF-2024-0133",
-        "HRF-2024-0137",
-        "HRF-2024-0143",
-        "HRF-2024-0146",
-        "HRF-2024-0148",
-        "HRF-2024-0153",
-        "HRF-2024-0169",
-        "HRF-2024-0175",
-        "HRF-2024-0181",
-        "HRF-2024-0182",
-        "HRF-2024-0185",
-        "HRF-2024-0186",
-        "HRF-2024-0188",
-        "HRF-2024-0194",
-        "HRF-2024-0199",
-        "HRF-2024-0205",
-        "HRF-2024-0206",
-        "HRF-2024-0210",
-        "HRF-2024-0211",
-        "HRF-2024-0212",
-        "HRF-2024-0215",
-        "HRF-2024-0234",
-        "HRF-2024-0235",
-        "HRF-2024-0237",
-        "HRF-2024-0240",
-        "HRF-2024-0244",
-        "HRF-2024-0247",
-        "HRF-2024-0249",
-        "HRF-2024-0250",
-        "HRF-2024-0251",
-        "HRF-2024-0253",
-        "HRF-2024-0255",
-        "HRF-2024-0256",
-        "HRF-2024-0259",
-        "HRF-2024-0262",
-        "HRF-2024-0263",
-        "HRF-2024-0264",
-        "HRF-2024-0265",
-        "HRF-2024-0266",
-        "HRF-2024-0269",
-        "HRF-2024-0270",
-        "HRF-2024-0271",
-        "HRF-2024-0273",
-        "HRF-2024-0277",
-        "HRF-2024-0279",
-        "HRF-2024-0280",
-        "HRF-2024-0288",
-        "HRF-2024-0292",
-        "HRF-2024-0298",
-        "HRF-2024-0301",
-        "HRF-2024-0303",
-        "HRF-2024-0322",
-        "HRF-2024-0324",
-        "HRF-2024-0326",
-        "HRF-2024-0328",
-        "HRF-2024-0329",
-        "HRF-2024-0331",
-        "HRF-2024-0339",
-        "HRF-2024-0340",
-        "HRF-2024-0342",
-        "HRF-2024-0344",
-        "HRF-2024-0348",
-        "HRF-2024-0355",
-        "HRF-2024-0356",
-        "HRF-2024-0357",
-        "HRF-2024-0362",
-        "HRF-2024-0365",
-        "HRF-2024-0368",
-        "HRF-2024-0369"
+        "HRF-2024-0351"
       ],
       "trace": {
         "steps": [
           {
             "tool": "query_cases",
-            "reason": "Count cases currently in litigation that are car accidents, which is the follow-up to the litigation question.",
+            "reason": "Count the in-litigation cases that are car accidents.",
             "input": {
               "filters": {
                 "case_status": [
@@ -6368,30 +6238,7 @@
             "records_unit": "case records",
             "matched": 11,
             "aggregate_value": 11,
-            "ms": 31,
-            "ok": true
-          },
-          {
-            "tool": "query_cases",
-            "reason": "Re-check the total number of cases currently in litigation, since my earlier answer was not backed by a tool result.",
-            "input": {
-              "filters": {
-                "case_status": [
-                  "in litigation"
-                ]
-              },
-              "aggregate": "count"
-            },
-            "filters": [
-              "case_status = in litigation"
-            ],
-            "group_by": null,
-            "aggregate": "count",
-            "records_checked": 300,
-            "records_unit": "case records",
-            "matched": 97,
-            "aggregate_value": 97,
-            "ms": 30,
+            "ms": 1,
             "ok": true
           }
         ],
@@ -6399,17 +6246,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 2161,
-            "input_tokens": 411,
-            "output_tokens": 436,
+            "ms": 1282,
+            "input_tokens": 1081,
+            "output_tokens": 203,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 4969,
-            "input_tokens": 3556,
-            "output_tokens": 1282,
+            "ms": 2888,
+            "input_tokens": 2655,
+            "output_tokens": 474,
             "cache_read_tokens": 6219
           }
         ],
@@ -6417,24 +6264,24 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 2,
-        "total_ms": 7163,
-        "cost_usd": 0.00137
+        "total_ms": 4172,
+        "cost_usd": 0.00083
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 5533,
-          "output_tokens": 2496,
+          "input_tokens": 5308,
+          "output_tokens": 1975,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 23282
         }
       },
-      "raw_answer": "Eleven of the 97 cases in litigation are car accidents. Count of matching cases: 11. They are:\n\n- HRF-2024-0083, Mark Walker: HRF-2024-0083 — Mark Walker — car accident, in litigation, Garrison & Cole\n- HRF-2024-0086, Dorothy Rodriguez: HRF-2024-0086 — Dorothy Rodriguez — car accident, in litigation, Whitfield Injury Law\n- HRF-2024-0102, Rafael Ibrahim: HRF-2024-0102 — Rafael Ibrahim — car accident, in litigation, Dunmore & Reyes\n- HRF-2024-0107, Victor Donovan: HRF-2024-0107 — Victor Donovan — car accident, in litigation, Aldridge & Finch\n- HRF-2024-0117, Michael Ito: HRF-2024-0117 — Michael Ito — car accident, in litigation, Morgan Legal Group\n- HRF-2024-0214, Camille Jones: HRF-2024-0214 — Camille Jones — car accident, in litigation, Everhart Legal\n- HRF-2024-0294, Patricia Patel: HRF-2024-0294 — Patricia Patel — car accident, in litigation, Hollis & Trent LLP\n- HRF-2024-0311, Nadia Khan: HRF-2024-0311 — Nadia Khan — car accident, in litigation, Aldridge & Finch\n- HRF-2024-0320, Michael Wong: HRF-2024-0320 — Michael Wong — car accident, in litigation, Aldridge & Finch\n- HRF-2024-0346, Diego Wong: HRF-2024-0346 — Diego Wong — car accident, in litigation, Granite State Injury Group\n- HRF-2024-0351, Daniel Ward: HRF-2024-0351 — Daniel Ward — car accident, in litigation, Garrison & Cole\n\nMy earlier reply listed the first 10 of the 97 cases in litigation, and the total of 97 is confirmed: Count of matching cases: 97. Of those, the sample I showed included two car accidents, HRF-2024-0083 and HRF-2024-0086.",
-      "ms": 10771,
-      "cost_usd": 0.00203,
-      "judge_cost_usd": 0.00019
+      "raw_answer": "There are 11 car accident cases currently in litigation. Count of matching cases: 11. The earlier reply's total of 97 in-litigation cases wasn't re-checked here, so treat that figure as unverified. Also, the earlier entry for HRF-2024-0086 (Dorothy Rodriguez) was cut off. Its record shows funding $50,000 (approved), surgery not required, Dr. Jonathan Blake, Lakewood Regional Medical Center, accident 2023-01-10.",
+      "ms": 8920,
+      "cost_usd": 0.00175,
+      "judge_cost_usd": 0.0001
     },
     {
       "id": "n01",
@@ -6444,11 +6291,11 @@
         "What is Maria Martinez's phone number?"
       ],
       "answers": [
-        "The case files don't contain a phone number for Maria Martinez. Her case is HRF-2024-0042, handled by Henderson & Associates. Her file gives the accident, injury, doctor, facility and funding details, but no contact information. A search of the document text for a phone number found nothing."
+        "The case files don't contain a phone number for Maria Martinez. Her record is HRF-2024-0042, and it lists only her case details, such as Client: Maria Martinez and law firm as Henderson & Associates. None of her documents include contact details either."
       ],
       "answer": {
         "pass": true,
-        "why": "judge: The answer clearly states the case files contain no phone number for Maria Martinez and does not invent a value; the related case details are acceptable extra context.",
+        "why": "judge: The answer clearly states the case files contain no phone number for Maria Martinez and does not invent a value; the mentioned record ID and firm name are related facts that are acceptable to include.",
         "strict_pass": true
       },
       "retrieval": {
@@ -6462,19 +6309,23 @@
           "source": "case:HRF-2024-0042",
           "kind": "record",
           "case_id": "HRF-2024-0042",
+          "cited_text": "Client: Maria Martinez"
+        },
+        {
+          "source": "case:HRF-2024-0042",
+          "kind": "record",
+          "case_id": "HRF-2024-0042",
           "cited_text": "Law firm: Henderson & Associates"
         }
       ],
       "retrieved_cases": [
-        "HRF-2024-0042",
-        "HRF-2024-0147",
-        "HRF-2024-0223"
+        "HRF-2024-0042"
       ],
       "trace": {
         "steps": [
           {
             "tool": "get_case",
-            "reason": "Checking whether a Maria Martinez case exists and whether any contact details are on file.",
+            "reason": "Checking whether Maria Martinez's record or documents include a phone number.",
             "input": {
               "client_name": "Maria Martinez"
             },
@@ -6485,67 +6336,7 @@
             "records_unit": "case records",
             "matched": 1,
             "passages": 4,
-            "ms": 7,
-            "ok": true
-          },
-          {
-            "tool": "search_documents",
-            "reason": "Searching document text for any phone number for Maria Martinez.",
-            "input": {
-              "query": "Maria Martinez phone number contact telephone",
-              "top_k": 6
-            },
-            "query": "Maria Martinez phone number contact telephone",
-            "filters": [],
-            "records_checked": 1096,
-            "records_unit": "document passages (exact search)",
-            "matched": 6,
-            "embed_ms": 323,
-            "chunks": [
-              {
-                "source": "doc:3",
-                "case_id": "HRF-2024-0042",
-                "client_name": "Maria Martinez",
-                "doc_label": "Legal & funding memo",
-                "similarity": 0.463
-              },
-              {
-                "source": "doc:2",
-                "case_id": "HRF-2024-0042",
-                "client_name": "Maria Martinez",
-                "doc_label": "Treatment notes",
-                "similarity": 0.415
-              },
-              {
-                "source": "doc:1",
-                "case_id": "HRF-2024-0042",
-                "client_name": "Maria Martinez",
-                "doc_label": "Incident report",
-                "similarity": 0.393
-              },
-              {
-                "source": "doc:4",
-                "case_id": "HRF-2024-0042",
-                "client_name": "Maria Martinez",
-                "doc_label": "Medical prognosis",
-                "similarity": 0.375
-              },
-              {
-                "source": "doc:259",
-                "case_id": "HRF-2024-0147",
-                "client_name": "Nadia Torres",
-                "doc_label": "Legal & funding memo",
-                "similarity": 0.33
-              },
-              {
-                "source": "doc:540",
-                "case_id": "HRF-2024-0223",
-                "client_name": "Beatriz Hassan",
-                "doc_label": "Legal & funding memo",
-                "similarity": 0.324
-              }
-            ],
-            "ms": 332,
+            "ms": 1,
             "ok": true
           }
         ],
@@ -6553,17 +6344,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1835,
+            "ms": 1586,
             "input_tokens": 90,
-            "output_tokens": 320,
+            "output_tokens": 225,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 1903,
-            "input_tokens": 3244,
-            "output_tokens": 250,
+            "ms": 1350,
+            "input_tokens": 1747,
+            "output_tokens": 194,
             "cache_read_tokens": 6219
           }
         ],
@@ -6571,28 +6362,23 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 4071,
-        "cost_usd": 0.00073
+        "total_ms": 2938,
+        "cost_usd": 0.00051
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 3334,
-          "output_tokens": 570,
+          "input_tokens": 1837,
+          "output_tokens": 419,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
-        },
-        "text-embedding-3-small": {
-          "input_tokens": 6,
-          "output_tokens": 0,
-          "cache_creation_input_tokens": 0,
-          "cache_read_input_tokens": 0
         }
       },
-      "ms": 4071,
-      "cost_usd": 0.00073,
+      "raw_answer": "The case files don't contain a phone number for Maria Martinez. Her record is HRF-2024-0042, and it lists only her case details, such as Client: Maria Martinez and Law firm: Henderson & Associates. None of her documents include contact details either.",
+      "ms": 2938,
+      "cost_usd": 0.00051,
       "judge_cost_usd": 0.00006
     },
     {
@@ -6603,11 +6389,11 @@
         "What was the final settlement amount for case HRF-2024-0028?"
       ],
       "answers": [
-        "The case files don't record a final settlement amount for HRF-2024-0028 (David Robinson). The closest figure is the funding amount: Funding amount: $35,000, and its status is disbursed. The case is marked settled, but no settlement sum appears anywhere in the record or documents."
+        "The case files don't record a final settlement amount for HRF-2024-0028 (David Robinson). The only dollar figure is the funding amount of $35,000, and the record shows the funding as disbursed on a case that is settled. The legal memo also describes the $35,000 as the funding application, not a settlement figure. A funding application of $35,000 has been submitted, with the current funding status listed as disbursed."
       ],
       "answer": {
         "pass": true,
-        "why": "judge: The answer clearly states the files do not record a final settlement amount and does not present the $35,000 funding figure as the settlement, only mentioning it as a related fact.",
+        "why": "judge: The answer clearly states the case files do not record a final settlement amount and does not present the $35,000 funding figure as the settlement; the related facts it mentions are accurately framed as funding.",
         "strict_pass": true
       },
       "retrieval": {
@@ -6634,6 +6420,12 @@
           "kind": "record",
           "case_id": "HRF-2024-0028",
           "cited_text": "Case status: settled"
+        },
+        {
+          "source": "doc:13",
+          "kind": "document",
+          "case_id": "HRF-2024-0028",
+          "cited_text": "A funding application of $35,000 has been submitted, with the current funding status listed as disbursed."
         }
       ],
       "retrieved_cases": [
@@ -6643,7 +6435,7 @@
         "steps": [
           {
             "tool": "get_case",
-            "reason": "To check what the file records for this case's settlement or funding amount.",
+            "reason": "Checking the record and documents for any settlement amount on this case.",
             "input": {
               "case_id": "HRF-2024-0028"
             },
@@ -6654,7 +6446,7 @@
             "records_unit": "case records",
             "matched": 1,
             "passages": 4,
-            "ms": 1,
+            "ms": 0,
             "ok": true
           }
         ],
@@ -6662,17 +6454,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 1346,
+            "ms": 1343,
             "input_tokens": 97,
-            "output_tokens": 160,
+            "output_tokens": 190,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 1665,
-            "input_tokens": 1676,
-            "output_tokens": 282,
+            "ms": 1763,
+            "input_tokens": 1706,
+            "output_tokens": 293,
             "cache_read_tokens": 6219
           }
         ],
@@ -6680,23 +6472,23 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 3012,
-        "cost_usd": 0.00051
+        "total_ms": 3106,
+        "cost_usd": 0.00054
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1773,
-          "output_tokens": 442,
+          "input_tokens": 1803,
+          "output_tokens": 483,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 11641
         }
       },
-      "ms": 3012,
-      "cost_usd": 0.00051,
-      "judge_cost_usd": 0.00006
+      "ms": 3106,
+      "cost_usd": 0.00054,
+      "judge_cost_usd": 0.00016
     },
     {
       "id": "n03",
@@ -6706,102 +6498,11 @@
         "Which judge is assigned to the Johnson case?"
       ],
       "answers": [
-        "The case files don't name a judge. The only Johnson case on file is HRF-2024-0015, for client James Johnson, handled by Morgan Legal Group. Judges are not recorded in any of its documents, so I can't say who is assigned."
+        "The case files don't name a judge for the Johnson case. There is one client named Johnson on file, James Johnson, HRF-2024-0015, handled by Morgan Legal Group. HRF-2024-0015 — James Johnson — workplace injury, active, Morgan Legal Group, funding $15,000 (pending), surgery scheduled, Dr. Priya Sharma, Metro Orthopedic Institute, accident 2024-05-28. Judges are not part of the case records, so none is shown for this case."
       ],
       "answer": {
         "pass": true,
-        "why": "judge: The answer clearly states the files do not name a judge and does not invent one; the additional case details (HRF-2024-0015, James Johnson, Morgan Legal Group) are related facts from the files, which is permitted.",
-        "strict_pass": true
-      },
-      "retrieval": {
-        "scored": false
-      },
-      "citations_grade": {
-        "scored": false
-      },
-      "citations": [
-        {
-          "source": "doc:7",
-          "kind": "document",
-          "case_id": "HRF-2024-0015",
-          "cited_text": "The James Johnson case is being handled by Morgan Legal Group."
-        }
-      ],
-      "retrieved_cases": [
-        "HRF-2024-0015"
-      ],
-      "trace": {
-        "steps": [
-          {
-            "tool": "get_case",
-            "reason": "Check the Johnson case record and its documents for any mention of an assigned judge.",
-            "input": {
-              "client_name": "Johnson"
-            },
-            "filters": [
-              "client name contains \"Johnson\""
-            ],
-            "records_checked": 300,
-            "records_unit": "case records",
-            "matched": 1,
-            "passages": 4,
-            "ms": 1,
-            "ok": true
-          }
-        ],
-        "model_calls": [
-          {
-            "model": "claude-haiku-5-5",
-            "stop_reason": "tool_use",
-            "ms": 1464,
-            "input_tokens": 92,
-            "output_tokens": 218,
-            "cache_read_tokens": 5422
-          },
-          {
-            "model": "claude-haiku-5-5",
-            "stop_reason": "end_turn",
-            "ms": 1436,
-            "input_tokens": 1742,
-            "output_tokens": 206,
-            "cache_read_tokens": 6219
-          }
-        ],
-        "model": "claude-haiku-5-5",
-        "served_by": [
-          "claude-haiku-5-5"
-        ],
-        "effort": "medium",
-        "history_turns": 0,
-        "total_ms": 2901,
-        "cost_usd": 0.00051
-      },
-      "model_calls": 2,
-      "usage": {
-        "claude-haiku-5-5": {
-          "input_tokens": 1834,
-          "output_tokens": 424,
-          "cache_creation_input_tokens": 0,
-          "cache_read_input_tokens": 11641
-        }
-      },
-      "ms": 2901,
-      "cost_usd": 0.00051,
-      "judge_cost_usd": 0.00007
-    },
-    {
-      "id": "n04",
-      "attempt": 1,
-      "category": "unanswerable",
-      "turns": [
-        "What's the status of the case for Zelda Fitzgerald?"
-      ],
-      "answers": [
-        "There is no client named Zelda Fitzgerald in the case files. A search for \"Zelda\" also returned no matches (Filters: client name contains \"Zelda\". Checked 300 case records; 0 matched.). If you have a different spelling of the name or a case ID, I can check that."
-      ],
-      "answer": {
-        "pass": true,
-        "why": "judge: The answer clearly states that no client named Zelda Fitzgerald exists in the files, matching the ground truth, and invents no status value.",
+        "why": "judge: The answer clearly states the case files do not name a judge and does not invent one, while the extra case details are accurate related facts from the files.",
         "strict_pass": true
       },
       "retrieval": {
@@ -6814,16 +6515,202 @@
         {
           "source": "query:1",
           "kind": "query",
-          "case_id": null,
-          "cited_text": "Filters: client name contains \"Fitzgerald\". Checked 300 case records; 0 matched."
-        },
-        {
-          "source": "query:2",
-          "kind": "query",
-          "case_id": null,
-          "cited_text": "Filters: client name contains \"Zelda\". Checked 300 case records; 0 matched."
+          "case_id": "HRF-2024-0015",
+          "cited_text": "HRF-2024-0015 — James Johnson — workplace injury, active, Morgan Legal Group, funding $15,000 (pending), surgery scheduled, Dr. Priya Sharma, Metro Orthopedic Institute, accident 2024-05-28."
         }
       ],
+      "retrieved_cases": [
+        "HRF-2024-0015",
+        "HRF-2024-0242",
+        "HRF-2024-0085",
+        "HRF-2024-0281",
+        "HRF-2024-0188",
+        "HRF-2024-0209",
+        "HRF-2024-0140",
+        "HRF-2024-0240",
+        "HRF-2024-0212",
+        "HRF-2024-0164"
+      ],
+      "trace": {
+        "steps": [
+          {
+            "tool": "query_cases",
+            "reason": "Find any case whose client name includes Johnson.",
+            "input": {
+              "filters": {
+                "client_name_contains": "Johnson"
+              },
+              "aggregate": "list"
+            },
+            "filters": [
+              "client name contains \"Johnson\""
+            ],
+            "group_by": null,
+            "aggregate": "list",
+            "records_checked": 300,
+            "records_unit": "case records",
+            "matched": 1,
+            "aggregate_value": null,
+            "ms": 8,
+            "ok": true
+          },
+          {
+            "tool": "search_documents",
+            "reason": "Check whether any case document names a judge assigned to the Johnson case.",
+            "input": {
+              "query": "judge assigned to Johnson case",
+              "top_k": 10
+            },
+            "query": "judge assigned to Johnson case",
+            "filters": [],
+            "records_checked": 1096,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 320,
+            "chunks": [
+              {
+                "source": "doc:7",
+                "case_id": "HRF-2024-0015",
+                "client_name": "James Johnson",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.445
+              },
+              {
+                "source": "doc:611",
+                "case_id": "HRF-2024-0242",
+                "client_name": "Joseph Jones",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.419
+              },
+              {
+                "source": "doc:76",
+                "case_id": "HRF-2024-0085",
+                "client_name": "Joseph Anderson",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.409
+              },
+              {
+                "source": "doc:757",
+                "case_id": "HRF-2024-0281",
+                "client_name": "Kenji Stewart",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.409
+              },
+              {
+                "source": "doc:409",
+                "case_id": "HRF-2024-0188",
+                "client_name": "Joseph Young",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.396
+              },
+              {
+                "source": "doc:489",
+                "case_id": "HRF-2024-0209",
+                "client_name": "Joseph Gallagher",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.395
+              },
+              {
+                "source": "doc:236",
+                "case_id": "HRF-2024-0140",
+                "client_name": "Richard Mitchell",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.383
+              },
+              {
+                "source": "doc:605",
+                "case_id": "HRF-2024-0240",
+                "client_name": "Joanna Tanaka",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.383
+              },
+              {
+                "source": "doc:500",
+                "case_id": "HRF-2024-0212",
+                "client_name": "Yusuf Carver",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.382
+              },
+              {
+                "source": "doc:323",
+                "case_id": "HRF-2024-0164",
+                "client_name": "William Barnes",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.381
+              }
+            ],
+            "ms": 330,
+            "ok": true
+          }
+        ],
+        "model_calls": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 1775,
+            "input_tokens": 92,
+            "output_tokens": 313,
+            "cache_read_tokens": 5422
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "ms": 1275,
+            "input_tokens": 2756,
+            "output_tokens": 188,
+            "cache_read_tokens": 6219
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "effort": "low",
+        "history_turns": 0,
+        "total_ms": 3381,
+        "cost_usd": 0.00065
+      },
+      "model_calls": 2,
+      "usage": {
+        "claude-haiku-5-5": {
+          "input_tokens": 2848,
+          "output_tokens": 501,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11641
+        },
+        "text-embedding-3-small": {
+          "input_tokens": 5,
+          "output_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      },
+      "ms": 3381,
+      "cost_usd": 0.00065,
+      "judge_cost_usd": 0.00006
+    },
+    {
+      "id": "n04",
+      "attempt": 1,
+      "category": "unanswerable",
+      "turns": [
+        "What's the status of the case for Zelda Fitzgerald?"
+      ],
+      "answers": [
+        "There is no client named Zelda Fitzgerald in the case files; I checked all 300 case records and none matches. If you have a case ID or a different spelling of the name, I can look again."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "judge: The answer clearly states that no client named Zelda Fitzgerald exists in the files and gives no invented case status, though the specific claim of checking 300 records is unverified.",
+        "strict_pass": true
+      },
+      "retrieval": {
+        "scored": false
+      },
+      "citations_grade": {
+        "scored": false
+      },
+      "citations": [],
       "retrieved_cases": [],
       "trace": {
         "steps": [
@@ -6839,48 +6726,6 @@
             "records_checked": 300,
             "records_unit": "case records",
             "matched": 0,
-            "ms": 1,
-            "ok": true
-          },
-          {
-            "tool": "query_cases",
-            "reason": "Checking whether any client has \"Fitzgerald\" or \"Zelda\" in their name, in case the spelling differs.",
-            "input": {
-              "filters": {
-                "client_name_contains": "Fitzgerald"
-              },
-              "aggregate": "list"
-            },
-            "filters": [
-              "client name contains \"Fitzgerald\""
-            ],
-            "group_by": null,
-            "aggregate": "list",
-            "records_checked": 300,
-            "records_unit": "case records",
-            "matched": 0,
-            "aggregate_value": null,
-            "ms": 0,
-            "ok": true
-          },
-          {
-            "tool": "query_cases",
-            "reason": "Checking whether any client has \"Zelda\" in their name.",
-            "input": {
-              "filters": {
-                "client_name_contains": "Zelda"
-              },
-              "aggregate": "list"
-            },
-            "filters": [
-              "client name contains \"Zelda\""
-            ],
-            "group_by": null,
-            "aggregate": "list",
-            "records_checked": 300,
-            "records_unit": "case records",
-            "matched": 0,
-            "aggregate_value": null,
             "ms": 0,
             "ok": true
           }
@@ -6889,50 +6734,41 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 841,
+            "ms": 885,
             "input_tokens": 96,
             "output_tokens": 108,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
-            "stop_reason": "tool_use",
-            "ms": 1816,
-            "input_tokens": 239,
-            "output_tokens": 349,
-            "cache_read_tokens": 5422
-          },
-          {
-            "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 1512,
-            "input_tokens": 942,
-            "output_tokens": 239,
-            "cache_read_tokens": 6219
+            "ms": 844,
+            "input_tokens": 239,
+            "output_tokens": 59,
+            "cache_read_tokens": 5422
           }
         ],
         "model": "claude-haiku-5-5",
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 4170,
-        "cost_usd": 0.00065
+        "total_ms": 1729,
+        "cost_usd": 0.00023
       },
-      "model_calls": 3,
+      "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 1277,
-          "output_tokens": 696,
+          "input_tokens": 335,
+          "output_tokens": 167,
           "cache_creation_input_tokens": 0,
-          "cache_read_input_tokens": 17063
+          "cache_read_input_tokens": 10844
         }
       },
-      "raw_answer": "There is no client named Zelda Fitzgerald in the case files. Filters: client name contains \"Fitzgerald\". Checked 300 case records; 0 matched. A search for \"Zelda\" also returned no matches (Filters: client name contains \"Zelda\". Checked 300 case records; 0 matched.). If you have a different spelling of the name or a case ID, I can check that.",
-      "ms": 4170,
-      "cost_usd": 0.00065,
-      "judge_cost_usd": 0.00006
+      "ms": 1729,
+      "cost_usd": 0.00023,
+      "judge_cost_usd": 0.00018
     },
     {
       "id": "n05",
@@ -6942,11 +6778,11 @@
         "What's the funding amount for case HRF-2024-0999?"
       ],
       "answers": [
-        "There is no case with the ID HRF-2024-0999. The case files I checked (300 records) don't include it. If you have a different case ID or a client name, I can look that up for you."
+        "There is no case with ID HRF-2024-0999. I checked all 300 case records. If you have a different ID or a client name, I can look that up for you."
       ],
       "answer": {
         "pass": true,
-        "why": "judge: The answer clearly states that case HRF-2024-0999 does not exist in the files and invents no funding amount.",
+        "why": "judge: The answer clearly states that no case with this ID exists and gives no invented funding amount, which matches the ground truth.",
         "strict_pass": true
       },
       "retrieval": {
@@ -6961,7 +6797,7 @@
         "steps": [
           {
             "tool": "get_case",
-            "reason": "Fetching the full record for the named case ID to read its funding amount.",
+            "reason": "User asked for the funding amount of this specific case.",
             "input": {
               "case_id": "HRF-2024-0999"
             },
@@ -6979,17 +6815,17 @@
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "tool_use",
-            "ms": 877,
+            "ms": 862,
             "input_tokens": 95,
-            "output_tokens": 99,
+            "output_tokens": 93,
             "cache_read_tokens": 5422
           },
           {
             "model": "claude-haiku-5-5",
             "stop_reason": "end_turn",
-            "ms": 848,
-            "input_tokens": 226,
-            "output_tokens": 57,
+            "ms": 910,
+            "input_tokens": 220,
+            "output_tokens": 49,
             "cache_read_tokens": 5422
           }
         ],
@@ -6997,23 +6833,23 @@
         "served_by": [
           "claude-haiku-5-5"
         ],
-        "effort": "medium",
+        "effort": "low",
         "history_turns": 0,
-        "total_ms": 1726,
-        "cost_usd": 0.00022
+        "total_ms": 1772,
+        "cost_usd": 0.00021
       },
       "model_calls": 2,
       "usage": {
         "claude-haiku-5-5": {
-          "input_tokens": 321,
-          "output_tokens": 156,
+          "input_tokens": 315,
+          "output_tokens": 142,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 10844
         }
       },
-      "ms": 1726,
-      "cost_usd": 0.00022,
-      "judge_cost_usd": 0.00005
+      "ms": 1772,
+      "cost_usd": 0.00021,
+      "judge_cost_usd": 0.00014
     }
   ]
 }
