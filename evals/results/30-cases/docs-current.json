@@ -1,0 +1,3544 @@
+{
+  "pipeline": "current",
+  "set": "docs",
+  "label": "docs-current",
+  "repeat": 1,
+  "model": "claude-haiku-5-5",
+  "judge_model": "claude-haiku-5-5",
+  "run_at": "2026-12-25T08:08:33.901Z",
+  "git_commit": "0683827",
+  "overall": {
+    "citation_scored": 13,
+    "citation_pass": 13,
+    "citation_pct": 100,
+    "citation_mean_recall": 1,
+    "citation_precision": 0.963,
+    "citations_total": 54,
+    "questions": 13,
+    "answer_pass": 13,
+    "answer_pct": 100,
+    "answer_strict_pass": 11,
+    "retrieval_scored": 13,
+    "retrieval_pass": 13,
+    "retrieval_pct": 100,
+    "retrieval_mean_recall": 1
+  },
+  "by_category": {
+    "document": {
+      "citation_scored": 13,
+      "citation_pass": 13,
+      "citation_pct": 100,
+      "citation_mean_recall": 1,
+      "citation_precision": 0.963,
+      "citations_total": 54,
+      "questions": 13,
+      "answer_pass": 13,
+      "answer_pct": 100,
+      "answer_strict_pass": 11,
+      "retrieval_scored": 13,
+      "retrieval_pass": 13,
+      "retrieval_pct": 100,
+      "retrieval_mean_recall": 1
+    }
+  },
+  "latency_ms": {
+    "median": 9630,
+    "p90": 11519
+  },
+  "cost_usd": {
+    "pipeline": 0.016,
+    "judge": 0.0013
+  },
+  "results": [
+    {
+      "id": "d01",
+      "attempt": 1,
+      "category": "document",
+      "turns": [
+        "In which cases has counsel asked for updated medical records?"
+      ],
+      "answers": [
+        "Five cases have a memo stating that counsel asked for updated medical records ahead of the next review:\n\n- HRF-2024-0036 (Sarah Nguyen): Counsel has requested updated medical records before the next review.\n- HRF-2024-0078 (Susan Allen): the memo records the same request from Henderson & Associates Counsel has requested updated medical records before the next review.\n- HRF-2024-0080 (Kevin Brown): Counsel has requested updated medical records before the next review.\n- HRF-2024-0085 (Joseph Anderson): Counsel has requested updated medical records before the next review.\n- HRF-2024-0087 (Kevin Anderson): Counsel has requested updated medical records before the next review.\n\nThis list comes from a semantic search, which returns only the top matches, so I can't guarantee it is exhaustive."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0036",
+            "HRF-2024-0078",
+            "HRF-2024-0080",
+            "HRF-2024-0085",
+            "HRF-2024-0087"
+          ],
+          "context": [],
+          "figure": 5
+        }
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "citations_grade": {
+        "scored": true,
+        "count": 5,
+        "bound": 5,
+        "on_target": 5,
+        "off_target": [],
+        "pass": true,
+        "recall": 1,
+        "unsupported": []
+      },
+      "citations": [
+        {
+          "source": "doc:137",
+          "kind": "document",
+          "case_id": "HRF-2024-0036",
+          "cited_text": "Counsel has requested updated medical records before the next review."
+        },
+        {
+          "source": "doc:177",
+          "kind": "document",
+          "case_id": "HRF-2024-0078",
+          "cited_text": "Counsel has requested updated medical records before the next review."
+        },
+        {
+          "source": "doc:182",
+          "kind": "document",
+          "case_id": "HRF-2024-0080",
+          "cited_text": "Counsel has requested updated medical records before the next review."
+        },
+        {
+          "source": "doc:196",
+          "kind": "document",
+          "case_id": "HRF-2024-0085",
+          "cited_text": "Counsel has requested updated medical records before the next review."
+        },
+        {
+          "source": "doc:203",
+          "kind": "document",
+          "case_id": "HRF-2024-0087",
+          "cited_text": "Counsel has requested updated medical records before the next review."
+        }
+      ],
+      "retrieved_cases": [
+        "HRF-2024-0036",
+        "HRF-2024-0078",
+        "HRF-2024-0080",
+        "HRF-2024-0087",
+        "HRF-2024-0085",
+        "HRF-2024-0077",
+        "HRF-2024-0050",
+        "HRF-2024-0081",
+        "HRF-2024-0069",
+        "HRF-2024-0076"
+      ],
+      "trace": {
+        "steps": [
+          {
+            "tool": "search_documents",
+            "reason": "Find document passages where counsel or the law firm requests updated medical records.",
+            "input": {
+              "query": "counsel requests updated medical records",
+              "top_k": 10
+            },
+            "query": "counsel requests updated medical records",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 313,
+            "chunks": [
+              {
+                "source": "doc:137",
+                "case_id": "HRF-2024-0036",
+                "client_name": "Sarah Nguyen",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.59
+              },
+              {
+                "source": "doc:177",
+                "case_id": "HRF-2024-0078",
+                "client_name": "Susan Allen",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.589
+              },
+              {
+                "source": "doc:182",
+                "case_id": "HRF-2024-0080",
+                "client_name": "Kevin Brown",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.58
+              },
+              {
+                "source": "doc:203",
+                "case_id": "HRF-2024-0087",
+                "client_name": "Kevin Anderson",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.577
+              },
+              {
+                "source": "doc:196",
+                "case_id": "HRF-2024-0085",
+                "client_name": "Joseph Anderson",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.569
+              },
+              {
+                "source": "doc:173",
+                "case_id": "HRF-2024-0077",
+                "client_name": "Lisa Davis",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.411
+              },
+              {
+                "source": "doc:140",
+                "case_id": "HRF-2024-0050",
+                "client_name": "Susan Brown",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.404
+              },
+              {
+                "source": "doc:185",
+                "case_id": "HRF-2024-0081",
+                "client_name": "Mark Jones",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.404
+              },
+              {
+                "source": "doc:152",
+                "case_id": "HRF-2024-0069",
+                "client_name": "Robert Jackson",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.402
+              },
+              {
+                "source": "doc:170",
+                "case_id": "HRF-2024-0076",
+                "client_name": "Barbara King",
+                "doc_label": "Legal & funding memo",
+                "similarity": 0.401
+              }
+            ],
+            "ms": 3353,
+            "ok": true
+          }
+        ],
+        "model_calls": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 1558,
+            "input_tokens": 93,
+            "output_tokens": 173,
+            "cache_read_tokens": 3200
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "ms": 3942,
+            "input_tokens": 2514,
+            "output_tokens": 795,
+            "cache_read_tokens": 3997
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "effort": "medium",
+        "history_turns": 0,
+        "total_ms": 8887,
+        "cost_usd": 0.00082
+      },
+      "model_calls": 2,
+      "usage": {
+        "claude-haiku-5-5": {
+          "input_tokens": 2607,
+          "output_tokens": 968,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 7197
+        },
+        "text-embedding-3-small": {
+          "input_tokens": 6,
+          "output_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      },
+      "ms": 8887,
+      "cost_usd": 0.00082,
+      "judge_cost_usd": 0.00013
+    },
+    {
+      "id": "d02",
+      "attempt": 1,
+      "category": "document",
+      "turns": [
+        "Which clients are still too injured to go back to their jobs?"
+      ],
+      "answers": [
+        "Eight clients have prognosis reports stating they have been unable to work since their accidents:\n\n- Margaret Wilson (HRF-2024-0084): her prognosis reads as off work since the accident, with about six more months of treatment expected. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities.\n- James Johnson (HRF-2024-0015): The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities.\n- David Robinson (HRF-2024-0028): The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities.\n- Daniel Martin (HRF-2024-0072): The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities.\n- Dorothy Rodriguez (HRF-2024-0086): The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities.\n- Karen Perez (HRF-2024-0051): The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities.\n- Lisa Davis (HRF-2024-0077): The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities.\n- Maria Martinez (HRF-2024-0042): The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities.\n\nThese come from semantic search over the documents, so I can't be certain the list is complete. The files only record the status as of each prognosis report, not whether anyone has returned to work since."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0084",
+            "HRF-2024-0015",
+            "HRF-2024-0028",
+            "HRF-2024-0072",
+            "HRF-2024-0086",
+            "HRF-2024-0051",
+            "HRF-2024-0077",
+            "HRF-2024-0042"
+          ],
+          "context": [],
+          "figure": 8
+        }
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "citations_grade": {
+        "scored": true,
+        "count": 8,
+        "bound": 8,
+        "on_target": 8,
+        "off_target": [],
+        "pass": true,
+        "recall": 1,
+        "unsupported": []
+      },
+      "citations": [
+        {
+          "source": "doc:193",
+          "kind": "document",
+          "case_id": "HRF-2024-0084",
+          "cited_text": "The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+        },
+        {
+          "source": "doc:128",
+          "kind": "document",
+          "case_id": "HRF-2024-0015",
+          "cited_text": "The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+        },
+        {
+          "source": "doc:134",
+          "kind": "document",
+          "case_id": "HRF-2024-0028",
+          "cited_text": "The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+        },
+        {
+          "source": "doc:161",
+          "kind": "document",
+          "case_id": "HRF-2024-0072",
+          "cited_text": "The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+        },
+        {
+          "source": "doc:200",
+          "kind": "document",
+          "case_id": "HRF-2024-0086",
+          "cited_text": "The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+        },
+        {
+          "source": "doc:144",
+          "kind": "document",
+          "case_id": "HRF-2024-0051",
+          "cited_text": "The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+        },
+        {
+          "source": "doc:174",
+          "kind": "document",
+          "case_id": "HRF-2024-0077",
+          "cited_text": "The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+        },
+        {
+          "source": "doc:124",
+          "kind": "document",
+          "case_id": "HRF-2024-0042",
+          "cited_text": "The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+        }
+      ],
+      "retrieved_cases": [
+        "HRF-2024-0084",
+        "HRF-2024-0015",
+        "HRF-2024-0028",
+        "HRF-2024-0072",
+        "HRF-2024-0086",
+        "HRF-2024-0051",
+        "HRF-2024-0077",
+        "HRF-2024-0042",
+        "HRF-2024-0019",
+        "HRF-2024-0083"
+      ],
+      "trace": {
+        "steps": [
+          {
+            "tool": "search_documents",
+            "reason": "Find documents stating a client is unable to return to work or has work limitations.",
+            "input": {
+              "query": "unable to return to work, off work, work restrictions, too injured to resume job duties",
+              "top_k": 10
+            },
+            "query": "unable to return to work, off work, work restrictions, too injured to resume job duties",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 323,
+            "chunks": [
+              {
+                "source": "doc:193",
+                "case_id": "HRF-2024-0084",
+                "client_name": "Margaret Wilson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.492
+              },
+              {
+                "source": "doc:128",
+                "case_id": "HRF-2024-0015",
+                "client_name": "James Johnson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.491
+              },
+              {
+                "source": "doc:134",
+                "case_id": "HRF-2024-0028",
+                "client_name": "David Robinson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.483
+              },
+              {
+                "source": "doc:161",
+                "case_id": "HRF-2024-0072",
+                "client_name": "Daniel Martin",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.483
+              },
+              {
+                "source": "doc:200",
+                "case_id": "HRF-2024-0086",
+                "client_name": "Dorothy Rodriguez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.48
+              },
+              {
+                "source": "doc:144",
+                "case_id": "HRF-2024-0051",
+                "client_name": "Karen Perez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.479
+              },
+              {
+                "source": "doc:174",
+                "case_id": "HRF-2024-0077",
+                "client_name": "Lisa Davis",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.471
+              },
+              {
+                "source": "doc:124",
+                "case_id": "HRF-2024-0042",
+                "client_name": "Maria Martinez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.466
+              },
+              {
+                "source": "doc:125",
+                "case_id": "HRF-2024-0015",
+                "client_name": "James Johnson",
+                "doc_label": "Incident report",
+                "similarity": 0.411
+              },
+              {
+                "source": "doc:129",
+                "case_id": "HRF-2024-0019",
+                "client_name": "Robert Williams",
+                "doc_label": "Incident report",
+                "similarity": 0.378
+              }
+            ],
+            "ms": 616,
+            "ok": true
+          },
+          {
+            "tool": "search_documents",
+            "reason": "Look for further prognosis reports stating a client has been unable to return to work.",
+            "input": {
+              "query": "The client has been unable to return to work since the date of the incident",
+              "top_k": 10
+            },
+            "query": "The client has been unable to return to work since the date of the incident",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 312,
+            "chunks": [
+              {
+                "source": "doc:128",
+                "case_id": "HRF-2024-0015",
+                "client_name": "James Johnson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.578
+              },
+              {
+                "source": "doc:161",
+                "case_id": "HRF-2024-0072",
+                "client_name": "Daniel Martin",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.576
+              },
+              {
+                "source": "doc:200",
+                "case_id": "HRF-2024-0086",
+                "client_name": "Dorothy Rodriguez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.569
+              },
+              {
+                "source": "doc:144",
+                "case_id": "HRF-2024-0051",
+                "client_name": "Karen Perez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.568
+              },
+              {
+                "source": "doc:124",
+                "case_id": "HRF-2024-0042",
+                "client_name": "Maria Martinez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.563
+              },
+              {
+                "source": "doc:174",
+                "case_id": "HRF-2024-0077",
+                "client_name": "Lisa Davis",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.561
+              },
+              {
+                "source": "doc:193",
+                "case_id": "HRF-2024-0084",
+                "client_name": "Margaret Wilson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.561
+              },
+              {
+                "source": "doc:134",
+                "case_id": "HRF-2024-0028",
+                "client_name": "David Robinson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.561
+              },
+              {
+                "source": "doc:125",
+                "case_id": "HRF-2024-0015",
+                "client_name": "James Johnson",
+                "doc_label": "Incident report",
+                "similarity": 0.504
+              },
+              {
+                "source": "doc:188",
+                "case_id": "HRF-2024-0083",
+                "client_name": "Mark Walker",
+                "doc_label": "Incident report",
+                "similarity": 0.492
+              }
+            ],
+            "ms": 731,
+            "ok": true
+          }
+        ],
+        "model_calls": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 1858,
+            "input_tokens": 94,
+            "output_tokens": 197,
+            "cache_read_tokens": 3200
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 1758,
+            "input_tokens": 2883,
+            "output_tokens": 259,
+            "cache_read_tokens": 3997
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "ms": 4932,
+            "input_tokens": 5749,
+            "output_tokens": 1054,
+            "cache_read_tokens": 3997
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "effort": "medium",
+        "history_turns": 0,
+        "total_ms": 9895,
+        "cost_usd": 0.00174
+      },
+      "model_calls": 3,
+      "usage": {
+        "claude-haiku-5-5": {
+          "input_tokens": 8726,
+          "output_tokens": 1510,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11194
+        },
+        "text-embedding-3-small": {
+          "input_tokens": 33,
+          "output_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      },
+      "ms": 9895,
+      "cost_usd": 0.00174,
+      "judge_cost_usd": 0.00017
+    },
+    {
+      "id": "d03",
+      "attempt": 1,
+      "category": "document",
+      "turns": [
+        "How many months of treatment is David Robinson expected to need?"
+      ],
+      "answers": [
+        "The prognosis on file estimates about 23 months. The prognosis indicates that David Robinson will require ongoing medical treatment for an estimated 23 months. That report was written by Dr. Alicia Fernandez, who has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline. This is the case HRF-2024-0028."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok",
+        "strict_pass": true
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "citations_grade": {
+        "scored": true,
+        "count": 2,
+        "bound": 2,
+        "on_target": 2,
+        "off_target": [],
+        "pass": true,
+        "recall": 1,
+        "unsupported": []
+      },
+      "citations": [
+        {
+          "source": "doc:134",
+          "kind": "document",
+          "case_id": "HRF-2024-0028",
+          "cited_text": "The prognosis indicates that David Robinson will require ongoing medical treatment for an estimated 23 months."
+        },
+        {
+          "source": "doc:134",
+          "kind": "document",
+          "case_id": "HRF-2024-0028",
+          "cited_text": "Dr. Alicia Fernandez has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline."
+        }
+      ],
+      "retrieved_cases": [
+        "HRF-2024-0028",
+        "HRF-2024-0072",
+        "HRF-2024-0086",
+        "HRF-2024-0071"
+      ],
+      "trace": {
+        "steps": [
+          {
+            "tool": "get_case",
+            "reason": "Look up David Robinson's case record and its documents.",
+            "input": {
+              "client_name": "David Robinson"
+            },
+            "filters": [
+              "client name contains \"David Robinson\""
+            ],
+            "records_checked": 30,
+            "records_unit": "case records",
+            "matched": 1,
+            "passages": 4,
+            "ms": 2001,
+            "ok": true
+          },
+          {
+            "tool": "search_documents",
+            "reason": "Find any statement of expected treatment duration or recovery timeline for David Robinson.",
+            "input": {
+              "query": "David Robinson expected months of treatment and recovery timeline"
+            },
+            "query": "David Robinson expected months of treatment and recovery timeline",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 6,
+            "embed_ms": 325,
+            "chunks": [
+              {
+                "source": "doc:134",
+                "case_id": "HRF-2024-0028",
+                "client_name": "David Robinson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.707
+              },
+              {
+                "source": "doc:132",
+                "case_id": "HRF-2024-0028",
+                "client_name": "David Robinson",
+                "doc_label": "Treatment notes",
+                "similarity": 0.622
+              },
+              {
+                "source": "doc:161",
+                "case_id": "HRF-2024-0072",
+                "client_name": "Daniel Martin",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.552
+              },
+              {
+                "source": "doc:200",
+                "case_id": "HRF-2024-0086",
+                "client_name": "Dorothy Rodriguez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.549
+              },
+              {
+                "source": "doc:131",
+                "case_id": "HRF-2024-0028",
+                "client_name": "David Robinson",
+                "doc_label": "Incident report",
+                "similarity": 0.531
+              },
+              {
+                "source": "doc:156",
+                "case_id": "HRF-2024-0071",
+                "client_name": "Ashley Robinson",
+                "doc_label": "Treatment notes",
+                "similarity": 0.531
+              }
+            ],
+            "ms": 4719,
+            "ok": true
+          }
+        ],
+        "model_calls": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 1749,
+            "input_tokens": 94,
+            "output_tokens": 282,
+            "cache_read_tokens": 3200
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "ms": 2188,
+            "input_tokens": 3332,
+            "output_tokens": 390,
+            "cache_read_tokens": 3997
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "effort": "medium",
+        "history_turns": 0,
+        "total_ms": 8656,
+        "cost_usd": 0.00075
+      },
+      "model_calls": 2,
+      "usage": {
+        "claude-haiku-5-5": {
+          "input_tokens": 3426,
+          "output_tokens": 672,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 7197
+        },
+        "text-embedding-3-small": {
+          "input_tokens": 9,
+          "output_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      },
+      "ms": 8656,
+      "cost_usd": 0.00075,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "d04",
+      "attempt": 1,
+      "category": "document",
+      "turns": [
+        "Which clients are expected to need more than a year of ongoing treatment?"
+      ],
+      "answers": [
+        "Three clients are expected to need more than a year of ongoing treatment, based on their prognosis reports:\n\n- Daniel Martin (HRF-2024-0072) has a forecast of ongoing medical treatment for an estimated 21 months.\n- Dorothy Rodriguez (HRF-2024-0086) is projected at 23 months of care, per the prognosis indicating ongoing medical treatment for an estimated 23 months.\n- David Robinson (HRF-2024-0028) carries the same 23-month estimate in his prognosis, which lists 23 months of ongoing medical treatment.\n\nThe other prognosis reports I found estimate 11 months or less. My search only returns top matches, so I may not have reached every prognosis report on file."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0072",
+            "HRF-2024-0086",
+            "HRF-2024-0028"
+          ],
+          "context": [],
+          "figure": null
+        }
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "citations_grade": {
+        "scored": true,
+        "count": 3,
+        "bound": 3,
+        "on_target": 3,
+        "off_target": [],
+        "pass": true,
+        "recall": 1,
+        "unsupported": []
+      },
+      "citations": [
+        {
+          "source": "doc:161",
+          "kind": "document",
+          "case_id": "HRF-2024-0072",
+          "cited_text": "The prognosis indicates that Daniel Martin will require ongoing medical treatment for an estimated 21 months."
+        },
+        {
+          "source": "doc:200",
+          "kind": "document",
+          "case_id": "HRF-2024-0086",
+          "cited_text": "The prognosis indicates that Dorothy Rodriguez will require ongoing medical treatment for an estimated 23 months."
+        },
+        {
+          "source": "doc:134",
+          "kind": "document",
+          "case_id": "HRF-2024-0028",
+          "cited_text": "The prognosis indicates that David Robinson will require ongoing medical treatment for an estimated 23 months."
+        }
+      ],
+      "retrieved_cases": [
+        "HRF-2024-0015",
+        "HRF-2024-0072",
+        "HRF-2024-0086",
+        "HRF-2024-0051",
+        "HRF-2024-0042",
+        "HRF-2024-0084",
+        "HRF-2024-0028",
+        "HRF-2024-0077",
+        "HRF-2024-0079",
+        "HRF-2024-0080",
+        "HRF-2024-0070"
+      ],
+      "trace": {
+        "steps": [
+          {
+            "tool": "search_documents",
+            "reason": "Prognosis passages that state expected duration of ongoing treatment longer than one year.",
+            "input": {
+              "query": "prognosis expected to need more than one year of ongoing treatment",
+              "top_k": 10
+            },
+            "query": "prognosis expected to need more than one year of ongoing treatment",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 326,
+            "chunks": [
+              {
+                "source": "doc:128",
+                "case_id": "HRF-2024-0015",
+                "client_name": "James Johnson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.486
+              },
+              {
+                "source": "doc:161",
+                "case_id": "HRF-2024-0072",
+                "client_name": "Daniel Martin",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.473
+              },
+              {
+                "source": "doc:200",
+                "case_id": "HRF-2024-0086",
+                "client_name": "Dorothy Rodriguez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.47
+              },
+              {
+                "source": "doc:144",
+                "case_id": "HRF-2024-0051",
+                "client_name": "Karen Perez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.466
+              },
+              {
+                "source": "doc:124",
+                "case_id": "HRF-2024-0042",
+                "client_name": "Maria Martinez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.463
+              },
+              {
+                "source": "doc:193",
+                "case_id": "HRF-2024-0084",
+                "client_name": "Margaret Wilson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.46
+              },
+              {
+                "source": "doc:134",
+                "case_id": "HRF-2024-0028",
+                "client_name": "David Robinson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.458
+              },
+              {
+                "source": "doc:174",
+                "case_id": "HRF-2024-0077",
+                "client_name": "Lisa Davis",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.446
+              },
+              {
+                "source": "doc:179",
+                "case_id": "HRF-2024-0079",
+                "client_name": "Jennifer Rodriguez",
+                "doc_label": "Treatment notes",
+                "similarity": 0.404
+              },
+              {
+                "source": "doc:181",
+                "case_id": "HRF-2024-0080",
+                "client_name": "Kevin Brown",
+                "doc_label": "Treatment notes",
+                "similarity": 0.403
+              }
+            ],
+            "ms": 816,
+            "ok": true
+          },
+          {
+            "tool": "search_documents",
+            "reason": "Find further prognosis reports with long estimated treatment durations.",
+            "input": {
+              "query": "prognosis indicates client will require ongoing medical treatment for an estimated months",
+              "top_k": 10
+            },
+            "query": "prognosis indicates client will require ongoing medical treatment for an estimated months",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 293,
+            "chunks": [
+              {
+                "source": "doc:128",
+                "case_id": "HRF-2024-0015",
+                "client_name": "James Johnson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.566
+              },
+              {
+                "source": "doc:144",
+                "case_id": "HRF-2024-0051",
+                "client_name": "Karen Perez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.558
+              },
+              {
+                "source": "doc:161",
+                "case_id": "HRF-2024-0072",
+                "client_name": "Daniel Martin",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.548
+              },
+              {
+                "source": "doc:124",
+                "case_id": "HRF-2024-0042",
+                "client_name": "Maria Martinez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.545
+              },
+              {
+                "source": "doc:200",
+                "case_id": "HRF-2024-0086",
+                "client_name": "Dorothy Rodriguez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.541
+              },
+              {
+                "source": "doc:193",
+                "case_id": "HRF-2024-0084",
+                "client_name": "Margaret Wilson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.532
+              },
+              {
+                "source": "doc:174",
+                "case_id": "HRF-2024-0077",
+                "client_name": "Lisa Davis",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.524
+              },
+              {
+                "source": "doc:134",
+                "case_id": "HRF-2024-0028",
+                "client_name": "David Robinson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.519
+              },
+              {
+                "source": "doc:181",
+                "case_id": "HRF-2024-0080",
+                "client_name": "Kevin Brown",
+                "doc_label": "Treatment notes",
+                "similarity": 0.445
+              },
+              {
+                "source": "doc:142",
+                "case_id": "HRF-2024-0051",
+                "client_name": "Karen Perez",
+                "doc_label": "Treatment notes",
+                "similarity": 0.436
+              }
+            ],
+            "ms": 763,
+            "ok": true
+          },
+          {
+            "tool": "search_documents",
+            "reason": "Find prognosis passages describing multi-year or long-term treatment needs.",
+            "input": {
+              "query": "long-term treatment expected for years, extended recovery timeline beyond a year",
+              "top_k": 10
+            },
+            "query": "long-term treatment expected for years, extended recovery timeline beyond a year",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 298,
+            "chunks": [
+              {
+                "source": "doc:128",
+                "case_id": "HRF-2024-0015",
+                "client_name": "James Johnson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.432
+              },
+              {
+                "source": "doc:161",
+                "case_id": "HRF-2024-0072",
+                "client_name": "Daniel Martin",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.43
+              },
+              {
+                "source": "doc:124",
+                "case_id": "HRF-2024-0042",
+                "client_name": "Maria Martinez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.425
+              },
+              {
+                "source": "doc:144",
+                "case_id": "HRF-2024-0051",
+                "client_name": "Karen Perez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.421
+              },
+              {
+                "source": "doc:193",
+                "case_id": "HRF-2024-0084",
+                "client_name": "Margaret Wilson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.413
+              },
+              {
+                "source": "doc:174",
+                "case_id": "HRF-2024-0077",
+                "client_name": "Lisa Davis",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.413
+              },
+              {
+                "source": "doc:134",
+                "case_id": "HRF-2024-0028",
+                "client_name": "David Robinson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.413
+              },
+              {
+                "source": "doc:200",
+                "case_id": "HRF-2024-0086",
+                "client_name": "Dorothy Rodriguez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.413
+              },
+              {
+                "source": "doc:154",
+                "case_id": "HRF-2024-0070",
+                "client_name": "Daniel Thompson",
+                "doc_label": "Treatment notes",
+                "similarity": 0.358
+              },
+              {
+                "source": "doc:181",
+                "case_id": "HRF-2024-0080",
+                "client_name": "Kevin Brown",
+                "doc_label": "Treatment notes",
+                "similarity": 0.357
+              }
+            ],
+            "ms": 827,
+            "ok": true
+          }
+        ],
+        "model_calls": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 2197,
+            "input_tokens": 98,
+            "output_tokens": 190,
+            "cache_read_tokens": 3200
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 2237,
+            "input_tokens": 2778,
+            "output_tokens": 393,
+            "cache_read_tokens": 3997
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "ms": 3296,
+            "input_tokens": 8203,
+            "output_tokens": 626,
+            "cache_read_tokens": 3997
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "effort": "medium",
+        "history_turns": 0,
+        "total_ms": 9373,
+        "cost_usd": 0.00183
+      },
+      "model_calls": 3,
+      "usage": {
+        "claude-haiku-5-5": {
+          "input_tokens": 11079,
+          "output_tokens": 1209,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11194
+        },
+        "text-embedding-3-small": {
+          "input_tokens": 40,
+          "output_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      },
+      "ms": 9373,
+      "cost_usd": 0.00183,
+      "judge_cost_usd": 0.00012
+    },
+    {
+      "id": "d05",
+      "attempt": 1,
+      "category": "document",
+      "turns": [
+        "According to the prognosis reports, who has the shortest expected recovery?"
+      ],
+      "answers": [
+        "The shortest expected recovery in the prognosis reports I could retrieve is six months, shared by two clients:\n\n- Maria Martinez (HRF-2024-0042): The prognosis indicates that Maria Martinez will require ongoing medical treatment for an estimated 6 months.\n- Margaret Wilson (HRF-2024-0084): The prognosis indicates that Margaret Wilson will require ongoing medical treatment for an estimated 6 months.\n\nThe next shortest I found were Karen Perez (HRF-2024-0051), at an estimated 10 months, and James Johnson (HRF-2024-0015), at an estimated 10 months. Search returns only the top matches, so I can't rule out a shorter estimate in a report I didn't retrieve."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok",
+        "strict_pass": false,
+        "claims": {
+          "cases": [
+            "HRF-2024-0042",
+            "HRF-2024-0084"
+          ],
+          "context": [
+            "HRF-2024-0051",
+            "HRF-2024-0015"
+          ],
+          "figure": 6
+        }
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "citations_grade": {
+        "scored": true,
+        "count": 4,
+        "bound": 4,
+        "on_target": 2,
+        "off_target": [
+          "HRF-2024-0051",
+          "HRF-2024-0015"
+        ],
+        "pass": true,
+        "recall": 1,
+        "unsupported": []
+      },
+      "citations": [
+        {
+          "source": "doc:124",
+          "kind": "document",
+          "case_id": "HRF-2024-0042",
+          "cited_text": "The prognosis indicates that Maria Martinez will require ongoing medical treatment for an estimated 6 months."
+        },
+        {
+          "source": "doc:193",
+          "kind": "document",
+          "case_id": "HRF-2024-0084",
+          "cited_text": "The prognosis indicates that Margaret Wilson will require ongoing medical treatment for an estimated 6 months."
+        },
+        {
+          "source": "doc:144",
+          "kind": "document",
+          "case_id": "HRF-2024-0051",
+          "cited_text": "The prognosis indicates that Karen Perez will require ongoing medical treatment for an estimated 10 months."
+        },
+        {
+          "source": "doc:128",
+          "kind": "document",
+          "case_id": "HRF-2024-0015",
+          "cited_text": "The prognosis indicates that James Johnson will require ongoing medical treatment for an estimated 10 months."
+        }
+      ],
+      "retrieved_cases": [
+        "HRF-2024-0015",
+        "HRF-2024-0051",
+        "HRF-2024-0042",
+        "HRF-2024-0072",
+        "HRF-2024-0028",
+        "HRF-2024-0084",
+        "HRF-2024-0086",
+        "HRF-2024-0077",
+        "HRF-2024-0070",
+        "HRF-2024-0074",
+        "HRF-2024-0080"
+      ],
+      "trace": {
+        "steps": [
+          {
+            "tool": "search_documents",
+            "reason": "Find prognosis reports that state expected recovery time for each case.",
+            "input": {
+              "query": "prognosis expected recovery time months",
+              "top_k": 10
+            },
+            "query": "prognosis expected recovery time months",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 320,
+            "chunks": [
+              {
+                "source": "doc:128",
+                "case_id": "HRF-2024-0015",
+                "client_name": "James Johnson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.564
+              },
+              {
+                "source": "doc:144",
+                "case_id": "HRF-2024-0051",
+                "client_name": "Karen Perez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.544
+              },
+              {
+                "source": "doc:124",
+                "case_id": "HRF-2024-0042",
+                "client_name": "Maria Martinez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.544
+              },
+              {
+                "source": "doc:161",
+                "case_id": "HRF-2024-0072",
+                "client_name": "Daniel Martin",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.536
+              },
+              {
+                "source": "doc:134",
+                "case_id": "HRF-2024-0028",
+                "client_name": "David Robinson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.534
+              },
+              {
+                "source": "doc:193",
+                "case_id": "HRF-2024-0084",
+                "client_name": "Margaret Wilson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.524
+              },
+              {
+                "source": "doc:200",
+                "case_id": "HRF-2024-0086",
+                "client_name": "Dorothy Rodriguez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.521
+              },
+              {
+                "source": "doc:174",
+                "case_id": "HRF-2024-0077",
+                "client_name": "Lisa Davis",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.517
+              },
+              {
+                "source": "doc:154",
+                "case_id": "HRF-2024-0070",
+                "client_name": "Daniel Thompson",
+                "doc_label": "Treatment notes",
+                "similarity": 0.402
+              },
+              {
+                "source": "doc:165",
+                "case_id": "HRF-2024-0074",
+                "client_name": "Patricia Moore",
+                "doc_label": "Treatment notes",
+                "similarity": 0.385
+              }
+            ],
+            "ms": 3680,
+            "ok": true
+          },
+          {
+            "tool": "search_documents",
+            "reason": "Check for other prognosis reports with shorter recovery estimates, such as 3 to 5 months.",
+            "input": {
+              "query": "prognosis indicates client will require ongoing medical treatment for an estimated months",
+              "top_k": 10
+            },
+            "query": "prognosis indicates client will require ongoing medical treatment for an estimated months",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 299,
+            "chunks": [
+              {
+                "source": "doc:128",
+                "case_id": "HRF-2024-0015",
+                "client_name": "James Johnson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.566
+              },
+              {
+                "source": "doc:144",
+                "case_id": "HRF-2024-0051",
+                "client_name": "Karen Perez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.558
+              },
+              {
+                "source": "doc:161",
+                "case_id": "HRF-2024-0072",
+                "client_name": "Daniel Martin",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.548
+              },
+              {
+                "source": "doc:124",
+                "case_id": "HRF-2024-0042",
+                "client_name": "Maria Martinez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.545
+              },
+              {
+                "source": "doc:200",
+                "case_id": "HRF-2024-0086",
+                "client_name": "Dorothy Rodriguez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.541
+              },
+              {
+                "source": "doc:193",
+                "case_id": "HRF-2024-0084",
+                "client_name": "Margaret Wilson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.532
+              },
+              {
+                "source": "doc:174",
+                "case_id": "HRF-2024-0077",
+                "client_name": "Lisa Davis",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.524
+              },
+              {
+                "source": "doc:134",
+                "case_id": "HRF-2024-0028",
+                "client_name": "David Robinson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.519
+              },
+              {
+                "source": "doc:181",
+                "case_id": "HRF-2024-0080",
+                "client_name": "Kevin Brown",
+                "doc_label": "Treatment notes",
+                "similarity": 0.445
+              },
+              {
+                "source": "doc:142",
+                "case_id": "HRF-2024-0051",
+                "client_name": "Karen Perez",
+                "doc_label": "Treatment notes",
+                "similarity": 0.436
+              }
+            ],
+            "ms": 874,
+            "ok": true
+          },
+          {
+            "tool": "search_documents",
+            "reason": "Look for prognosis reports giving short recovery periods in weeks or a few months.",
+            "input": {
+              "query": "estimated 3 months 4 months 5 months recovery prognosis",
+              "top_k": 10
+            },
+            "query": "estimated 3 months 4 months 5 months recovery prognosis",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 309,
+            "chunks": [
+              {
+                "source": "doc:128",
+                "case_id": "HRF-2024-0015",
+                "client_name": "James Johnson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.522
+              },
+              {
+                "source": "doc:124",
+                "case_id": "HRF-2024-0042",
+                "client_name": "Maria Martinez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.521
+              },
+              {
+                "source": "doc:144",
+                "case_id": "HRF-2024-0051",
+                "client_name": "Karen Perez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.513
+              },
+              {
+                "source": "doc:161",
+                "case_id": "HRF-2024-0072",
+                "client_name": "Daniel Martin",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.504
+              },
+              {
+                "source": "doc:134",
+                "case_id": "HRF-2024-0028",
+                "client_name": "David Robinson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.49
+              },
+              {
+                "source": "doc:193",
+                "case_id": "HRF-2024-0084",
+                "client_name": "Margaret Wilson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.488
+              },
+              {
+                "source": "doc:174",
+                "case_id": "HRF-2024-0077",
+                "client_name": "Lisa Davis",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.478
+              },
+              {
+                "source": "doc:200",
+                "case_id": "HRF-2024-0086",
+                "client_name": "Dorothy Rodriguez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.478
+              },
+              {
+                "source": "doc:154",
+                "case_id": "HRF-2024-0070",
+                "client_name": "Daniel Thompson",
+                "doc_label": "Treatment notes",
+                "similarity": 0.368
+              },
+              {
+                "source": "doc:181",
+                "case_id": "HRF-2024-0080",
+                "client_name": "Kevin Brown",
+                "doc_label": "Treatment notes",
+                "similarity": 0.36
+              }
+            ],
+            "ms": 1022,
+            "ok": true
+          }
+        ],
+        "model_calls": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 1595,
+            "input_tokens": 98,
+            "output_tokens": 164,
+            "cache_read_tokens": 3200
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 2029,
+            "input_tokens": 2765,
+            "output_tokens": 363,
+            "cache_read_tokens": 3997
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "ms": 2642,
+            "input_tokens": 8160,
+            "output_tokens": 511,
+            "cache_read_tokens": 3997
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "effort": "medium",
+        "history_turns": 0,
+        "total_ms": 10968,
+        "cost_usd": 0.00173
+      },
+      "model_calls": 3,
+      "usage": {
+        "claude-haiku-5-5": {
+          "input_tokens": 11023,
+          "output_tokens": 1038,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11194
+        },
+        "text-embedding-3-small": {
+          "input_tokens": 33,
+          "output_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      },
+      "ms": 10968,
+      "cost_usd": 0.00173,
+      "judge_cost_usd": 0.00013
+    },
+    {
+      "id": "d06",
+      "attempt": 1,
+      "category": "document",
+      "turns": [
+        "What does Maria Martinez's prognosis say about her ability to work?"
+      ],
+      "answers": [
+        "Her prognosis report says she has not been able to work since the accident. The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities. The same report estimates that Maria Martinez will require ongoing medical treatment for an estimated 6 months. This is Maria Martinez's case, HRF-2024-0042."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok",
+        "strict_pass": true
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "citations_grade": {
+        "scored": true,
+        "count": 2,
+        "bound": 2,
+        "on_target": 2,
+        "off_target": [],
+        "pass": true,
+        "recall": 1,
+        "unsupported": []
+      },
+      "citations": [
+        {
+          "source": "doc:124",
+          "kind": "document",
+          "case_id": "HRF-2024-0042",
+          "cited_text": "The client has been unable to return to work since the date of the incident and continues to experience significant limitations in daily activities."
+        },
+        {
+          "source": "doc:124",
+          "kind": "document",
+          "case_id": "HRF-2024-0042",
+          "cited_text": "The prognosis indicates that Maria Martinez will require ongoing medical treatment for an estimated 6 months."
+        }
+      ],
+      "retrieved_cases": [
+        "HRF-2024-0042"
+      ],
+      "trace": {
+        "steps": [
+          {
+            "tool": "get_case",
+            "reason": "Look up Maria Martinez's record and documents to find her prognosis on work ability.",
+            "input": {
+              "client_name": "Maria Martinez"
+            },
+            "filters": [
+              "client name contains \"Maria Martinez\""
+            ],
+            "records_checked": 30,
+            "records_unit": "case records",
+            "matched": 1,
+            "passages": 4,
+            "ms": 2253,
+            "ok": true
+          }
+        ],
+        "model_calls": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 1217,
+            "input_tokens": 98,
+            "output_tokens": 103,
+            "cache_read_tokens": 3200
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "ms": 2645,
+            "input_tokens": 1633,
+            "output_tokens": 460,
+            "cache_read_tokens": 3997
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "effort": "medium",
+        "history_turns": 0,
+        "total_ms": 6115,
+        "cost_usd": 0.00053
+      },
+      "model_calls": 2,
+      "usage": {
+        "claude-haiku-5-5": {
+          "input_tokens": 1731,
+          "output_tokens": 563,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 7197
+        }
+      },
+      "ms": 6115,
+      "cost_usd": 0.00053,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "d07",
+      "attempt": 1,
+      "category": "document",
+      "turns": [
+        "What treatment is Daniel Thompson getting while he waits for surgery?"
+      ],
+      "answers": [
+        "Daniel Thompson (HRF-2024-0070) is on non-surgical care for now. His treatment notes say he is currently undergoing conservative treatment while awaiting the surgical date. The notes also record that pre-operative assessments have been completed. His surgery is scheduled with Dr. Natalie Cross at Suncoast Rehabilitation Center."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok",
+        "strict_pass": true
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "citations_grade": {
+        "scored": true,
+        "count": 3,
+        "bound": 3,
+        "on_target": 3,
+        "off_target": [],
+        "pass": true,
+        "recall": 1,
+        "unsupported": []
+      },
+      "citations": [
+        {
+          "source": "doc:154",
+          "kind": "document",
+          "case_id": "HRF-2024-0070",
+          "cited_text": "The client is currently undergoing conservative treatment while awaiting the surgical date."
+        },
+        {
+          "source": "doc:154",
+          "kind": "document",
+          "case_id": "HRF-2024-0070",
+          "cited_text": "Pre-operative assessments have been completed."
+        },
+        {
+          "source": "doc:154",
+          "kind": "document",
+          "case_id": "HRF-2024-0070",
+          "cited_text": "Surgery for Daniel Thompson has been scheduled with Dr. Natalie Cross at Suncoast Rehabilitation Center."
+        }
+      ],
+      "retrieved_cases": [
+        "HRF-2024-0070"
+      ],
+      "trace": {
+        "steps": [
+          {
+            "tool": "get_case",
+            "reason": "Look up Daniel Thompson's full case record and documents to find his treatment while awaiting surgery.",
+            "input": {
+              "client_name": "Daniel Thompson"
+            },
+            "filters": [
+              "client name contains \"Daniel Thompson\""
+            ],
+            "records_checked": 30,
+            "records_unit": "case records",
+            "matched": 1,
+            "passages": 2,
+            "ms": 741,
+            "ok": true
+          }
+        ],
+        "model_calls": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 1199,
+            "input_tokens": 100,
+            "output_tokens": 110,
+            "cache_read_tokens": 3200
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "ms": 2197,
+            "input_tokens": 1159,
+            "output_tokens": 364,
+            "cache_read_tokens": 3997
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "effort": "medium",
+        "history_turns": 0,
+        "total_ms": 4139,
+        "cost_usd": 0.00043
+      },
+      "model_calls": 2,
+      "usage": {
+        "claude-haiku-5-5": {
+          "input_tokens": 1259,
+          "output_tokens": 474,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 7197
+        }
+      },
+      "ms": 4139,
+      "cost_usd": 0.00043,
+      "judge_cost_usd": 0
+    },
+    {
+      "id": "d08",
+      "attempt": 1,
+      "category": "document",
+      "turns": [
+        "Which clients hurt their head?"
+      ],
+      "answers": [
+        "Four clients have documented head injuries. The document search returns only the top matches, so this list may not be exhaustive.\n\n- Susan Brown (HRF-2024-0050): Her incident report records a brain injury alongside post-concussion syndrome.\n- Susan Wright (HRF-2024-0082): A traumatic brain injury with post-concussion syndrome is listed for this client.\n- Sarah Nguyen (HRF-2024-0036): Head trauma from a falling ceiling fixture is noted in her file.\n- Margaret Wilson (HRF-2024-0084): A concussion and a cervical sprain appear in her incident report."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0050",
+            "HRF-2024-0082",
+            "HRF-2024-0036",
+            "HRF-2024-0084"
+          ],
+          "context": [],
+          "figure": 4
+        }
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "citations_grade": {
+        "scored": true,
+        "count": 4,
+        "bound": 4,
+        "on_target": 4,
+        "off_target": [],
+        "pass": true,
+        "recall": 1,
+        "unsupported": []
+      },
+      "citations": [
+        {
+          "source": "doc:138",
+          "kind": "document",
+          "case_id": "HRF-2024-0050",
+          "cited_text": "The client sustained traumatic brain injury with post-concussion syndrome."
+        },
+        {
+          "source": "doc:186",
+          "kind": "document",
+          "case_id": "HRF-2024-0082",
+          "cited_text": "The client sustained traumatic brain injury with post-concussion syndrome."
+        },
+        {
+          "source": "doc:135",
+          "kind": "document",
+          "case_id": "HRF-2024-0036",
+          "cited_text": "The client sustained head trauma from falling ceiling fixture."
+        },
+        {
+          "source": "doc:190",
+          "kind": "document",
+          "case_id": "HRF-2024-0084",
+          "cited_text": "The client sustained concussion and cervical sprain."
+        }
+      ],
+      "retrieved_cases": [
+        "HRF-2024-0050",
+        "HRF-2024-0082",
+        "HRF-2024-0036",
+        "HRF-2024-0070",
+        "HRF-2024-0084",
+        "HRF-2024-0053",
+        "HRF-2024-0028",
+        "HRF-2024-0019",
+        "HRF-2024-0069",
+        "HRF-2024-0085",
+        "HRF-2024-0081",
+        "HRF-2024-0072",
+        "HRF-2024-0089",
+        "HRF-2024-0083"
+      ],
+      "trace": {
+        "steps": [
+          {
+            "tool": "search_documents",
+            "reason": "Injury descriptions aren't a structured filter, so I need to search the documents for head injuries.",
+            "input": {
+              "query": "head injury, hit head, concussion, skull fracture, traumatic brain injury",
+              "top_k": 10
+            },
+            "query": "head injury, hit head, concussion, skull fracture, traumatic brain injury",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 316,
+            "chunks": [
+              {
+                "source": "doc:138",
+                "case_id": "HRF-2024-0050",
+                "client_name": "Susan Brown",
+                "doc_label": "Incident report",
+                "similarity": 0.463
+              },
+              {
+                "source": "doc:186",
+                "case_id": "HRF-2024-0082",
+                "client_name": "Susan Wright",
+                "doc_label": "Incident report",
+                "similarity": 0.434
+              },
+              {
+                "source": "doc:135",
+                "case_id": "HRF-2024-0036",
+                "client_name": "Sarah Nguyen",
+                "doc_label": "Incident report",
+                "similarity": 0.373
+              },
+              {
+                "source": "doc:153",
+                "case_id": "HRF-2024-0070",
+                "client_name": "Daniel Thompson",
+                "doc_label": "Incident report",
+                "similarity": 0.35
+              },
+              {
+                "source": "doc:190",
+                "case_id": "HRF-2024-0084",
+                "client_name": "Margaret Wilson",
+                "doc_label": "Incident report",
+                "similarity": 0.337
+              },
+              {
+                "source": "doc:147",
+                "case_id": "HRF-2024-0053",
+                "client_name": "Michael Nguyen",
+                "doc_label": "Incident report",
+                "similarity": 0.32
+              },
+              {
+                "source": "doc:131",
+                "case_id": "HRF-2024-0028",
+                "client_name": "David Robinson",
+                "doc_label": "Incident report",
+                "similarity": 0.308
+              },
+              {
+                "source": "doc:129",
+                "case_id": "HRF-2024-0019",
+                "client_name": "Robert Williams",
+                "doc_label": "Incident report",
+                "similarity": 0.294
+              },
+              {
+                "source": "doc:150",
+                "case_id": "HRF-2024-0069",
+                "client_name": "Robert Jackson",
+                "doc_label": "Incident report",
+                "similarity": 0.291
+              },
+              {
+                "source": "doc:194",
+                "case_id": "HRF-2024-0085",
+                "client_name": "Joseph Anderson",
+                "doc_label": "Incident report",
+                "similarity": 0.29
+              }
+            ],
+            "ms": 3495,
+            "ok": true
+          },
+          {
+            "tool": "search_documents",
+            "reason": "Checking for other clients whose documents describe head injuries in different wording.",
+            "input": {
+              "query": "struck head, head laceration, brain bleeding, head and neck trauma",
+              "top_k": 10
+            },
+            "query": "struck head, head laceration, brain bleeding, head and neck trauma",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 320,
+            "chunks": [
+              {
+                "source": "doc:138",
+                "case_id": "HRF-2024-0050",
+                "client_name": "Susan Brown",
+                "doc_label": "Incident report",
+                "similarity": 0.429
+              },
+              {
+                "source": "doc:135",
+                "case_id": "HRF-2024-0036",
+                "client_name": "Sarah Nguyen",
+                "doc_label": "Incident report",
+                "similarity": 0.402
+              },
+              {
+                "source": "doc:186",
+                "case_id": "HRF-2024-0082",
+                "client_name": "Susan Wright",
+                "doc_label": "Incident report",
+                "similarity": 0.393
+              },
+              {
+                "source": "doc:183",
+                "case_id": "HRF-2024-0081",
+                "client_name": "Mark Jones",
+                "doc_label": "Incident report",
+                "similarity": 0.346
+              },
+              {
+                "source": "doc:147",
+                "case_id": "HRF-2024-0053",
+                "client_name": "Michael Nguyen",
+                "doc_label": "Incident report",
+                "similarity": 0.342
+              },
+              {
+                "source": "doc:158",
+                "case_id": "HRF-2024-0072",
+                "client_name": "Daniel Martin",
+                "doc_label": "Incident report",
+                "similarity": 0.339
+              },
+              {
+                "source": "doc:206",
+                "case_id": "HRF-2024-0089",
+                "client_name": "Sarah Thompson",
+                "doc_label": "Incident report",
+                "similarity": 0.337
+              },
+              {
+                "source": "doc:194",
+                "case_id": "HRF-2024-0085",
+                "client_name": "Joseph Anderson",
+                "doc_label": "Incident report",
+                "similarity": 0.324
+              },
+              {
+                "source": "doc:153",
+                "case_id": "HRF-2024-0070",
+                "client_name": "Daniel Thompson",
+                "doc_label": "Incident report",
+                "similarity": 0.319
+              },
+              {
+                "source": "doc:188",
+                "case_id": "HRF-2024-0083",
+                "client_name": "Mark Walker",
+                "doc_label": "Incident report",
+                "similarity": 0.314
+              }
+            ],
+            "ms": 904,
+            "ok": true
+          }
+        ],
+        "model_calls": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 1584,
+            "input_tokens": 86,
+            "output_tokens": 211,
+            "cache_read_tokens": 3200
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 2220,
+            "input_tokens": 2988,
+            "output_tokens": 331,
+            "cache_read_tokens": 3997
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "ms": 3492,
+            "input_tokens": 6029,
+            "output_tokens": 735,
+            "cache_read_tokens": 3997
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "effort": "medium",
+        "history_turns": 0,
+        "total_ms": 11695,
+        "cost_usd": 0.00166
+      },
+      "model_calls": 3,
+      "usage": {
+        "claude-haiku-5-5": {
+          "input_tokens": 9103,
+          "output_tokens": 1277,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11194
+        },
+        "text-embedding-3-small": {
+          "input_tokens": 30,
+          "output_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      },
+      "ms": 11695,
+      "cost_usd": 0.00166,
+      "judge_cost_usd": 0.00012
+    },
+    {
+      "id": "d09",
+      "attempt": 1,
+      "category": "document",
+      "turns": [
+        "Which clients have neck injuries?"
+      ],
+      "answers": [
+        "Five clients have neck or cervical injuries in their case documents:\n\n- Michael Nguyen (HRF-2024-0053): The client sustained whiplash with cervical strain and thoracic spine compression.\n- Jennifer Rodriguez (HRF-2024-0079): The client sustained cervical disc herniation at C4-C5 and C5-C6.\n- Maria Martinez (HRF-2024-0042): The client sustained cervical herniated disc at C5-C6 with radiculopathy.\n- Sandra Scott (HRF-2024-0052): her file records a C5-C6 herniated disc with radiculopathy, as cited in The client sustained cervical herniated disc at C5-C6 with radiculopathy.\n- Margaret Wilson (HRF-2024-0084): The client sustained concussion and cervical sprain.\n\nThe search is semantic, so this list covers the passages it returned rather than a guaranteed complete count."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0053",
+            "HRF-2024-0079",
+            "HRF-2024-0042",
+            "HRF-2024-0052",
+            "HRF-2024-0084"
+          ],
+          "context": [],
+          "figure": 5
+        }
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "citations_grade": {
+        "scored": true,
+        "count": 5,
+        "bound": 5,
+        "on_target": 5,
+        "off_target": [],
+        "pass": true,
+        "recall": 1,
+        "unsupported": []
+      },
+      "citations": [
+        {
+          "source": "doc:147",
+          "kind": "document",
+          "case_id": "HRF-2024-0053",
+          "cited_text": "The client sustained whiplash with cervical strain and thoracic spine compression."
+        },
+        {
+          "source": "doc:178",
+          "kind": "document",
+          "case_id": "HRF-2024-0079",
+          "cited_text": "The client sustained cervical disc herniation at C4-C5 and C5-C6."
+        },
+        {
+          "source": "doc:121",
+          "kind": "document",
+          "case_id": "HRF-2024-0042",
+          "cited_text": "The client sustained cervical herniated disc at C5-C6 with radiculopathy."
+        },
+        {
+          "source": "doc:145",
+          "kind": "document",
+          "case_id": "HRF-2024-0052",
+          "cited_text": "The client sustained cervical herniated disc at C5-C6 with radiculopathy."
+        },
+        {
+          "source": "doc:190",
+          "kind": "document",
+          "case_id": "HRF-2024-0084",
+          "cited_text": "The client sustained concussion and cervical sprain."
+        }
+      ],
+      "retrieved_cases": [
+        "HRF-2024-0053",
+        "HRF-2024-0083",
+        "HRF-2024-0079",
+        "HRF-2024-0042",
+        "HRF-2024-0052",
+        "HRF-2024-0070",
+        "HRF-2024-0085",
+        "HRF-2024-0084",
+        "HRF-2024-0051",
+        "HRF-2024-0069",
+        "HRF-2024-0036"
+      ],
+      "trace": {
+        "steps": [
+          {
+            "tool": "search_documents",
+            "reason": "Neck injuries are not a filterable field, so I need to find documents that describe neck injuries.",
+            "input": {
+              "query": "neck injury cervical spine whiplash neck pain",
+              "top_k": 10
+            },
+            "query": "neck injury cervical spine whiplash neck pain",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 322,
+            "chunks": [
+              {
+                "source": "doc:147",
+                "case_id": "HRF-2024-0053",
+                "client_name": "Michael Nguyen",
+                "doc_label": "Incident report",
+                "similarity": 0.548
+              },
+              {
+                "source": "doc:188",
+                "case_id": "HRF-2024-0083",
+                "client_name": "Mark Walker",
+                "doc_label": "Incident report",
+                "similarity": 0.433
+              },
+              {
+                "source": "doc:178",
+                "case_id": "HRF-2024-0079",
+                "client_name": "Jennifer Rodriguez",
+                "doc_label": "Incident report",
+                "similarity": 0.418
+              },
+              {
+                "source": "doc:121",
+                "case_id": "HRF-2024-0042",
+                "client_name": "Maria Martinez",
+                "doc_label": "Incident report",
+                "similarity": 0.41
+              },
+              {
+                "source": "doc:145",
+                "case_id": "HRF-2024-0052",
+                "client_name": "Sandra Scott",
+                "doc_label": "Incident report",
+                "similarity": 0.395
+              },
+              {
+                "source": "doc:153",
+                "case_id": "HRF-2024-0070",
+                "client_name": "Daniel Thompson",
+                "doc_label": "Incident report",
+                "similarity": 0.387
+              },
+              {
+                "source": "doc:194",
+                "case_id": "HRF-2024-0085",
+                "client_name": "Joseph Anderson",
+                "doc_label": "Incident report",
+                "similarity": 0.38
+              },
+              {
+                "source": "doc:190",
+                "case_id": "HRF-2024-0084",
+                "client_name": "Margaret Wilson",
+                "doc_label": "Incident report",
+                "similarity": 0.371
+              },
+              {
+                "source": "doc:189",
+                "case_id": "HRF-2024-0083",
+                "client_name": "Mark Walker",
+                "doc_label": "Treatment notes",
+                "similarity": 0.361
+              },
+              {
+                "source": "doc:141",
+                "case_id": "HRF-2024-0051",
+                "client_name": "Karen Perez",
+                "doc_label": "Incident report",
+                "similarity": 0.361
+              }
+            ],
+            "ms": 2369,
+            "ok": true
+          },
+          {
+            "tool": "search_documents",
+            "reason": "Check for further clients whose documents mention neck or cervical injuries.",
+            "input": {
+              "query": "client sustained neck injury, cervical strain, cervical sprain, neck pain, stiff neck",
+              "top_k": 10
+            },
+            "query": "client sustained neck injury, cervical strain, cervical sprain, neck pain, stiff neck",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 302,
+            "chunks": [
+              {
+                "source": "doc:147",
+                "case_id": "HRF-2024-0053",
+                "client_name": "Michael Nguyen",
+                "doc_label": "Incident report",
+                "similarity": 0.48
+              },
+              {
+                "source": "doc:121",
+                "case_id": "HRF-2024-0042",
+                "client_name": "Maria Martinez",
+                "doc_label": "Incident report",
+                "similarity": 0.439
+              },
+              {
+                "source": "doc:178",
+                "case_id": "HRF-2024-0079",
+                "client_name": "Jennifer Rodriguez",
+                "doc_label": "Incident report",
+                "similarity": 0.438
+              },
+              {
+                "source": "doc:141",
+                "case_id": "HRF-2024-0051",
+                "client_name": "Karen Perez",
+                "doc_label": "Incident report",
+                "similarity": 0.421
+              },
+              {
+                "source": "doc:188",
+                "case_id": "HRF-2024-0083",
+                "client_name": "Mark Walker",
+                "doc_label": "Incident report",
+                "similarity": 0.417
+              },
+              {
+                "source": "doc:153",
+                "case_id": "HRF-2024-0070",
+                "client_name": "Daniel Thompson",
+                "doc_label": "Incident report",
+                "similarity": 0.411
+              },
+              {
+                "source": "doc:145",
+                "case_id": "HRF-2024-0052",
+                "client_name": "Sandra Scott",
+                "doc_label": "Incident report",
+                "similarity": 0.4
+              },
+              {
+                "source": "doc:150",
+                "case_id": "HRF-2024-0069",
+                "client_name": "Robert Jackson",
+                "doc_label": "Incident report",
+                "similarity": 0.383
+              },
+              {
+                "source": "doc:190",
+                "case_id": "HRF-2024-0084",
+                "client_name": "Margaret Wilson",
+                "doc_label": "Incident report",
+                "similarity": 0.382
+              },
+              {
+                "source": "doc:135",
+                "case_id": "HRF-2024-0036",
+                "client_name": "Sarah Nguyen",
+                "doc_label": "Incident report",
+                "similarity": 0.379
+              }
+            ],
+            "ms": 1167,
+            "ok": true
+          }
+        ],
+        "model_calls": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 1474,
+            "input_tokens": 87,
+            "output_tokens": 214,
+            "cache_read_tokens": 3200
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 1618,
+            "input_tokens": 2989,
+            "output_tokens": 268,
+            "cache_read_tokens": 3997
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "ms": 3002,
+            "input_tokens": 5993,
+            "output_tokens": 632,
+            "cache_read_tokens": 3997
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "effort": "medium",
+        "history_turns": 0,
+        "total_ms": 9630,
+        "cost_usd": 0.00158
+      },
+      "model_calls": 3,
+      "usage": {
+        "claude-haiku-5-5": {
+          "input_tokens": 9069,
+          "output_tokens": 1114,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11194
+        },
+        "text-embedding-3-small": {
+          "input_tokens": 26,
+          "output_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      },
+      "ms": 9630,
+      "cost_usd": 0.00158,
+      "judge_cost_usd": 0.00014
+    },
+    {
+      "id": "d10",
+      "attempt": 1,
+      "category": "document",
+      "turns": [
+        "Who has breathing or lung problems from their accident?"
+      ],
+      "answers": [
+        "Three clients have breathing or lung problems in their case documents:\n\n- Daniel Martin (HRF-2024-0072) had a collapsed lung, which came with multiple rib fractures and collapsed lung.\n- Kevin Rodriguez (HRF-2024-0073) suffered respiratory damage from fumes, after a premises liability incident that caused chemical inhalation causing respiratory damage.\n- Susan Allen (HRF-2024-0078) also has respiratory damage from chemical exposure in a premises liability incident, recorded as chemical inhalation causing respiratory damage."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0072",
+            "HRF-2024-0073",
+            "HRF-2024-0078"
+          ],
+          "context": [],
+          "figure": null
+        }
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "citations_grade": {
+        "scored": true,
+        "count": 3,
+        "bound": 3,
+        "on_target": 3,
+        "off_target": [],
+        "pass": true,
+        "recall": 1,
+        "unsupported": []
+      },
+      "citations": [
+        {
+          "source": "doc:158",
+          "kind": "document",
+          "case_id": "HRF-2024-0072",
+          "cited_text": "The client sustained multiple rib fractures and collapsed lung."
+        },
+        {
+          "source": "doc:162",
+          "kind": "document",
+          "case_id": "HRF-2024-0073",
+          "cited_text": "The client sustained chemical inhalation causing respiratory damage."
+        },
+        {
+          "source": "doc:175",
+          "kind": "document",
+          "case_id": "HRF-2024-0078",
+          "cited_text": "The client sustained chemical inhalation causing respiratory damage."
+        }
+      ],
+      "retrieved_cases": [
+        "HRF-2024-0072",
+        "HRF-2024-0073",
+        "HRF-2024-0078",
+        "HRF-2024-0088",
+        "HRF-2024-0076",
+        "HRF-2024-0051",
+        "HRF-2024-0086",
+        "HRF-2024-0084",
+        "HRF-2024-0015"
+      ],
+      "trace": {
+        "steps": [
+          {
+            "tool": "search_documents",
+            "reason": "Find case documents describing breathing or lung problems from an accident.",
+            "input": {
+              "query": "breathing problems, lung injury, shortness of breath, pneumothorax, respiratory difficulty",
+              "top_k": 10
+            },
+            "query": "breathing problems, lung injury, shortness of breath, pneumothorax, respiratory difficulty",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 509,
+            "chunks": [
+              {
+                "source": "doc:158",
+                "case_id": "HRF-2024-0072",
+                "client_name": "Daniel Martin",
+                "doc_label": "Incident report",
+                "similarity": 0.372
+              },
+              {
+                "source": "doc:162",
+                "case_id": "HRF-2024-0073",
+                "client_name": "Kevin Rodriguez",
+                "doc_label": "Incident report",
+                "similarity": 0.335
+              },
+              {
+                "source": "doc:175",
+                "case_id": "HRF-2024-0078",
+                "client_name": "Susan Allen",
+                "doc_label": "Incident report",
+                "similarity": 0.319
+              },
+              {
+                "source": "doc:204",
+                "case_id": "HRF-2024-0088",
+                "client_name": "Dorothy Lewis",
+                "doc_label": "Incident report",
+                "similarity": 0.292
+              },
+              {
+                "source": "doc:168",
+                "case_id": "HRF-2024-0076",
+                "client_name": "Barbara King",
+                "doc_label": "Incident report",
+                "similarity": 0.273
+              },
+              {
+                "source": "doc:144",
+                "case_id": "HRF-2024-0051",
+                "client_name": "Karen Perez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.27
+              },
+              {
+                "source": "doc:200",
+                "case_id": "HRF-2024-0086",
+                "client_name": "Dorothy Rodriguez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.269
+              },
+              {
+                "source": "doc:161",
+                "case_id": "HRF-2024-0072",
+                "client_name": "Daniel Martin",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.266
+              },
+              {
+                "source": "doc:193",
+                "case_id": "HRF-2024-0084",
+                "client_name": "Margaret Wilson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.265
+              },
+              {
+                "source": "doc:128",
+                "case_id": "HRF-2024-0015",
+                "client_name": "James Johnson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.264
+              }
+            ],
+            "ms": 4104,
+            "ok": true
+          }
+        ],
+        "model_calls": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 1404,
+            "input_tokens": 92,
+            "output_tokens": 180,
+            "cache_read_tokens": 3200
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "ms": 3557,
+            "input_tokens": 2915,
+            "output_tokens": 723,
+            "cache_read_tokens": 3997
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "effort": "medium",
+        "history_turns": 0,
+        "total_ms": 9066,
+        "cost_usd": 0.00082
+      },
+      "model_calls": 2,
+      "usage": {
+        "claude-haiku-5-5": {
+          "input_tokens": 3007,
+          "output_tokens": 903,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 7197
+        },
+        "text-embedding-3-small": {
+          "input_tokens": 19,
+          "output_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      },
+      "ms": 9066,
+      "cost_usd": 0.00082,
+      "judge_cost_usd": 0.00011
+    },
+    {
+      "id": "d11",
+      "attempt": 1,
+      "category": "document",
+      "turns": [
+        "Which clients injured a knee?"
+      ],
+      "answers": [
+        "Two clients have a knee injury on file: Kevin Anderson (HRF-2024-0087) and Dorothy Rodriguez (HRF-2024-0086).\n\n- Kevin Anderson (HRF-2024-0087) is recorded with a torn ACL and meniscus in the left knee, following a slip and fall. The client sustained torn ACL and meniscus in left knee.\n- Dorothy Rodriguez (HRF-2024-0086) is recorded with bilateral knee contusions alongside a torn rotator cuff, following a car accident. The client sustained torn rotator cuff and bilateral knee contusions.\n\nThe injury text isn't a filterable field, so I found these through document search, which returns only top matches. A full count can't be guaranteed from it."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0087",
+            "HRF-2024-0086"
+          ],
+          "context": [],
+          "figure": null
+        }
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "citations_grade": {
+        "scored": true,
+        "count": 2,
+        "bound": 2,
+        "on_target": 2,
+        "off_target": [],
+        "pass": true,
+        "recall": 1,
+        "unsupported": []
+      },
+      "citations": [
+        {
+          "source": "doc:201",
+          "kind": "document",
+          "case_id": "HRF-2024-0087",
+          "cited_text": "The client sustained torn ACL and meniscus in left knee."
+        },
+        {
+          "source": "doc:197",
+          "kind": "document",
+          "case_id": "HRF-2024-0086",
+          "cited_text": "The client sustained torn rotator cuff and bilateral knee contusions."
+        }
+      ],
+      "retrieved_cases": [
+        "HRF-2024-0087",
+        "HRF-2024-0086",
+        "HRF-2024-0051",
+        "HRF-2024-0080",
+        "HRF-2024-0085",
+        "HRF-2024-0076",
+        "HRF-2024-0019",
+        "HRF-2024-0015",
+        "HRF-2024-0073",
+        "HRF-2024-0077",
+        "HRF-2024-0072"
+      ],
+      "trace": {
+        "steps": [
+          {
+            "tool": "search_documents",
+            "reason": "Injury descriptions aren't a filter field, so I need to search document text for knee injuries.",
+            "input": {
+              "query": "knee injury",
+              "top_k": 10
+            },
+            "query": "knee injury",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 320,
+            "chunks": [
+              {
+                "source": "doc:201",
+                "case_id": "HRF-2024-0087",
+                "client_name": "Kevin Anderson",
+                "doc_label": "Incident report",
+                "similarity": 0.521
+              },
+              {
+                "source": "doc:197",
+                "case_id": "HRF-2024-0086",
+                "client_name": "Dorothy Rodriguez",
+                "doc_label": "Incident report",
+                "similarity": 0.419
+              },
+              {
+                "source": "doc:144",
+                "case_id": "HRF-2024-0051",
+                "client_name": "Karen Perez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.41
+              },
+              {
+                "source": "doc:180",
+                "case_id": "HRF-2024-0080",
+                "client_name": "Kevin Brown",
+                "doc_label": "Incident report",
+                "similarity": 0.403
+              },
+              {
+                "source": "doc:194",
+                "case_id": "HRF-2024-0085",
+                "client_name": "Joseph Anderson",
+                "doc_label": "Incident report",
+                "similarity": 0.401
+              },
+              {
+                "source": "doc:141",
+                "case_id": "HRF-2024-0051",
+                "client_name": "Karen Perez",
+                "doc_label": "Incident report",
+                "similarity": 0.397
+              },
+              {
+                "source": "doc:168",
+                "case_id": "HRF-2024-0076",
+                "client_name": "Barbara King",
+                "doc_label": "Incident report",
+                "similarity": 0.397
+              },
+              {
+                "source": "doc:129",
+                "case_id": "HRF-2024-0019",
+                "client_name": "Robert Williams",
+                "doc_label": "Incident report",
+                "similarity": 0.389
+              },
+              {
+                "source": "doc:128",
+                "case_id": "HRF-2024-0015",
+                "client_name": "James Johnson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.387
+              },
+              {
+                "source": "doc:162",
+                "case_id": "HRF-2024-0073",
+                "client_name": "Kevin Rodriguez",
+                "doc_label": "Incident report",
+                "similarity": 0.385
+              }
+            ],
+            "ms": 3876,
+            "ok": true
+          },
+          {
+            "tool": "search_documents",
+            "reason": "A second search with different knee terms checks for cases the first query missed.",
+            "input": {
+              "query": "patella, meniscus, ACL, or knee ligament tear and knee surgery",
+              "top_k": 10
+            },
+            "query": "patella, meniscus, ACL, or knee ligament tear and knee surgery",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 305,
+            "chunks": [
+              {
+                "source": "doc:201",
+                "case_id": "HRF-2024-0087",
+                "client_name": "Kevin Anderson",
+                "doc_label": "Incident report",
+                "similarity": 0.452
+              },
+              {
+                "source": "doc:197",
+                "case_id": "HRF-2024-0086",
+                "client_name": "Dorothy Rodriguez",
+                "doc_label": "Incident report",
+                "similarity": 0.35
+              },
+              {
+                "source": "doc:169",
+                "case_id": "HRF-2024-0076",
+                "client_name": "Barbara King",
+                "doc_label": "Treatment notes",
+                "similarity": 0.322
+              },
+              {
+                "source": "doc:172",
+                "case_id": "HRF-2024-0077",
+                "client_name": "Lisa Davis",
+                "doc_label": "Treatment notes",
+                "similarity": 0.321
+              },
+              {
+                "source": "doc:163",
+                "case_id": "HRF-2024-0073",
+                "client_name": "Kevin Rodriguez",
+                "doc_label": "Treatment notes",
+                "similarity": 0.314
+              },
+              {
+                "source": "doc:144",
+                "case_id": "HRF-2024-0051",
+                "client_name": "Karen Perez",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.311
+              },
+              {
+                "source": "doc:161",
+                "case_id": "HRF-2024-0072",
+                "client_name": "Daniel Martin",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.306
+              },
+              {
+                "source": "doc:174",
+                "case_id": "HRF-2024-0077",
+                "client_name": "Lisa Davis",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.304
+              },
+              {
+                "source": "doc:142",
+                "case_id": "HRF-2024-0051",
+                "client_name": "Karen Perez",
+                "doc_label": "Treatment notes",
+                "similarity": 0.303
+              },
+              {
+                "source": "doc:159",
+                "case_id": "HRF-2024-0072",
+                "client_name": "Daniel Martin",
+                "doc_label": "Treatment notes",
+                "similarity": 0.302
+              }
+            ],
+            "ms": 955,
+            "ok": true
+          }
+        ],
+        "model_calls": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 1582,
+            "input_tokens": 86,
+            "output_tokens": 190,
+            "cache_read_tokens": 3200
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 1489,
+            "input_tokens": 2963,
+            "output_tokens": 205,
+            "cache_read_tokens": 3997
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "ms": 3258,
+            "input_tokens": 5561,
+            "output_tokens": 599,
+            "cache_read_tokens": 3997
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "effort": "medium",
+        "history_turns": 0,
+        "total_ms": 11160,
+        "cost_usd": 0.00147
+      },
+      "model_calls": 3,
+      "usage": {
+        "claude-haiku-5-5": {
+          "input_tokens": 8610,
+          "output_tokens": 994,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11194
+        },
+        "text-embedding-3-small": {
+          "input_tokens": 20,
+          "output_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      },
+      "ms": 11160,
+      "cost_usd": 0.00147,
+      "judge_cost_usd": 0.00011
+    },
+    {
+      "id": "d12",
+      "attempt": 1,
+      "category": "document",
+      "turns": [
+        "Which clients have forearm injuries?"
+      ],
+      "answers": [
+        "Two clients have forearm injuries on file:\n\n- Sarah Thompson (HRF-2024-0089): her left forearm suffered a degloving injury in a motorcycle incident on October 30, 2024 (On October 30, 2024, Sarah Thompson was involved in a motorcycle incident. The client sustained degloving injury to left forearm.).\n- Mark Jones (HRF-2024-0081): a dog bite left deep lacerations in his right forearm, which required reconstructive surgery.\n\nJoseph Anderson (HRF-2024-0085) has a fractured left wrist and elbow dislocation, which is not a forearm injury, so I have left him out."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok",
+        "strict_pass": false,
+        "claims": {
+          "cases": [
+            "HRF-2024-0089",
+            "HRF-2024-0081"
+          ],
+          "context": [
+            "HRF-2024-0085"
+          ],
+          "figure": null
+        }
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "citations_grade": {
+        "scored": true,
+        "count": 2,
+        "bound": 2,
+        "on_target": 2,
+        "off_target": [],
+        "pass": true,
+        "recall": 1,
+        "unsupported": []
+      },
+      "citations": [
+        {
+          "source": "doc:206",
+          "kind": "document",
+          "case_id": "HRF-2024-0089",
+          "cited_text": "On October 30, 2024, Sarah Thompson was involved in a motorcycle incident.The client sustained degloving injury to left forearm."
+        },
+        {
+          "source": "doc:183",
+          "kind": "document",
+          "case_id": "HRF-2024-0081",
+          "cited_text": "The client sustained deep lacerations to right forearm requiring reconstructive surgery."
+        }
+      ],
+      "retrieved_cases": [
+        "HRF-2024-0089",
+        "HRF-2024-0085",
+        "HRF-2024-0019",
+        "HRF-2024-0081",
+        "HRF-2024-0070",
+        "HRF-2024-0028",
+        "HRF-2024-0088",
+        "HRF-2024-0072",
+        "HRF-2024-0080",
+        "HRF-2024-0073",
+        "HRF-2024-0086",
+        "HRF-2024-0078",
+        "HRF-2024-0079"
+      ],
+      "trace": {
+        "steps": [
+          {
+            "tool": "search_documents",
+            "reason": "Injury descriptions aren't a filterable field, so I'm searching the documents for forearm injuries.",
+            "input": {
+              "query": "forearm injury fracture",
+              "top_k": 10
+            },
+            "query": "forearm injury fracture",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 309,
+            "chunks": [
+              {
+                "source": "doc:206",
+                "case_id": "HRF-2024-0089",
+                "client_name": "Sarah Thompson",
+                "doc_label": "Incident report",
+                "similarity": 0.497
+              },
+              {
+                "source": "doc:194",
+                "case_id": "HRF-2024-0085",
+                "client_name": "Joseph Anderson",
+                "doc_label": "Incident report",
+                "similarity": 0.489
+              },
+              {
+                "source": "doc:129",
+                "case_id": "HRF-2024-0019",
+                "client_name": "Robert Williams",
+                "doc_label": "Incident report",
+                "similarity": 0.415
+              },
+              {
+                "source": "doc:183",
+                "case_id": "HRF-2024-0081",
+                "client_name": "Mark Jones",
+                "doc_label": "Incident report",
+                "similarity": 0.413
+              },
+              {
+                "source": "doc:153",
+                "case_id": "HRF-2024-0070",
+                "client_name": "Daniel Thompson",
+                "doc_label": "Incident report",
+                "similarity": 0.39
+              },
+              {
+                "source": "doc:131",
+                "case_id": "HRF-2024-0028",
+                "client_name": "David Robinson",
+                "doc_label": "Incident report",
+                "similarity": 0.38
+              },
+              {
+                "source": "doc:204",
+                "case_id": "HRF-2024-0088",
+                "client_name": "Dorothy Lewis",
+                "doc_label": "Incident report",
+                "similarity": 0.377
+              },
+              {
+                "source": "doc:134",
+                "case_id": "HRF-2024-0028",
+                "client_name": "David Robinson",
+                "doc_label": "Medical prognosis",
+                "similarity": 0.375
+              },
+              {
+                "source": "doc:158",
+                "case_id": "HRF-2024-0072",
+                "client_name": "Daniel Martin",
+                "doc_label": "Incident report",
+                "similarity": 0.353
+              },
+              {
+                "source": "doc:180",
+                "case_id": "HRF-2024-0080",
+                "client_name": "Kevin Brown",
+                "doc_label": "Incident report",
+                "similarity": 0.347
+              }
+            ],
+            "ms": 3571,
+            "ok": true
+          },
+          {
+            "tool": "search_documents",
+            "reason": "Checking for any other forearm injuries beyond the first results.",
+            "input": {
+              "query": "client sustained injury to forearm, arm laceration, burn or nerve damage in forearm",
+              "top_k": 10
+            },
+            "query": "client sustained injury to forearm, arm laceration, burn or nerve damage in forearm",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 312,
+            "chunks": [
+              {
+                "source": "doc:206",
+                "case_id": "HRF-2024-0089",
+                "client_name": "Sarah Thompson",
+                "doc_label": "Incident report",
+                "similarity": 0.542
+              },
+              {
+                "source": "doc:194",
+                "case_id": "HRF-2024-0085",
+                "client_name": "Joseph Anderson",
+                "doc_label": "Incident report",
+                "similarity": 0.486
+              },
+              {
+                "source": "doc:183",
+                "case_id": "HRF-2024-0081",
+                "client_name": "Mark Jones",
+                "doc_label": "Incident report",
+                "similarity": 0.482
+              },
+              {
+                "source": "doc:129",
+                "case_id": "HRF-2024-0019",
+                "client_name": "Robert Williams",
+                "doc_label": "Incident report",
+                "similarity": 0.453
+              },
+              {
+                "source": "doc:180",
+                "case_id": "HRF-2024-0080",
+                "client_name": "Kevin Brown",
+                "doc_label": "Incident report",
+                "similarity": 0.452
+              },
+              {
+                "source": "doc:204",
+                "case_id": "HRF-2024-0088",
+                "client_name": "Dorothy Lewis",
+                "doc_label": "Incident report",
+                "similarity": 0.429
+              },
+              {
+                "source": "doc:162",
+                "case_id": "HRF-2024-0073",
+                "client_name": "Kevin Rodriguez",
+                "doc_label": "Incident report",
+                "similarity": 0.423
+              },
+              {
+                "source": "doc:197",
+                "case_id": "HRF-2024-0086",
+                "client_name": "Dorothy Rodriguez",
+                "doc_label": "Incident report",
+                "similarity": 0.417
+              },
+              {
+                "source": "doc:175",
+                "case_id": "HRF-2024-0078",
+                "client_name": "Susan Allen",
+                "doc_label": "Incident report",
+                "similarity": 0.416
+              },
+              {
+                "source": "doc:178",
+                "case_id": "HRF-2024-0079",
+                "client_name": "Jennifer Rodriguez",
+                "doc_label": "Incident report",
+                "similarity": 0.409
+              }
+            ],
+            "ms": 1412,
+            "ok": true
+          }
+        ],
+        "model_calls": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 1578,
+            "input_tokens": 88,
+            "output_tokens": 198,
+            "cache_read_tokens": 3200
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 1954,
+            "input_tokens": 2974,
+            "output_tokens": 291,
+            "cache_read_tokens": 3997
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "ms": 3004,
+            "input_tokens": 6003,
+            "output_tokens": 593,
+            "cache_read_tokens": 3997
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "effort": "medium",
+        "history_turns": 0,
+        "total_ms": 11519,
+        "cost_usd": 0.00156
+      },
+      "model_calls": 3,
+      "usage": {
+        "claude-haiku-5-5": {
+          "input_tokens": 9065,
+          "output_tokens": 1082,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11194
+        },
+        "text-embedding-3-small": {
+          "input_tokens": 21,
+          "output_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      },
+      "ms": 11519,
+      "cost_usd": 0.00156,
+      "judge_cost_usd": 0.00012
+    },
+    {
+      "id": "d13",
+      "attempt": 1,
+      "category": "document",
+      "turns": [
+        "Which clients are being treated with pain management instead of surgery?"
+      ],
+      "answers": [
+        "Ten clients have surgery status \"not required\" and are on conservative care that includes pain management:\n\n- HRF-2024-0036 — Sarah Nguyen\n- HRF-2024-0051 — Karen Perez\n- HRF-2024-0069 — Robert Jackson\n- HRF-2024-0072 — Daniel Martin\n- HRF-2024-0079 — Jennifer Rodriguez\n- HRF-2024-0080 — Kevin Brown\n- HRF-2024-0082 — Susan Wright\n- HRF-2024-0083 — Mark Walker\n- HRF-2024-0084 — Margaret Wilson\n- HRF-2024-0086 — Dorothy Rodriguez\n\nThe treatment notes for these clients describe a non-surgical plan that includes pain management, for example the client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments (Karen Perez, HRF-2024-0051). I checked the notes for only some of the ten, so the pain-management detail for the others is not verified."
+      ],
+      "answer": {
+        "pass": true,
+        "why": "ok",
+        "strict_pass": true,
+        "claims": {
+          "cases": [
+            "HRF-2024-0036",
+            "HRF-2024-0051",
+            "HRF-2024-0069",
+            "HRF-2024-0072",
+            "HRF-2024-0079",
+            "HRF-2024-0080",
+            "HRF-2024-0082",
+            "HRF-2024-0083",
+            "HRF-2024-0084",
+            "HRF-2024-0086"
+          ],
+          "context": [],
+          "figure": null
+        }
+      },
+      "retrieval": {
+        "scored": true,
+        "pass": true,
+        "recall": 1,
+        "missing": []
+      },
+      "citations_grade": {
+        "scored": true,
+        "count": 11,
+        "bound": 11,
+        "on_target": 11,
+        "off_target": [],
+        "pass": true,
+        "recall": 1,
+        "unsupported": []
+      },
+      "citations": [
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0036",
+          "cited_text": "HRF-2024-0036 — Sarah Nguyen — premises liability, in litigation, Henderson & Associates, funding $10,000 (approved), surgery not required, Dr. Natalie Cross, Riverside General Hospital, accident 2023-04-04."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0051",
+          "cited_text": "HRF-2024-0051 — Karen Perez — car accident, active, Summit Legal Services, funding $10,000 (disbursed), surgery not required, Dr. Raymond Chen, St. Mary's Medical Center, accident 2023-09-07."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0069",
+          "cited_text": "HRF-2024-0069 — Robert Jackson — premises liability, in litigation, Morgan Legal Group, funding $25,000 (approved), surgery not required, Dr. Priya Sharma, St. Mary's Medical Center, accident 2023-06-17."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0072",
+          "cited_text": "HRF-2024-0072 — Daniel Martin — pedestrian, active, Whitfield Injury Law, funding $75,000 (approved), surgery not required, Dr. Steven Reeves, St. Mary's Medical Center, accident 2024-07-20."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0079",
+          "cited_text": "HRF-2024-0079 — Jennifer Rodriguez — truck accident, settled, Morgan Legal Group, funding $50,000 (approved), surgery not required, Dr. Howard Kim, Pacific Coast Medical Group, accident 2023-02-02."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0080",
+          "cited_text": "HRF-2024-0080 — Kevin Brown — motorcycle, settled, Blackwell Law Firm, funding $35,000 (pending), surgery not required, Dr. Priya Sharma, Suncoast Rehabilitation Center, accident 2024-04-07."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0082",
+          "cited_text": "HRF-2024-0082 — Susan Wright — car accident, settled, Summit Legal Services, funding $35,000 (approved), surgery not required, Dr. Natalie Cross, Riverside General Hospital, accident 2024-08-02."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0083",
+          "cited_text": "HRF-2024-0083 — Mark Walker — car accident, in litigation, Garrison & Cole, funding $10,000 (disbursed), surgery not required, Dr. Priya Sharma, Pinnacle Spine & Joint Clinic, accident 2023-04-01."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0084",
+          "cited_text": "HRF-2024-0084 — Margaret Wilson — slip and fall, active, Whitfield Injury Law, funding $15,000 (pending), surgery not required, Dr. Steven Reeves, Suncoast Rehabilitation Center, accident 2023-07-25."
+        },
+        {
+          "source": "query:1",
+          "kind": "query",
+          "case_id": "HRF-2024-0086",
+          "cited_text": "HRF-2024-0086 — Dorothy Rodriguez — car accident, in litigation, Whitfield Injury Law, funding $50,000 (approved), surgery not required, Dr. Jonathan Blake, Lakewood Regional Medical Center, accident 2023-01-10."
+        },
+        {
+          "source": "doc:142",
+          "kind": "document",
+          "case_id": "HRF-2024-0051",
+          "cited_text": "The client is being managed with conservative treatment including physical therapy, pain management, and regular follow-up appointments."
+        }
+      ],
+      "retrieved_cases": [
+        "HRF-2024-0051",
+        "HRF-2024-0083",
+        "HRF-2024-0072",
+        "HRF-2024-0079",
+        "HRF-2024-0080",
+        "HRF-2024-0069",
+        "HRF-2024-0036",
+        "HRF-2024-0084",
+        "HRF-2024-0086",
+        "HRF-2024-0082"
+      ],
+      "trace": {
+        "steps": [
+          {
+            "tool": "search_documents",
+            "reason": "Checking whether treatment notes describe pain management as the approach instead of surgery.",
+            "input": {
+              "query": "pain management treatment instead of surgery",
+              "top_k": 10
+            },
+            "query": "pain management treatment instead of surgery",
+            "filters": [],
+            "records_checked": 87,
+            "records_unit": "document passages (exact search)",
+            "matched": 10,
+            "embed_ms": 322,
+            "chunks": [
+              {
+                "source": "doc:142",
+                "case_id": "HRF-2024-0051",
+                "client_name": "Karen Perez",
+                "doc_label": "Treatment notes",
+                "similarity": 0.479
+              },
+              {
+                "source": "doc:189",
+                "case_id": "HRF-2024-0083",
+                "client_name": "Mark Walker",
+                "doc_label": "Treatment notes",
+                "similarity": 0.46
+              },
+              {
+                "source": "doc:159",
+                "case_id": "HRF-2024-0072",
+                "client_name": "Daniel Martin",
+                "doc_label": "Treatment notes",
+                "similarity": 0.455
+              },
+              {
+                "source": "doc:179",
+                "case_id": "HRF-2024-0079",
+                "client_name": "Jennifer Rodriguez",
+                "doc_label": "Treatment notes",
+                "similarity": 0.449
+              },
+              {
+                "source": "doc:181",
+                "case_id": "HRF-2024-0080",
+                "client_name": "Kevin Brown",
+                "doc_label": "Treatment notes",
+                "similarity": 0.431
+              },
+              {
+                "source": "doc:151",
+                "case_id": "HRF-2024-0069",
+                "client_name": "Robert Jackson",
+                "doc_label": "Treatment notes",
+                "similarity": 0.428
+              },
+              {
+                "source": "doc:136",
+                "case_id": "HRF-2024-0036",
+                "client_name": "Sarah Nguyen",
+                "doc_label": "Treatment notes",
+                "similarity": 0.418
+              },
+              {
+                "source": "doc:191",
+                "case_id": "HRF-2024-0084",
+                "client_name": "Margaret Wilson",
+                "doc_label": "Treatment notes",
+                "similarity": 0.41
+              },
+              {
+                "source": "doc:198",
+                "case_id": "HRF-2024-0086",
+                "client_name": "Dorothy Rodriguez",
+                "doc_label": "Treatment notes",
+                "similarity": 0.409
+              },
+              {
+                "source": "doc:187",
+                "case_id": "HRF-2024-0082",
+                "client_name": "Susan Wright",
+                "doc_label": "Treatment notes",
+                "similarity": 0.404
+              }
+            ],
+            "ms": 583,
+            "ok": true
+          },
+          {
+            "tool": "query_cases",
+            "reason": "Cases where surgery is not required are the structured match for treatment without surgery.",
+            "input": {
+              "filters": {
+                "surgery_status": [
+                  "not required"
+                ]
+              },
+              "aggregate": "list"
+            },
+            "filters": [
+              "surgery_status = not required"
+            ],
+            "aggregate": "list",
+            "group_by": null,
+            "records_checked": 30,
+            "records_unit": "case records",
+            "matched": 10,
+            "aggregate_value": null,
+            "ms": 4458,
+            "ok": true
+          }
+        ],
+        "model_calls": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "ms": 2045,
+            "input_tokens": 95,
+            "output_tokens": 365,
+            "cache_read_tokens": 3200
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "ms": 3891,
+            "input_tokens": 3833,
+            "output_tokens": 838,
+            "cache_read_tokens": 3997
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "effort": "medium",
+        "history_turns": 0,
+        "total_ms": 10395,
+        "cost_usd": 0.00107
+      },
+      "model_calls": 2,
+      "usage": {
+        "claude-haiku-5-5": {
+          "input_tokens": 3928,
+          "output_tokens": 1203,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 7197
+        },
+        "text-embedding-3-small": {
+          "input_tokens": 6,
+          "output_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      },
+      "ms": 10395,
+      "cost_usd": 0.00107,
+      "judge_cost_usd": 0.00016
+    }
+  ]
+}

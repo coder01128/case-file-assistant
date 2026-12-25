@@ -11,7 +11,7 @@
 --              adjust_spend, get_spend_today
 --   Security   RLS on every table, no policies; functions callable
 --              only by service_role (the server). No anon access.
---   Search     exact cosine search (no ivfflat/hnsw index). With ~100
+--   Search     exact cosine search (no ivfflat/hnsw index). With ~1,100
 --              chunks a sequential scan is instant and never misses.
 --
 -- ENV VARS EXPECTED BY THE APPLICATION (Vercel + local .env):

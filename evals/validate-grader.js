@@ -2,8 +2,9 @@
 //
 //   node evals/validate-grader.js
 //
-// Positives: saved answers that a person reviewed and found correct
-//   (document set on two models, held-out set). The grader must pass them.
+// Positives: saved answers that an independent exact text check also finds
+//   correct (every expected case or number is there, and no other case).
+//   The grader must pass them.
 // Negatives: the same answers with one deliberate error put in. The grader
 //   must fail them.
 //     swap   one correct case replaced by a wrong one (ID and client name)
@@ -16,6 +17,7 @@ import { readFileSync, writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { CASES, QUESTIONS, DOC_QUESTIONS } from './questions.js';
+import { GENERATED_QUESTIONS } from './generated.js';
 import { gradeAnswer, gradeText } from './grade.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -25,10 +27,11 @@ const byId = (id) => CASES.find((c) => c.case_id === id);
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen'];
 
 const samples = [];
-for (const run of ['docs-current', 'docs-opus55', 'current-citations', 'current-opus56']) {
-  for (const r of load(run).results) {
-    const q = [...QUESTIONS, ...DOC_QUESTIONS].find((x) => x.id === r.id);
-    if (['set', 'number', 'number_and_set'].includes(q.expect.type)) samples.push({ run, q, answer: r.answers.at(-1) });
+for (const run of ['current', 'docs-current', 'generated-current']) {
+  for (const [i, r] of load(run).results.entries()) {
+    if (run === 'generated-current' && i % 3) continue;
+    const q = [...QUESTIONS, ...DOC_QUESTIONS, ...GENERATED_QUESTIONS].find((x) => x.id === r.id);
+    if (['set', 'number', 'number_and_set'].includes(q.expect.type) && gradeText(q, r.answers.at(-1)).pass) samples.push({ run, q, answer: r.answers.at(-1) });
   }
 }
 
@@ -53,7 +56,8 @@ for (const { run, q, answer } of samples) {
     const shown = v.toLocaleString('en-US', { maximumFractionDigits: 2 });
     // Change the number in digits and in words, or the answer would still state the right one
     const changed = answer.replace(new RegExp(`\\b${WORDS[v] ?? '(?!)'}\\b`, 'gi'), WORDS[v + 2]).replace(new RegExp(`(?<![\\d,.-])${shown.replace('.', '\\.')}(?![\\d-]|[.,]\\d)`, 'g'), (v + (v < 100 ? 2 : 1500)).toLocaleString('en-US', { maximumFractionDigits: 2 }));
-    if (changed !== answer) cases.push({ run, id: q.id, kind: 'figure', q, answer: changed, want: false });
+    // Skip it if the right number is still stated somewhere, e.g. as "Thirty"
+    if (changed !== answer && !gradeText(q, changed).pass) cases.push({ run, id: q.id, kind: 'figure', q, answer: changed, want: false });
   }
 }
 

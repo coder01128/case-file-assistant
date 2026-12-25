@@ -23,8 +23,6 @@ const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
 const where = (fn) => CASES.filter(fn);
 const ids = (rows) => rows.map((c) => c.case_id);
 const sum = (rows) => rows.reduce((s, c) => s + c.funding_amount, 0);
-const docText = (c, type) => c.documents.filter((d) => d.doc_type === type).map((d) => d.text).join(' ');
-const months = (c) => { const m = docText(c, 'prognosis').match(/estimated (\d+) months/); return m ? Number(m[1]) : null; };
 const possessive = (n) => (n.endsWith('s') ? `${n}'` : `${n}'s`);
 
 const out = [];
@@ -40,7 +38,7 @@ const set = (rows) => ({ type: 'set', ids: ids(rows) });
 const num = (v, tolerance) => ({ type: 'number', values: [v], ...(tolerance ? { tolerance } : {}) });
 const rotate = (list, i) => list[i % list.length];
 
-// ---------- single facts: 5 fields per case, rotating so each field is asked 15 times ----------
+// ---------- single facts: one per case, rotating so each of the 10 fields is asked 30 times ----------
 // `who` alternates between the client's name and the case ID.
 const SURGERY_PATTERN = {
   completed: ['\\b(completed|underwent|has had|had surgery|already had)\\b'],
@@ -77,8 +75,9 @@ const FACTS = {
 };
 const fieldNames = Object.keys(FACTS);
 CASES.forEach((c, i) => {
-  for (let k = 0; k < 5; k++) {
-    const f = fieldNames[(i + k * 2) % fieldNames.length];
+  {
+    const k = Math.floor(i / fieldNames.length); // so each field meets every wording and both ways of naming a case
+    const f = fieldNames[i % fieldNames.length];
     const w = (i + k) % 2 ? `case ${c.case_id}` : `${possessive(c.client_name)} case`;
     add('single_fact', rotate(FACTS[f].ask, i + k)(w), FACTS[f].expect(c), [c], field(f));
   }
@@ -186,7 +185,7 @@ const FOLLOW = [
   ['medical_facility', 'Where were they treated?'], ['funding_status', 'What is the funding status?'], ['accident_date', 'When did it happen?'],
 ];
 CASES.forEach((c, i) => {
-  if (i % 3 === 2) return;
+  if (i % 7) return;
   const [f, ask] = rotate(FOLLOW, i);
   add('follow_up', [rotate([`Tell me about ${possessive(c.client_name)} case.`, `What happened in case ${c.case_id}?`], i), ask], FACTS[f].expect(c), [c], field(f));
 });
@@ -204,37 +203,52 @@ ACCIDENT_TYPES.forEach((t) => {
 });
 
 // ---------- documents: facts that no record field holds ----------
-const withMonths = where((c) => months(c) != null);
-const monthsEvidence = { evidence: (c) => [`estimated ${months(c)} months`] };
-withMonths.forEach((c, i) => {
-  add('document', rotate([`How long is ${c.client_name} expected to need treatment?`, `According to the prognosis, how many months of treatment lie ahead in case ${c.case_id}?`], i),
-    { type: 'value', patterns: [`\\b${months(c)}[ -]months?\\b`] }, [c], monthsEvidence);
-  add('document', rotate([`Has ${c.client_name} been able to go back to work?`, `What does the prognosis say about work in case ${c.case_id}?`], i),
-    { type: 'value', patterns: ["\\b(unable|not|hasn't|n't|no|off work|out of work)\\b"] }, [c], { evidence: () => ['unable to return to work'] });
+const evidence = (key) => ({ evidence: (c) => [c.facts[key].text] });
+const DOC_FACTS = {
+  months: { ask: [(n) => `How long is ${n} expected to need treatment?`, (n) => `According to the prognosis, how many months of recovery lie ahead for ${n}?`],
+    expect: (v) => ({ type: 'value', patterns: [`\\b${v}[ -]months?\\b`] }) },
+  work: { ask: [(n) => `Has ${n} been able to go back to work?`, (n) => `What is ${possessive(n)} work status?`],
+    expect: (v) => ({ type: 'value', patterns: { 'off work': ["\\b(unable|not|hasn't|isn't|no|off work|out of work)\\b"], 'light duty': ['light duty|restrict|reduced hours|limited hours|part[- ]time|lifting'],
+      'back at work': ['full[- ]time|normal duties|without restrictions|no restrictions|usual duties|regular duties'] }[v] }) },
+  sessions: { ask: [(n) => `How many physical therapy sessions has ${n} had?`, (n) => `How far along is ${possessive(n)} physical therapy?`], expect: (v) => ({ type: 'value', patterns: [`\\b(${v}${WORDS[v] ? `|${WORDS[v]}` : ''})\\b`] }) },
+  medication: { ask: [(n) => `What medication is ${n} taking?`, (n) => `What was ${n} prescribed for pain?`], expect: (v) => ({ type: 'value', patterns: [esc(v.split(' ')[0])] }) },
+  job: { ask: [(n) => `What does ${n} do for a living?`, (n) => `What is ${possessive(n)} job?`], expect: (v) => ({ type: 'value', patterns: [esc(v)] }) },
+  request: { ask: [(n) => `What has the lawyer asked for in ${possessive(n)} case?`, (n) => `What is counsel waiting for or requesting in the ${n} matter?`],
+    expect: (v) => ({ type: 'value', patterns: [{ 'updated medical records': 'medical (records|documentation)', 'an independent medical examination': 'independent medical', 'witness statements': 'witness', 'wage records': 'wage|earnings', 'surveillance footage': 'surveillance|footage' }[v]] }) },
+};
+// One question for every second case, rotating through the facts it has
+CASES.forEach((c, i) => {
+  const has = Object.keys(DOC_FACTS).filter((k) => c.facts[k]);
+  if (i % 2 || !has.length) return;
+  const key = rotate(has, i / 2);
+  const d = DOC_FACTS[key];
+  add('document', rotate(d.ask, Math.floor(i / 4))(c.client_name), d.expect(c.facts[key].value), [c], evidence(key));
 });
-for (const [label, fn] of [['more than 20 months', (m) => m > 20], ['less than 10 months', (m) => m < 10], ['10 months or more', (m) => m >= 10], ['exactly 10 months', (m) => m === 10]]) {
-  const rows = withMonths.filter((c) => fn(months(c)));
-  add('document', `Which prognosis reports estimate ${label} of further treatment?`, set(rows), rows, monthsEvidence);
-}
-where((c) => docText(c, 'legal_funding').includes('requested updated medical records')).forEach((c) => {
-  add('document', `What has the lawyer asked for before the next review of ${possessive(c.client_name)} case?`,
-    { type: 'value', patterns: ['medical records'] }, [c], { evidence: () => ['requested updated medical records'] });
-});
-// Injury text to client: "whose file mentions ..."
-[...new Set(CASES.map((c) => c.injury_description))].forEach((inj, i) => {
-  const rows = where((c) => c.injury_description === inj);
-  add('document', rotate([`Which client suffered ${/^(cervical|lumbar|compression|crushed|fractured right|herniated|open|delayed|road|chemical)/.test(inj) ? 'a ' : ''}${inj}?`, `Whose file describes this injury: ${inj}?`], i),
-    set(rows), rows, { evidence: (c) => [c.injury_description] });
-});
-// Everyday words for injuries the files describe in medical terms
+// How it happened, asked in other words than the report uses. A search returns
+// the closest passages, so every case named must be right and at least 3 found.
+const CAUSE = { evidence: (c) => [c.facts.cause?.text ?? c.injury_description] };
 for (const [ask, re] of [
-  ['Who lost part of a leg?', /amputation/], ['Which clients had a broken wrist?', /fractured left wrist|wrist fractures/],
-  ['Who tore a knee ligament?', /ACL/], ['Who broke a thigh bone?', /femur/], ['Which clients have cracked or broken ribs?', /rib/],
-  ['Whose dog bite became infected?', /infected bite/],
-  ['Who hurt their hip?', /\bhip\b/], ['Who needed a skin graft?', /skin graft/], ['Which clients had a late diagnosis?', /delayed diagnosis/],
+  ['Whose accident involved a forklift?', /forklift/], ['Who was hurt because a balcony rail broke?', /balcony railing/],
+  ['Which clients fell on ice?', /icy/], ['Who was knocked off a motorcycle by someone opening a car door?', /opened a car door/],
+  ['Which clients were attacked by a dog while making a delivery?', /delivering a parcel/], ['Who was hit by a car on a crosswalk?', /crosswalk|crossing with the signal/],
+  ['Which cases involve a truck whose brakes failed?', /failed brakes/], ['Who was given another patient\'s medication by mistake?', /mixed up with that of another/],
+  ['Which clients were rear-ended by a driver using a phone?', /looking at a phone/], ['Who fell on the stairs because the lights were out?', /unlit stairwell/],
+  ['Which clients were hurt when a ladder broke?', /cracked rung/], ['Who was hit by a falling tree branch?', /tree limb/],
+  ['Whose injury was caused by a machine restarting unexpectedly?', /conveyor restarted/], ['Which clients hit a pothole?', /pothole/],
+]) {
+  const rows = where((c) => re.test(c.facts.cause?.text ?? ''));
+  if (rows.length) add('document', ask, { type: 'sample', ids: ids(rows), min: Math.min(3, rows.length) }, rows, CAUSE);
+}
+// Kinds of injury in everyday words: the record holds the injury, so the list must be complete
+for (const [ask, re, maybe] of [
+  ['Who lost part of a leg?', /amputation of left lower leg/], ['Which clients had a broken wrist?', /fractured (left )?wrist|wrist fractures|hip and wrist/],
+  ['Who tore a knee ligament?', /ACL/], ['Who broke a thigh bone?', /femur/], ['Which clients have cracked or broken ribs?', /\brib/, /flail chest/],
+  ['Whose dog bite became infected?', /infected bite/, /cellulitis/], ['Who hurt their hip?', /\bhip\b/, /pelvis/], ['Who needed a skin graft?', /skin graft/],
+  ['Which clients had a late diagnosis?', /delayed diagnosis/, /misdiagnosed/], ['Which clients were burned?', /burns?\b/], ['Who injured a shoulder?', /shoulder|rotator cuff/, /clavicle|collarbone|brachial/],
+  ['Which clients have a herniated disc?', /herniat/],
 ]) {
   const rows = where((c) => re.test(c.injury_description));
-  add('document', ask, set(rows), rows, { evidence: (c) => [c.injury_description] });
+  add('document', ask, { ...set(rows), optional: ids(where((c) => maybe?.test(c.injury_description) && !rows.includes(c))) }, rows, { evidence: (c) => [c.injury_description] });
 }
 
 // ---------- unanswerable ----------
@@ -250,10 +264,11 @@ const ABSENT = [
 ];
 const unanswerable = (note) => ({ type: 'unanswerable', note });
 CASES.forEach((c, i) => {
+  if (i % 7) return;
   const [ask, note] = rotate(ABSENT, i);
   add('unanswerable', ask(i % 2 ? `case ${c.case_id}` : `${possessive(c.client_name)} case`), unanswerable(note));
 });
-where((c) => months(c) == null).slice(0, 8).forEach((c) => {
+where((c) => !c.facts.months).filter((_, i) => i % 25 === 0).slice(0, 8).forEach((c) => {
   add('unanswerable', `How many months of further treatment does the prognosis report estimate for ${c.client_name}?`,
     unanswerable(`There is no prognosis report on file for ${c.client_name}, so no estimate exists.`));
 });

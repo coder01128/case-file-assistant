@@ -1,25 +1,25 @@
 {
-  "run_at": "2026-12-24T21:32:15.623Z",
+  "run_at": "2026-12-25T10:43:06.513Z",
   "table": {
     "correct": {
-      "answers": 60,
-      "right_verdict": 60,
-      "original_grader_right": 53
-    },
-    "swap": {
-      "answers": 38,
-      "right_verdict": 38,
-      "original_grader_right": 38
-    },
-    "drop": {
-      "answers": 34,
-      "right_verdict": 34,
-      "original_grader_right": 34
+      "answers": 137,
+      "right_verdict": 137,
+      "original_grader_right": 137
     },
     "figure": {
-      "answers": 22,
-      "right_verdict": 22,
-      "original_grader_right": 22
+      "answers": 83,
+      "right_verdict": 83,
+      "original_grader_right": 83
+    },
+    "swap": {
+      "answers": 51,
+      "right_verdict": 51,
+      "original_grader_right": 51
+    },
+    "drop": {
+      "answers": 39,
+      "right_verdict": 39,
+      "original_grader_right": 39
     }
   },
   "wrong": []

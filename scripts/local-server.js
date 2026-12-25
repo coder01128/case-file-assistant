@@ -13,6 +13,10 @@ import { fileURLToPath } from 'url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.env.PORT || 3000);
 process.env.ALLOWED_ORIGINS = process.env.ALLOWED_ORIGINS || `http://127.0.0.1:${PORT},http://localhost:${PORT}`;
+if (process.argv.includes('--local-db')) {
+  const { setSupabase } = await import('../lib/pipeline.js');
+  setSupabase(await (await import('../evals/local-db.js')).localSupabase());
+}
 const { default: handler } = await import('../api/query.js');
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml' };

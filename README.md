@@ -1,6 +1,6 @@
 # Case File Assistant
 
-A retrieval-augmented generation (RAG) demo: ask natural-language questions about 30 synthetic personal injury case files and get answers grounded in the data. Every answer comes with clickable citations that highlight the exact sentence or record line used, and a **"How this was answered"** panel showing which tool ran and why, the filters, how many records were checked, the passages retrieved with similarity scores, and the time taken.
+A retrieval-augmented generation (RAG) demo: ask natural-language questions about 300 synthetic personal injury case files (1,096 documents) and get answers grounded in the data. Every answer comes with clickable citations that highlight the exact sentence or record line used, and a **"How this was answered"** panel showing which tool ran and why, the filters, how many records were checked, the passages retrieved with similarity scores, and the time taken.
 
 **Live:** https://case-file-assistant.vercel.app · **Eval scores:** https://case-file-assistant.vercel.app/evals.html
 
@@ -12,59 +12,70 @@ A retrieval-augmented generation (RAG) demo: ask natural-language questions abou
 - **Answer** passes when the final answer is right. Values are matched as text. For case lists and numbers, a small model reads which cases or figure the answer gives, **without seeing the expected result**, and code compares them. A small LLM judge (`claude-haiku-5-5`) decides only the "the files don't hold this" questions. Every run in this README is scored with the same graders.
 
 <!-- EVAL_TABLE_START -->
-| Metric | Before: original pipeline | After: new pipeline (live) | New pipeline, original model | New pipeline, Opus |
-|---|---|---|---|---|
-| **Answer correct** | 12/37 (32.4%) | 37/37 (100%) | 37/37 (100%) | 37/37 (100%) |
-| **Retrieval (evidence reached the model)** | 7/32 (21.9%) | 32/32 (100%) | 30/32 (93.8%) | 32/32 (100%) |
-| single facts: answer / retrieval | 6/10 (60%) / 6/10 (60%) | 10/10 (100%) / 10/10 (100%) | 10/10 (100%) / 10/10 (100%) | 10/10 (100%) / 10/10 (100%) |
-| filters: answer / retrieval | 1/10 (10%) / 1/10 (10%) | 10/10 (100%) / 10/10 (100%) | 10/10 (100%) / 10/10 (100%) | 10/10 (100%) / 10/10 (100%) |
-| totals: answer / retrieval | 0/7 (0%) / 0/7 (0%) | 7/7 (100%) / 7/7 (100%) | 7/7 (100%) / 7/7 (100%) | 7/7 (100%) / 7/7 (100%) |
-| follow-ups: answer / retrieval | 0/5 (0%) / 0/5 (0%) | 5/5 (100%) / 5/5 (100%) | 5/5 (100%) / 3/5 (60%) | 5/5 (100%) / 5/5 (100%) |
-| unanswerable: answer / retrieval | 5/5 (100%) / n/a | 5/5 (100%) / n/a | 5/5 (100%) / n/a | 5/5 (100%) / n/a |
-| Median latency | 3.2 s | 3.5 s | 6.0 s | 5.0 s |
-| Eval run cost (pipeline) | $0.1958 | $0.0195 | $0.5454 | $0.8667 |
-| Average cost per question | $0.0053 | $0.0005 | $0.0147 | $0.0234 |
-| Model | `claude-sonnet-4-6` | `claude-haiku-5-5` | `claude-sonnet-4-6` | `claude-opus-5-6` |
+| Metric | Before: original pipeline | After: new pipeline (live) |
+|---|---|---|
+| **Answer correct** | 12/37 (32.4%) | 37/37 (100%) |
+| **Retrieval (evidence reached the model)** | 6/32 (18.8%) | 32/32 (100%) |
+| single facts: answer / retrieval | 6/10 (60%) / 6/10 (60%) | 10/10 (100%) / 10/10 (100%) |
+| filters: answer / retrieval | 0/10 (0%) / 0/10 (0%) | 10/10 (100%) / 10/10 (100%) |
+| totals: answer / retrieval | 0/7 (0%) / 0/7 (0%) | 7/7 (100%) / 7/7 (100%) |
+| follow-ups: answer / retrieval | 1/5 (20%) / 0/5 (0%) | 5/5 (100%) / 5/5 (100%) |
+| unanswerable: answer / retrieval | 5/5 (100%) / n/a | 5/5 (100%) / n/a |
+| Median latency | 3.1 s | 3.6 s |
+| Eval run cost (pipeline) | $0.2107 | $0.0247 |
+| Average cost per question | $0.0057 | $0.0007 |
+| Model | `claude-sonnet-4-6` | `claude-haiku-5-5` |
 <!-- EVAL_TABLE_END -->
 
-**Design or model?** The new pipeline scores 37/37 on three different models: the original `claude-sonnet-4-6`, `claude-opus-5-6` and the small `claude-haiku-5-5`. So the gain comes from the design (tool routing, structured records, exact search), not from the model. The live site runs `claude-haiku-5-5`: same score as Opus at a small fraction of the cost (about a twentieth of a cent per question). The Sonnet and Opus columns were run before the citation change described below. Hybrid search and re-ranking were not added, because retrieval left almost nothing for them to fix.
+Both pipelines ran on the same 300 cases, using an in-memory copy of the database ([`evals/local-db.js`](evals/local-db.js): same rows, same embeddings, exact search).
 
-### Beyond the main eval: 539 generated questions, citations, overfitting
+**Design or model?** On the first version of the library (30 cases), the new pipeline scored 37/37 on three different models: the original `claude-sonnet-4-6`, `claude-opus-5-6` and the small `claude-haiku-5-5`. So the gain comes from the design (tool routing, structured records, exact search), not from the model. The live site runs `claude-haiku-5-5`, at under a tenth of a cent per question; Opus cost about 2.3 cents.
 
-37 questions is a small set, so [`evals/generated.js`](evals/generated.js) builds 539 more from the case data, covering every field, filter value and case. Each was asked three times on the live model:
+### Beyond the main eval: 948 generated questions
+
+37 questions is a small set, so [`evals/generated.js`](evals/generated.js) builds 948 more from the case data, covering every field, filter value and case. One run on the live model:
 
 | Category | Answers correct | Retrieval | Every case or total cited |
 |---|---|---|---|
-| single facts | 449/450 | 450/450 | 447/450 |
-| filters | 255/255 | 237/237 | 236/237 |
-| counts | 222/222 | 210/210 | 188/210 |
-| totals | 192/192 | 192/192 | 180/192 |
-| rankings | 63/63 | 63/63 | 63/63 |
-| follow-ups | 111/111 | 102/102 | 99/102 |
-| document search | 173/174 | 174/174 | 152/174 |
-| unanswerable | 150/150 | n/a | n/a |
-| **All** | **1615/1617 (99.9%)** | **1428/1428 (100%)** | **1365/1428 (95.6%)** |
+| single facts | 299/300 | 300/300 | 292/300 |
+| filters | 119/119 | 119/119 | 112/119 |
+| counts | 106/106 | 106/106 | 106/106 |
+| totals | 102/102 | 102/102 | 102/102 |
+| rankings | 21/21 | 21/21 | 21/21 |
+| follow-ups | 68/68 | 68/68 | 67/68 |
+| document search | 164/169 | 169/169 | 161/169 |
+| unanswerable | 63/63 | n/a | n/a |
+| **All** | **942/948 (99.4%)** | **885/885 (100%)** | **861/885 (97.3%)** |
 
-- **Consistency:** 537 of 539 questions passed all three times (95% interval 98.7–99.9%). The two failures were each one attempt out of three, and both were right answers in other words ("deep cuts" for "lacerations", "newer medical paperwork" for updated medical records).
-- **Citations were the weak spot, and improved.** With the earlier prompt, every needed case or total was cited in 73% of answers (349/476, one run). A stricter citation instruction raised that to 96%, and from 26/32 to 32/32 on the main set. When an answer has no citation, the UI says so.
-- **The cost of that change:** Haiku now copies record lines into its answers more often ("Her doctor is Dr. Chen. Treating doctor: Dr. Chen."). [`lib/tidy.js`](lib/tidy.js) removes a copied line when the answer has already stated the fact, and moves its citation to the sentence before. That cut answers with copied field or query lines from 43% to 24%; with the earlier prompt it was 19%.
-- **Testing the grader:** the first list grader failed correct answers that mentioned another case as context. The current one passed all 60 answers reviewed as correct (the first passed 53) and caught all 94 copies with an error put in ([`evals/validate-grader.js`](evals/validate-grader.js)).
-- **Document-only set** (13 questions whose answers exist only in the documents, such as "neck" for "cervical"): 13/13 answers, retrieval and citations. `claude-opus-5-5`, on the earlier prompt: 13/13, 13/13 and 12/13.
-- **Held-out check for overfitting** ([`evals/holdout.js`](evals/holdout.js)): 25 questions written after the original build (synonyms, typos, ambiguous names, a median, a false premise). 23/25 automatic, 25/25 on manual review: both misses answered "Eleven" where the check looks for "11".
+- **The six failures.** Three are right answers in other words ("about half a year, roughly six months"). Three are real, all in document search across cases: two named only one of the matching clients, and one included a case that didn't belong.
+- **Long lists.** Up to 25 matches are listed in full. Above that, the answer gives the exact count and the first 10, and the page shows every match under Sources. The graders check it that way: exact count, no wrong case, and the sample marked as partial.
+- **Document search finds the closest passages, not all of them.** For "which clients …" questions about things only the documents say, an answer passes if every client named is right and at least three are found. A ranking over document text ("who has the longest prognosis?") can't be guaranteed, and the assistant is told to say so. Kinds of injury are searched across every record, so those lists are complete.
+- **Document-only set:** 13/13. **Held-out set** ([`evals/holdout.js`](evals/holdout.js), synonyms, typos, ambiguous names, a median, a false premise): 25/25. Expected answers were recomputed for 300 cases, and one question (the longest prognosis) now also accepts an answer that says the ranking may be incomplete.
+- **Testing the grader:** [`evals/validate-grader.js`](evals/validate-grader.js) runs it on answers an independent text check also finds correct, and on copies with an error put in. It passed 137 of 137 correct answers and caught 173 of 173 errors.
+- **Copied record lines:** Haiku tends to repeat the line it cites. [`lib/tidy.js`](lib/tidy.js) removes a copy when the answer has already stated the fact, and keeps its citation.
 
-**Limits.** This is a demo-scale check, not a benchmark. There are 30 synthetic cases with templated documents, and the generated questions follow templates too, so near-100% shows reliability on this data, not performance on messy real files. The set is too easy to separate good models. The questions were written and reviewed by the same author, and a few expected answers and wording checks were corrected after reading failed answers.
+### What going from 30 to 300 cases broke
 
-Results: `evals/results/generated-*.json`, `docs-*.json`, `holdout-*.json`, `grader-validation.json`. `current-citations.json` and `current-opus55.json` are main-set runs on the earlier prompt.
+| Problem at 300 cases | Fix |
+|---|---|
+| Lists of 25 or more cases took over 10 seconds and could be cut off silently at the output limit | Exact count plus a sample above 25, full list on the page, and a notice if an answer is ever cut |
+| "Which clients have neck injuries?" relied on the top 10 passages | `query_cases` can search the injury description of every record |
+| "How many of those had surgery?" after a long list counted only the 10 cases shown | Follow-ups re-run the original filter over every match |
+| A surname can match many clients, and only the first 5 were returned | All matching clients are listed, and the assistant asks which one is meant |
+
+**Limits.** This is a demo-scale check, not a benchmark. The cases are synthetic. The documents are built from many varied sentences, but they are still short, clean and generated, and the generated questions follow templates, so a high score shows reliability on this data, not performance on messy real files. The questions were written and reviewed by the same author, and some expected answers, wording checks and grading rules were corrected after reading failed answers.
+
+Results: `evals/results/`. Runs on the original 30-case library are in `evals/results/30-cases/`.
 
 ### Why the original pipeline failed
 
 | Problem (confirmed in code) | Effect | Fix |
 |---|---|---|
-| Top 5 chunks only, deduped per case | Any count, total or "which cases" question over more than 5 cases was silently incomplete (filters 1/10, totals 0/7) | `query_cases` tool runs fixed filters and aggregations over **every** case row |
+| Top 5 chunks only, deduped per case | Any count, total or "which cases" question over more than 5 cases was silently incomplete (filters 0/10, totals 0/7) | `query_cases` tool runs fixed filters and aggregations over **every** case row |
 | Narratives often omit law firm, status, funding; `metadata` never reached the model | Single-fact questions about those fields failed | `cases` table with structured fields; `get_case` returns the full record |
-| ivfflat index (`lists = 20`) on ~100 rows | Approximate search can skip the list holding the answer | Index removed; exact cosine search (instant at this size) |
+| ivfflat index (`lists = 20`) on ~100 rows (the original library) | Approximate search can skip the list holding the answer | Index removed; exact cosine search (instant at this size) |
 | Random generator, `cases.json` gitignored | Results could not be reproduced | Seeded PRNG, `cases.json` committed, idempotent seeding |
-| No conversation history | "Who performed it?" had no referent (follow-ups 0/5) | Last 3 Q/A pairs sent with each question |
+| No conversation history | "Who performed it?" had no referent (follow-ups 1/5) | Last 3 Q/A pairs sent with each question |
 | No rate limit, CORS `*` | Anyone could spend the API budget | Per-visitor rate limits and a daily spend cap in Supabase; CORS allowlist; 500-char limit |
 
 ## How it works
@@ -122,11 +133,12 @@ Browser ──POST /api/query { question, history }──▶ Vercel function
    ```
 4. Evals:
    ```
-   node scripts/seed-database.js --legacy && node evals/run.js --pipeline baseline
-   node scripts/seed-database.js && node evals/run.js --pipeline current
-   node evals/run.js --set docs        # document-only questions
-   node evals/run.js --set generated --repeat 3 --concurrency 50   # about $0.90
-   node evals/holdout.js               # held-out questions
+   # --db local tests on an in-memory copy of the database; leave it out to use Supabase
+   node evals/run.js --pipeline baseline --db local
+   node evals/run.js --pipeline current --db local
+   node evals/run.js --set docs --db local        # document-only questions
+   node evals/run.js --set generated --db local --concurrency 50   # about $0.60
+   node evals/holdout.js --local       # held-out questions
    node evals/summarize.js current-sonnet46 current-opus56
    ```
 5. Deploy: import the repo in Vercel, set the environment variables, and push to `main`. Don't use the Vercel CLI.

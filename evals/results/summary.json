@@ -1,293 +1,104 @@
 {
-  "generated_at": "2026-12-25T08:10:25.930Z",
+  "generated_at": "2026-12-25T10:43:07.366Z",
+  "case_count": 300,
   "checks": {
     "generated": {
       "label": "generated-current",
       "model": "claude-haiku-5-5",
-      "run_at": "2026-12-25T08:10:16.447Z",
-      "repeat": 3,
+      "run_at": "2026-12-25T10:40:27.500Z",
+      "repeat": 1,
       "overall": {
-        "citation_scored": 1428,
-        "citation_pass": 1365,
-        "citation_pct": 95.6,
-        "citation_mean_recall": 0.957,
-        "citation_precision": 0.994,
-        "citations_total": 3377,
-        "questions": 1617,
-        "answer_pass": 1615,
-        "answer_pct": 99.9,
-        "answer_strict_pass": 1580,
-        "retrieval_scored": 1428,
-        "retrieval_pass": 1428,
+        "citation_scored": 885,
+        "citation_pass": 861,
+        "citation_pct": 97.3,
+        "citation_mean_recall": 0.975,
+        "citation_precision": 0.999,
+        "citations_total": 3055,
+        "questions": 948,
+        "answer_pass": 942,
+        "answer_pct": 99.4,
+        "answer_strict_pass": 894,
+        "retrieval_scored": 885,
+        "retrieval_pass": 885,
         "retrieval_pct": 100,
         "retrieval_mean_recall": 1
       },
-      "stability": {
-        "questions": 539,
-        "passed_every_run": 537,
-        "passed_some_runs": 2,
-        "failed_every_run": 0,
-        "passed_every_run_ci95": [
-          98.7,
-          99.9
-        ],
-        "answers_per_run": [
-          538,
-          539,
-          538
-        ],
-        "citations_per_run": [
-          457,
-          453,
-          455
-        ]
-      },
+      "answers_ci95": [
+        98.6,
+        99.7
+      ],
       "by_category": {
         "single_fact": {
-          "citation_scored": 450,
-          "citation_pass": 447,
-          "citation_pct": 99.3,
-          "citation_mean_recall": 0.993,
+          "citation_scored": 300,
+          "citation_pass": 292,
+          "citation_pct": 97.3,
+          "citation_mean_recall": 0.973,
           "citation_precision": 1,
-          "citations_total": 830,
-          "questions": 450,
-          "answer_pass": 449,
-          "answer_pct": 99.8,
-          "answer_strict_pass": 449,
-          "retrieval_scored": 450,
-          "retrieval_pass": 450,
+          "citations_total": 557,
+          "questions": 300,
+          "answer_pass": 299,
+          "answer_pct": 99.7,
+          "answer_strict_pass": 299,
+          "retrieval_scored": 300,
+          "retrieval_pass": 300,
           "retrieval_pct": 100,
           "retrieval_mean_recall": 1
         },
         "filter": {
-          "citation_scored": 237,
-          "citation_pass": 236,
-          "citation_pct": 99.6,
-          "citation_mean_recall": 0.996,
+          "citation_scored": 119,
+          "citation_pass": 112,
+          "citation_pct": 94.1,
+          "citation_mean_recall": 0.941,
           "citation_precision": 1,
-          "citations_total": 1030,
-          "questions": 255,
-          "answer_pass": 255,
+          "citations_total": 1545,
+          "questions": 119,
+          "answer_pass": 119,
           "answer_pct": 100,
-          "answer_strict_pass": 249,
-          "retrieval_scored": 237,
-          "retrieval_pass": 237,
+          "answer_strict_pass": 78,
+          "retrieval_scored": 119,
+          "retrieval_pass": 119,
           "retrieval_pct": 100,
           "retrieval_mean_recall": 1
         },
         "count": {
-          "citation_scored": 210,
-          "citation_pass": 188,
-          "citation_pct": 89.5,
-          "citation_mean_recall": 0.895,
+          "citation_scored": 106,
+          "citation_pass": 106,
+          "citation_pct": 100,
+          "citation_mean_recall": 1,
           "citation_precision": 1,
-          "citations_total": 456,
-          "questions": 222,
-          "answer_pass": 222,
+          "citations_total": 152,
+          "questions": 106,
+          "answer_pass": 106,
           "answer_pct": 100,
-          "answer_strict_pass": 218,
-          "retrieval_scored": 210,
-          "retrieval_pass": 210,
+          "answer_strict_pass": 106,
+          "retrieval_scored": 106,
+          "retrieval_pass": 106,
           "retrieval_pct": 100,
           "retrieval_mean_recall": 1
         },
         "total": {
-          "citation_scored": 192,
-          "citation_pass": 180,
-          "citation_pct": 93.8,
-          "citation_mean_recall": 0.938,
-          "citation_precision": 0.996,
-          "citations_total": 436,
-          "questions": 192,
-          "answer_pass": 192,
-          "answer_pct": 100,
-          "answer_strict_pass": 184,
-          "retrieval_scored": 192,
-          "retrieval_pass": 192,
-          "retrieval_pct": 100,
-          "retrieval_mean_recall": 1
-        },
-        "ranking": {
-          "citation_scored": 63,
-          "citation_pass": 63,
+          "citation_scored": 102,
+          "citation_pass": 102,
           "citation_pct": 100,
           "citation_mean_recall": 1,
           "citation_precision": 1,
-          "citations_total": 122,
-          "questions": 63,
-          "answer_pass": 63,
+          "citations_total": 187,
+          "questions": 102,
+          "answer_pass": 102,
           "answer_pct": 100,
-          "answer_strict_pass": 63,
-          "retrieval_scored": 63,
-          "retrieval_pass": 63,
-          "retrieval_pct": 100,
-          "retrieval_mean_recall": 1
-        },
-        "follow_up": {
-          "citation_scored": 102,
-          "citation_pass": 99,
-          "citation_pct": 97.1,
-          "citation_mean_recall": 0.971,
-          "citation_precision": 0.954,
-          "citations_total": 204,
-          "questions": 111,
-          "answer_pass": 111,
-          "answer_pct": 100,
-          "answer_strict_pass": 105,
+          "answer_strict_pass": 102,
           "retrieval_scored": 102,
           "retrieval_pass": 102,
           "retrieval_pct": 100,
           "retrieval_mean_recall": 1
         },
-        "document": {
-          "citation_scored": 174,
-          "citation_pass": 152,
-          "citation_pct": 87.4,
-          "citation_mean_recall": 0.879,
-          "citation_precision": 0.977,
-          "citations_total": 299,
-          "questions": 174,
-          "answer_pass": 173,
-          "answer_pct": 99.4,
-          "answer_strict_pass": 162,
-          "retrieval_scored": 174,
-          "retrieval_pass": 174,
-          "retrieval_pct": 100,
-          "retrieval_mean_recall": 1
-        },
-        "unanswerable": {
-          "citation_scored": 0,
-          "citation_pass": 0,
-          "citation_pct": null,
-          "citation_mean_recall": null,
-          "citation_precision": null,
-          "citations_total": 0,
-          "questions": 150,
-          "answer_pass": 150,
-          "answer_pct": 100,
-          "answer_strict_pass": 150,
-          "retrieval_scored": 0,
-          "retrieval_pass": 0,
-          "retrieval_pct": null,
-          "retrieval_mean_recall": null
-        }
-      },
-      "latency_ms": {
-        "median": 3753,
-        "p90": 6474
-      },
-      "cost_usd": {
-        "pipeline": 0.7992,
-        "judge": 0.1065
-      },
-      "fails": [
-        {
-          "id": "gs110",
-          "question": "What injuries were reported in case HRF-2024-0081?",
-          "answer": "Case HRF-2024-0081, held for client Mark Jones, records a dog bite injury. The record lists the main damage as deep cuts across the right forearm, for which reconstructive surgery is needed. The treatment notes say a procedure with Dr. Jonathan Blake at St. Mary's Medical Center has been booked, though the client is still waiting on it.",
-          "why": "expected value not found: /laceration/"
-        },
-        {
-          "id": "gd024",
-          "question": "What has the lawyer asked for before the next review of Joseph Anderson's case?",
-          "answer": "The only lawyer request on file is for newer medical paperwork. The legal and funding memo says that the firm is seeking fresh treatment documentation ahead of the upcoming review. The memo places Summit Legal Services as the firm handling the case, and the record lists the case HRF-2024-0085 as settled.",
-          "why": "expected value not found"
-        }
-      ]
-    },
-    "generated_before": {
-      "label": "generated-before",
-      "model": "claude-haiku-5-5",
-      "run_at": "2026-12-24T21:33:25.761Z",
-      "repeat": 1,
-      "overall": {
-        "citation_scored": 476,
-        "citation_pass": 349,
-        "citation_pct": 73.3,
-        "citation_mean_recall": 0.733,
-        "citation_precision": 0.999,
-        "citations_total": 879,
-        "questions": 539,
-        "answer_pass": 539,
-        "answer_pct": 100,
-        "answer_strict_pass": 524,
-        "retrieval_scored": 476,
-        "retrieval_pass": 475,
-        "retrieval_pct": 99.8,
-        "retrieval_mean_recall": 0.999
-      },
-      "by_category": {
-        "single_fact": {
-          "citation_scored": 150,
-          "citation_pass": 134,
-          "citation_pct": 89.3,
-          "citation_mean_recall": 0.893,
-          "citation_precision": 1,
-          "citations_total": 239,
-          "questions": 150,
-          "answer_pass": 150,
-          "answer_pct": 100,
-          "answer_strict_pass": 150,
-          "retrieval_scored": 150,
-          "retrieval_pass": 150,
-          "retrieval_pct": 100,
-          "retrieval_mean_recall": 1
-        },
-        "filter": {
-          "citation_scored": 79,
-          "citation_pass": 68,
-          "citation_pct": 86.1,
-          "citation_mean_recall": 0.861,
-          "citation_precision": 1,
-          "citations_total": 284,
-          "questions": 85,
-          "answer_pass": 85,
-          "answer_pct": 100,
-          "answer_strict_pass": 82,
-          "retrieval_scored": 79,
-          "retrieval_pass": 79,
-          "retrieval_pct": 100,
-          "retrieval_mean_recall": 1
-        },
-        "count": {
-          "citation_scored": 70,
-          "citation_pass": 18,
-          "citation_pct": 25.7,
-          "citation_mean_recall": 0.257,
-          "citation_precision": 1,
-          "citations_total": 101,
-          "questions": 74,
-          "answer_pass": 74,
-          "answer_pct": 100,
-          "answer_strict_pass": 72,
-          "retrieval_scored": 70,
-          "retrieval_pass": 70,
-          "retrieval_pct": 100,
-          "retrieval_mean_recall": 1
-        },
-        "total": {
-          "citation_scored": 64,
-          "citation_pass": 39,
-          "citation_pct": 60.9,
-          "citation_mean_recall": 0.609,
-          "citation_precision": 1,
-          "citations_total": 92,
-          "questions": 64,
-          "answer_pass": 64,
-          "answer_pct": 100,
-          "answer_strict_pass": 59,
-          "retrieval_scored": 64,
-          "retrieval_pass": 64,
-          "retrieval_pct": 100,
-          "retrieval_mean_recall": 1
-        },
         "ranking": {
           "citation_scored": 21,
-          "citation_pass": 18,
-          "citation_pct": 85.7,
-          "citation_mean_recall": 0.857,
-          "citation_precision": 1,
-          "citations_total": 24,
+          "citation_pass": 21,
+          "citation_pct": 100,
+          "citation_mean_recall": 1,
+          "citation_precision": null,
+          "citations_total": 43,
           "questions": 21,
           "answer_pass": 21,
           "answer_pct": 100,
@@ -298,36 +109,36 @@
           "retrieval_mean_recall": 1
         },
         "follow_up": {
-          "citation_scored": 34,
-          "citation_pass": 24,
-          "citation_pct": 70.6,
-          "citation_mean_recall": 0.706,
-          "citation_precision": 0.975,
-          "citations_total": 43,
-          "questions": 37,
-          "answer_pass": 37,
+          "citation_scored": 68,
+          "citation_pass": 67,
+          "citation_pct": 98.5,
+          "citation_mean_recall": 0.985,
+          "citation_precision": 1,
+          "citations_total": 186,
+          "questions": 68,
+          "answer_pass": 68,
           "answer_pct": 100,
-          "answer_strict_pass": 34,
-          "retrieval_scored": 34,
-          "retrieval_pass": 34,
+          "answer_strict_pass": 68,
+          "retrieval_scored": 68,
+          "retrieval_pass": 68,
           "retrieval_pct": 100,
           "retrieval_mean_recall": 1
         },
         "document": {
-          "citation_scored": 58,
-          "citation_pass": 48,
-          "citation_pct": 82.8,
-          "citation_mean_recall": 0.828,
-          "citation_precision": 1,
-          "citations_total": 96,
-          "questions": 58,
-          "answer_pass": 58,
-          "answer_pct": 100,
-          "answer_strict_pass": 56,
-          "retrieval_scored": 58,
-          "retrieval_pass": 57,
-          "retrieval_pct": 98.3,
-          "retrieval_mean_recall": 0.991
+          "citation_scored": 169,
+          "citation_pass": 161,
+          "citation_pct": 95.3,
+          "citation_mean_recall": 0.963,
+          "citation_precision": 0.995,
+          "citations_total": 385,
+          "questions": 169,
+          "answer_pass": 164,
+          "answer_pct": 97,
+          "answer_strict_pass": 157,
+          "retrieval_scored": 169,
+          "retrieval_pass": 169,
+          "retrieval_pct": 100,
+          "retrieval_mean_recall": 1
         },
         "unanswerable": {
           "citation_scored": 0,
@@ -336,10 +147,10 @@
           "citation_mean_recall": null,
           "citation_precision": null,
           "citations_total": 0,
-          "questions": 50,
-          "answer_pass": 50,
+          "questions": 63,
+          "answer_pass": 63,
           "answer_pct": 100,
-          "answer_strict_pass": 50,
+          "answer_strict_pass": 63,
           "retrieval_scored": 0,
           "retrieval_pass": 0,
           "retrieval_pct": null,
@@ -347,48 +158,89 @@
         }
       },
       "latency_ms": {
-        "median": 3639,
-        "p90": 5571
+        "median": 3290,
+        "p90": 6282
       },
       "cost_usd": {
-        "pipeline": 0.2869,
-        "judge": 0.0363
+        "pipeline": 0.5653,
+        "judge": 0.0585
       },
-      "fails": []
+      "fails": [
+        {
+          "id": "gs260",
+          "question": "Describe the injury in Brian Walker's case.",
+          "answer": "Brian Walker (HRF-2024-0329) has bilateral wrist fractures from a fall. A broken automatic door closed on Brian Walker at a shopping center. He was treated at Fairmont Orthopedic Clinic the same day. Surgery is not required at this stage, according to Dr. Grace Yamada. Pain is being managed with cyclobenzaprine. At the follow-up, physical therapy was under way, with 9 sessions completed. The client reports steady improvement.",
+          "why": "expected value not found: /injury/"
+        },
+        {
+          "id": "gd007",
+          "question": "How long is Margaret Wilson expected to need treatment?",
+          "answer": "The prognosis report puts Margaret Wilson's expected treatment at about half a year, roughly six months of ongoing care. The report is by Dr. Steven Reeves, her treating doctor, who has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline. This is for case HRF-2024-0084.",
+          "why": "expected value not found"
+        },
+        {
+          "id": "gd103",
+          "question": "Has Wendy Scott been able to go back to work?",
+          "answer": "Yes, according to the follow-up visit note. The file says she has returned to her job with no limits on activity. That note is from her visit with Dr. Dmitri Volkov, and her prognosis gives a projected recovery of 3 months.",
+          "why": "expected value not found"
+        },
+        {
+          "id": "gd147",
+          "question": "Who was knocked off a motorcycle by someone opening a car door?",
+          "answer": "The case that fits is Hector Taylor (HRF-2024-0253). His record lists the accident as a motorcycle crash on April 12, 2023. The incident report describes the door opening that caused it, which is the detail you asked about A driver opened a car door into Hector Taylor's path. His injury was a head injury, and the record notes he had a helmet on Injury: traumatic brain injury despite helmet use.\n\nThe report doesn't say outright that he was thrown off the bike, so \"knocked off\" is my reading of the event. The other car-door cases in the files involve pedestrians or unspecified victims, not motorcycle riders.",
+          "why": "named 1 right cases, needs 3"
+        },
+        {
+          "id": "gd151",
+          "question": "Who was given another patient's medication by mistake?",
+          "answer": "The clearest match is Carlos Hayes (HRF-2024-0201). His incident report says that a medication chart for Carlos Hayes was mixed up with that of another patient, and that he sustained medication error resulting in organ damage.\n\nTwo other clients have the same chart mix-up in their reports, but those reports don't say they were given the wrong medication. Ashley Murphy (HRF-2024-0183) has a note that a medication chart for Ashley Murphy was mixed up with that of another patient, and Paula Hayes (HRF-2024-0204) has a similar note. Kevin Kaplan (HRF-2024-0250) has a medication error resulting in organ damage recorded, but his report doesn't mention a chart mix-up.",
+          "why": "named 1 right cases, needs 3"
+        },
+        {
+          "id": "gd166",
+          "question": "Which clients had a late diagnosis?",
+          "answer": "The case files don't use the phrase \"late diagnosis,\" but the closest matches are these. These are the closest passages, so there may be more.\n\n- Lisa Davis (HRF-2024-0077): the file describes a delayed diagnosis of spinal compression.\n- Barbara King (HRF-2024-0076): the file records a delayed diagnosis of spinal compression.\n- Nadia Hassan (HRF-2024-0264): the file says test results were filed without being read, and treatment started weeks late.\n- Rosa Hughes (HRF-2024-0195) and Steven Campbell (HRF-2024-0237) have the same unread-results, weeks-late treatment wording in their incident reports (Test results for Rosa Hughes were filed without being read, and treatment started weeks late. and Test results for Steven Campbell were filed without being read, and treatment started weeks late.).",
+          "why": "missing [] extra [HRF-2024-0237]"
+        }
+      ]
     },
     "docs": {
       "label": "docs-current",
       "model": "claude-haiku-5-5",
-      "run_at": "2026-12-25T08:08:33.901Z",
+      "run_at": "2026-12-25T10:39:35.027Z",
       "repeat": 1,
       "overall": {
         "citation_scored": 13,
         "citation_pass": 13,
         "citation_pct": 100,
         "citation_mean_recall": 1,
-        "citation_precision": 0.963,
-        "citations_total": 54,
+        "citation_precision": 1,
+        "citations_total": 157,
         "questions": 13,
         "answer_pass": 13,
         "answer_pct": 100,
-        "answer_strict_pass": 11,
+        "answer_strict_pass": 9,
         "retrieval_scored": 13,
         "retrieval_pass": 13,
         "retrieval_pct": 100,
         "retrieval_mean_recall": 1
       },
+      "answers_ci95": [
+        77.2,
+        100
+      ],
       "by_category": {
         "document": {
           "citation_scored": 13,
           "citation_pass": 13,
           "citation_pct": 100,
           "citation_mean_recall": 1,
-          "citation_precision": 0.963,
-          "citations_total": 54,
+          "citation_precision": 1,
+          "citations_total": 157,
           "questions": 13,
           "answer_pass": 13,
           "answer_pct": 100,
-          "answer_strict_pass": 11,
+          "answer_strict_pass": 9,
           "retrieval_scored": 13,
           "retrieval_pass": 13,
           "retrieval_pct": 100,
@@ -396,65 +248,53 @@
         }
       },
       "latency_ms": {
-        "median": 9630,
-        "p90": 11519
+        "median": 8306,
+        "p90": 13488
       },
       "cost_usd": {
-        "pipeline": 0.016,
-        "judge": 0.0013
+        "pipeline": 0.022,
+        "judge": 0.0025
       },
       "fails": []
     },
     "holdout": {
       "model": "claude-haiku-5-5",
-      "passed": 23,
+      "passed": 25,
       "total": 25,
-      "fails": [
-        {
-          "id": "h01",
-          "question": "How many lawsuits are still going through the courts?",
-          "answer": "Eleven cases are marked \"in litigation\" in the case records. I've taken \"in litigation\" as the closest match for lawsuits still in court, since the files don't record court dates or proceedings separately.",
-          "why": "no /\\b11\\b/"
-        },
-        {
-          "id": "h07",
-          "question": "How many cases are funded at ten thousand dollars or less?",
-          "answer": "Eleven cases are funded at $10,000 or less.",
-          "why": "no /\\b11\\b/"
-        }
-      ]
+      "fails": []
     },
     "grader": {
       "correct": {
-        "answers": 60,
-        "right_verdict": 60,
-        "original_grader_right": 53
-      },
-      "swap": {
-        "answers": 38,
-        "right_verdict": 38,
-        "original_grader_right": 38
-      },
-      "drop": {
-        "answers": 34,
-        "right_verdict": 34,
-        "original_grader_right": 34
+        "answers": 137,
+        "right_verdict": 137,
+        "original_grader_right": 137
       },
       "figure": {
-        "answers": 22,
-        "right_verdict": 22,
-        "original_grader_right": 22
+        "answers": 83,
+        "right_verdict": 83,
+        "original_grader_right": 83
+      },
+      "swap": {
+        "answers": 51,
+        "right_verdict": 51,
+        "original_grader_right": 51
+      },
+      "drop": {
+        "answers": 39,
+        "right_verdict": 39,
+        "original_grader_right": 39
       }
     }
   },
   "runs": {
     "baseline": {
       "label": "baseline",
+      "case_count": 300,
       "pipeline": "baseline",
       "model": "claude-sonnet-4-6",
       "judge_model": "claude-haiku-5-5",
-      "run_at": "2026-12-24T15:18:19.093Z",
-      "git_commit": "bd6869c",
+      "run_at": "2026-12-25T10:34:35.642Z",
+      "git_commit": "facd6a5",
       "overall": {
         "citation_scored": 0,
         "citation_pass": 0,
@@ -467,9 +307,9 @@
         "answer_pct": 32.4,
         "answer_strict_pass": 12,
         "retrieval_scored": 32,
-        "retrieval_pass": 7,
-        "retrieval_pct": 21.9,
-        "retrieval_mean_recall": 0.377
+        "retrieval_pass": 6,
+        "retrieval_pct": 18.8,
+        "retrieval_mean_recall": 0.221
       },
       "by_category": {
         "single_fact": {
@@ -496,13 +336,13 @@
           "citation_precision": null,
           "citations_total": 0,
           "questions": 10,
-          "answer_pass": 1,
-          "answer_pct": 10,
-          "answer_strict_pass": 1,
+          "answer_pass": 0,
+          "answer_pct": 0,
+          "answer_strict_pass": 0,
           "retrieval_scored": 10,
-          "retrieval_pass": 1,
-          "retrieval_pct": 10,
-          "retrieval_mean_recall": 0.497
+          "retrieval_pass": 0,
+          "retrieval_pct": 0,
+          "retrieval_mean_recall": 0.089
         },
         "total": {
           "citation_scored": 0,
@@ -518,7 +358,7 @@
           "retrieval_scored": 7,
           "retrieval_pass": 0,
           "retrieval_pct": 0,
-          "retrieval_mean_recall": 0.155
+          "retrieval_mean_recall": 0.026
         },
         "follow_up": {
           "citation_scored": 0,
@@ -528,9 +368,9 @@
           "citation_precision": null,
           "citations_total": 0,
           "questions": 5,
-          "answer_pass": 0,
-          "answer_pct": 0,
-          "answer_strict_pass": 0,
+          "answer_pass": 1,
+          "answer_pct": 20,
+          "answer_strict_pass": 1,
           "retrieval_scored": 5,
           "retrieval_pass": 0,
           "retrieval_pct": 0,
@@ -554,12 +394,12 @@
         }
       },
       "latency_ms": {
-        "median": 3161,
-        "p90": 5876
+        "median": 3136,
+        "p90": 5748
       },
       "cost_usd": {
-        "pipeline": 0.1958,
-        "judge": 0.0003
+        "pipeline": 0.2107,
+        "judge": 0.0028
       },
       "results": [
         {
@@ -568,7 +408,7 @@
           "turns": [
             "Has the Martinez client had surgery?"
           ],
-          "answer": "Yes, based on the case file, **Maria Martinez (HRF-2024-0042)** has had surgery. The procedure was performed by **Dr. Raymond Chen** at **St. Mary's Medical Center**, and it was completed successfully. She is currently in the **post-operative recovery phase** with ongoing physical therapy.",
+          "answer": "Yes. According to case file **HRF-2024-0042**, Maria Martinez underwent surgery performed by **Dr. Raymond Chen** at **St. Mary's Medical Center**. The surgical procedure was completed successfully, and she is currently in the post-operative recovery phase with ongoing physical therapy.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -576,7 +416,7 @@
           "retrieval_recall": 1,
           "retrieval_missing": [],
           "tools": [],
-          "ms": 2750
+          "ms": 2931
         },
         {
           "id": "s02",
@@ -584,7 +424,7 @@
           "turns": [
             "Which doctor is treating the Johnson case?"
           ],
-          "answer": "Based on the case file, **Dr. Priya Sharma** at **Metro Orthopedic Institute** is the treating physician for James Johnson. She has provided a detailed medical report outlining the extent of the injuries and the expected recovery timeline, and surgery has been scheduled with her. (HRF-2024-0015)",
+          "answer": "Based on the case file, **Dr. Priya Sharma** at **Metro Orthopedic Institute** is the treating physician for James Johnson, with surgery scheduled under her care. (HRF-2024-0015)",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -592,7 +432,7 @@
           "retrieval_recall": 1,
           "retrieval_missing": [],
           "tools": [],
-          "ms": 2705
+          "ms": 2466
         },
         {
           "id": "s03",
@@ -600,7 +440,7 @@
           "turns": [
             "What's the funding amount on the Williams file?"
           ],
-          "answer": "Based on the case file excerpts provided, there is **no funding amount documented** for Robert Williams (Case ID: **HRF-2024-0019**). The excerpt does not contain any information regarding a funding application or funding status.\n\nIf you need this information, you may need to check additional case file documentation.",
+          "answer": "Based on the case file excerpts provided, there is no funding amount recorded for **Robert Williams** (Case ID: **HRF-2024-0019**). The excerpt for that case does not include any funding application details.\n\nIf you are referring to a different \"Williams\" file, please clarify and I can check again. However, based solely on the information provided, I cannot confirm a funding figure for this case.",
           "answer_pass": false,
           "answer_why": "expected 50000; answer gives null",
           "retrieval_scored": true,
@@ -610,7 +450,7 @@
             "HRF-2024-0019"
           ],
           "tools": [],
-          "ms": 3512
+          "ms": 3389
         },
         {
           "id": "s04",
@@ -618,7 +458,7 @@
           "turns": [
             "Which law firm represents Sandra Scott?"
           ],
-          "answer": "The case file excerpt for Sandra Scott (HRF-2024-0052) does not contain information about her representing law firm. The excerpt does not mention any legal representation details.",
+          "answer": "The case file excerpt for Sandra Scott (HRF-2024-0052) does not mention a representing law firm. There is insufficient information in the provided excerpts to answer this question.",
           "answer_pass": false,
           "answer_why": "expected value not found",
           "retrieval_scored": true,
@@ -628,7 +468,7 @@
             "HRF-2024-0052"
           ],
           "tools": [],
-          "ms": 2983
+          "ms": 2190
         },
         {
           "id": "s05",
@@ -636,7 +476,7 @@
           "turns": [
             "What is the current status of Daniel Thompson's case?"
           ],
-          "answer": "Based on the case file excerpt for **Daniel Thompson** (Case ID: **HRF-2024-0070**), the current status of his case is as follows:\n\n- **Treatment Status:** He is currently undergoing **conservative treatment** while awaiting his surgical date.\n- **Surgery:** Surgery has been **scheduled** with **Dr. Natalie Cross** at **Suncoast Rehabilitation Center**.\n- **Pre-operative assessments** have been completed.\n\nHowever, the provided excerpt does **not include** information on the overall **legal/funding case status** (e.g., active, settled, approved, disbursed) for Daniel Thompson's case, so that cannot be confirmed from the available records.",
+          "answer": "Based on the case file excerpt for **Daniel Thompson (HRF-2024-0070)**, the current status of his case is not explicitly stated in the provided excerpt. What is documented is that:\n\n- Daniel Thompson is **currently undergoing conservative treatment** while awaiting a scheduled surgery with **Dr. Natalie Cross at Suncoast Rehabilitation Center**.\n- **Pre-operative assessments have been completed**.\n\nHowever, the excerpt does not include a formal case status designation (such as \"active,\" \"in litigation,\" or \"settled\"). The provided information is insufficient to confirm an official case status beyond the treatment details noted above.",
           "answer_pass": false,
           "answer_why": "expected value not found",
           "retrieval_scored": true,
@@ -646,7 +486,7 @@
             "HRF-2024-0070"
           ],
           "tools": [],
-          "ms": 4155
+          "ms": 4356
         },
         {
           "id": "s06",
@@ -654,7 +494,7 @@
           "turns": [
             "Which medical facility treated Barbara King?"
           ],
-          "answer": "Based on the case file, Barbara King (Case ID: **HRF-2024-0076**) was treated at **Metro Orthopedic Institute**, where she received emergency evaluation, treatment, and surgery performed by Dr. Alicia Fernandez.",
+          "answer": "Based on the case file, Barbara King (Case ID: **HRF-2024-0076**) was transported to and treated at **Metro Orthopedic Institute**, where she received emergency evaluation, treatment, and surgery performed by Dr. Alicia Fernandez.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -662,7 +502,7 @@
           "retrieval_recall": 1,
           "retrieval_missing": [],
           "tools": [],
-          "ms": 2198
+          "ms": 2397
         },
         {
           "id": "s07",
@@ -680,7 +520,7 @@
             "HRF-2024-0074"
           ],
           "tools": [],
-          "ms": 1999
+          "ms": 2502
         },
         {
           "id": "s08",
@@ -688,7 +528,7 @@
           "turns": [
             "When did Daniel Martin's accident happen?"
           ],
-          "answer": "Based on the case file, Daniel Martin's accident occurred on **July 20, 2024** (HRF-2024-0072). It was a pedestrian incident.",
+          "answer": "According to case file **HRF-2024-0072**, Daniel Martin's accident occurred on **July 20, 2024**.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -696,7 +536,7 @@
           "retrieval_recall": 1,
           "retrieval_missing": [],
           "tools": [],
-          "ms": 2110
+          "ms": 1497
         },
         {
           "id": "s09",
@@ -704,7 +544,7 @@
           "turns": [
             "What is the funding status on Ashley Robinson's case?"
           ],
-          "answer": "Based on the case file, the funding application of **$5,000** submitted for Ashley Robinson's case (**HRF-2024-0071**) is currently listed as **approved**.",
+          "answer": "Based on the case file excerpt for **Ashley Robinson** (Case ID: **HRF-2024-0071**), the funding application of **$5,000** has been submitted and the current funding status is listed as **approved**.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -712,7 +552,7 @@
           "retrieval_recall": 1,
           "retrieval_missing": [],
           "tools": [],
-          "ms": 2375
+          "ms": 2699
         },
         {
           "id": "s10",
@@ -720,7 +560,7 @@
           "turns": [
             "What injury did Kevin Brown sustain?"
           ],
-          "answer": "According to case file **HRF-2024-0080**, Kevin Brown sustained **road rash with skin grafting required on the right leg** as a result of a motorcycle incident on April 7, 2024.",
+          "answer": "According to the case file, Kevin Brown (Case ID: **HRF-2024-0080**) sustained **road rash with skin grafting required on his right leg** as a result of a motorcycle incident on April 7, 2024.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -728,7 +568,7 @@
           "retrieval_recall": 1,
           "retrieval_missing": [],
           "tools": [],
-          "ms": 2016
+          "ms": 1880
         },
         {
           "id": "f01",
@@ -736,18 +576,36 @@
           "turns": [
             "Which cases are with Henderson & Associates?"
           ],
-          "answer": "Based on the case file excerpts provided, the following cases are handled by **Henderson & Associates**:\n\n1. **HRF-2024-0078** – Susan Allen (premises liability, currently in litigation)\n2. **HRF-2024-0036** – Sarah Nguyen (premises liability, currently in litigation)\n3. **HRF-2024-0042** – Maria Martinez (car accident, currently active)",
+          "answer": "Based on the case file excerpts provided, the following cases are represented by Henderson & Associates:\n\n1. **HRF-2024-0357** – Client: Steven Young (HRF-2024-0357)\n2. **HRF-2024-0078** – Client: Susan Allen (HRF-2024-0078)\n3. **HRF-2024-0233** – Client: Emeka Thompson (HRF-2024-0233)",
           "answer_pass": false,
-          "answer_why": "missing [HRF-2024-0028, HRF-2024-0073] extra []",
+          "answer_why": "missing [HRF-2024-0042, HRF-2024-0028, HRF-2024-0036, HRF-2024-0073, HRF-2024-0104, HRF-2024-0141, HRF-2024-0167, HRF-2024-0168, HRF-2024-0175, HRF-2024-0179, HRF-2024-0180, HRF-2024-0189, HRF-2024-0200, HRF-2024-0232, HRF-2024-0317, HRF-2024-0330, HRF-2024-0331, HRF-2024-0332, HRF-2024-0335, HRF-2024-0359] extra []",
           "retrieval_scored": true,
           "retrieval_pass": false,
-          "retrieval_recall": 0.6,
+          "retrieval_recall": 0.13043478260869565,
           "retrieval_missing": [
+            "HRF-2024-0042",
             "HRF-2024-0028",
-            "HRF-2024-0073"
+            "HRF-2024-0036",
+            "HRF-2024-0073",
+            "HRF-2024-0104",
+            "HRF-2024-0141",
+            "HRF-2024-0167",
+            "HRF-2024-0168",
+            "HRF-2024-0175",
+            "HRF-2024-0179",
+            "HRF-2024-0180",
+            "HRF-2024-0189",
+            "HRF-2024-0200",
+            "HRF-2024-0232",
+            "HRF-2024-0317",
+            "HRF-2024-0330",
+            "HRF-2024-0331",
+            "HRF-2024-0332",
+            "HRF-2024-0335",
+            "HRF-2024-0359"
           ],
           "tools": [],
-          "ms": 2790
+          "ms": 2445
         },
         {
           "id": "f02",
@@ -755,12 +613,12 @@
           "turns": [
             "Which cases are currently in litigation?"
           ],
-          "answer": "Based on the case file excerpts provided, the following cases are currently **in litigation**:\n\n1. **HRF-2024-0076** – Barbara King (Medical Malpractice)\n2. **HRF-2024-0069** – Robert Jackson (Premises Liability)\n\nAll other cases in the excerpts have different statuses: Lisa Davis (HRF-2024-0077) is **settled**, while Susan Brown (HRF-2024-0050) and Margaret Wilson (HRF-2024-0084) are **active**.",
+          "answer": "Based on the case file excerpts provided, the following cases are currently **in litigation**:\n\n1. **Barbara King** – Case ID: **HRF-2024-0076** (Medical malpractice; handled by Morgan Legal Group)\n2. **Robert Jackson** – Case ID: **HRF-2024-0069** (Premises liability; handled by Morgan Legal Group)\n\nAll other cases in the provided excerpts have different statuses: Lisa Davis (HRF-2024-0077) is **settled**, Lisa Baker (HRF-2024-0226) is **active**, and Susan Brown (HRF-2024-0050) is **active**.",
           "answer_pass": false,
-          "answer_why": "missing [HRF-2024-0019, HRF-2024-0036, HRF-2024-0071, HRF-2024-0073, HRF-2024-0078, HRF-2024-0081, HRF-2024-0083, HRF-2024-0086, HRF-2024-0087] extra []",
+          "answer_why": "exact count 97 not given; sample not marked as partial",
           "retrieval_scored": true,
           "retrieval_pass": false,
-          "retrieval_recall": 0.18181818181818182,
+          "retrieval_recall": 0.020618556701030927,
           "retrieval_missing": [
             "HRF-2024-0019",
             "HRF-2024-0036",
@@ -770,10 +628,96 @@
             "HRF-2024-0081",
             "HRF-2024-0083",
             "HRF-2024-0086",
-            "HRF-2024-0087"
+            "HRF-2024-0087",
+            "HRF-2024-0101",
+            "HRF-2024-0102",
+            "HRF-2024-0104",
+            "HRF-2024-0107",
+            "HRF-2024-0112",
+            "HRF-2024-0117",
+            "HRF-2024-0118",
+            "HRF-2024-0122",
+            "HRF-2024-0125",
+            "HRF-2024-0127",
+            "HRF-2024-0129",
+            "HRF-2024-0133",
+            "HRF-2024-0137",
+            "HRF-2024-0143",
+            "HRF-2024-0146",
+            "HRF-2024-0148",
+            "HRF-2024-0153",
+            "HRF-2024-0169",
+            "HRF-2024-0175",
+            "HRF-2024-0181",
+            "HRF-2024-0182",
+            "HRF-2024-0185",
+            "HRF-2024-0186",
+            "HRF-2024-0188",
+            "HRF-2024-0194",
+            "HRF-2024-0199",
+            "HRF-2024-0205",
+            "HRF-2024-0206",
+            "HRF-2024-0210",
+            "HRF-2024-0211",
+            "HRF-2024-0212",
+            "HRF-2024-0214",
+            "HRF-2024-0215",
+            "HRF-2024-0234",
+            "HRF-2024-0235",
+            "HRF-2024-0237",
+            "HRF-2024-0240",
+            "HRF-2024-0244",
+            "HRF-2024-0247",
+            "HRF-2024-0249",
+            "HRF-2024-0250",
+            "HRF-2024-0251",
+            "HRF-2024-0253",
+            "HRF-2024-0255",
+            "HRF-2024-0256",
+            "HRF-2024-0259",
+            "HRF-2024-0262",
+            "HRF-2024-0263",
+            "HRF-2024-0264",
+            "HRF-2024-0265",
+            "HRF-2024-0266",
+            "HRF-2024-0269",
+            "HRF-2024-0270",
+            "HRF-2024-0271",
+            "HRF-2024-0273",
+            "HRF-2024-0277",
+            "HRF-2024-0279",
+            "HRF-2024-0280",
+            "HRF-2024-0288",
+            "HRF-2024-0292",
+            "HRF-2024-0294",
+            "HRF-2024-0298",
+            "HRF-2024-0301",
+            "HRF-2024-0303",
+            "HRF-2024-0311",
+            "HRF-2024-0320",
+            "HRF-2024-0322",
+            "HRF-2024-0324",
+            "HRF-2024-0326",
+            "HRF-2024-0328",
+            "HRF-2024-0329",
+            "HRF-2024-0331",
+            "HRF-2024-0339",
+            "HRF-2024-0340",
+            "HRF-2024-0342",
+            "HRF-2024-0344",
+            "HRF-2024-0346",
+            "HRF-2024-0348",
+            "HRF-2024-0351",
+            "HRF-2024-0355",
+            "HRF-2024-0356",
+            "HRF-2024-0357",
+            "HRF-2024-0362",
+            "HRF-2024-0365",
+            "HRF-2024-0368",
+            "HRF-2024-0369"
           ],
           "tools": [],
-          "ms": 3109
+          "ms": 3250
         },
         {
           "id": "f03",
@@ -781,20 +725,76 @@
           "turns": [
             "Which clients have surgery scheduled?"
           ],
-          "answer": "Based on the case file excerpts provided, the following clients have surgery **scheduled** (but not yet performed):\n\n1. **Mark Jones** (HRF-2024-0081) – Surgery scheduled with Dr. Jonathan Blake at St. Mary's Medical Center.\n2. **James Johnson** (HRF-2024-0015) – Surgery scheduled with Dr. Priya Sharma at Metro Orthopedic Institute.\n3. **Sarah Thompson** (HRF-2024-0089) – Surgery scheduled with Dr. Raymond Chen at Northside Community Hospital.\n\n> **Note:** Lisa Davis (HRF-2024-0077) and Barbara King (HRF-2024-0076) are **not** included here, as their surgeries have already been completed and they are in post-operative recovery.",
+          "answer": "Based on the case file excerpts provided, the following clients have surgery **scheduled** (but not yet completed):\n\n1. **Mark Jones** (HRF-2024-0081) – Surgery is scheduled with Dr. Jonathan Blake at St. Mary's Medical Center. The client is currently undergoing conservative treatment while awaiting the surgical date.\n\n2. **Darnell Murphy** (HRF-2024-0260) – Dr. Ingrid Solberg has recommended surgery, and a date has been scheduled at Kingsport General Hospital.\n\n---\n\n**Note:** The other clients either have already had surgery completed (Kenji Davis – HRF-2024-0321; Frank Clark – HRF-2024-0224) or surgery was determined to not be required at this stage (Barbara Farrell – HRF-2024-0115).",
           "answer_pass": false,
-          "answer_why": "missing [HRF-2024-0070, HRF-2024-0071, HRF-2024-0073, HRF-2024-0075] extra []",
+          "answer_why": "exact count 62 not given; sample not marked as partial",
           "retrieval_scored": true,
           "retrieval_pass": false,
-          "retrieval_recall": 0.42857142857142855,
+          "retrieval_recall": 0.03225806451612903,
           "retrieval_missing": [
+            "HRF-2024-0015",
             "HRF-2024-0070",
             "HRF-2024-0071",
             "HRF-2024-0073",
-            "HRF-2024-0075"
+            "HRF-2024-0075",
+            "HRF-2024-0089",
+            "HRF-2024-0107",
+            "HRF-2024-0116",
+            "HRF-2024-0127",
+            "HRF-2024-0131",
+            "HRF-2024-0133",
+            "HRF-2024-0134",
+            "HRF-2024-0135",
+            "HRF-2024-0137",
+            "HRF-2024-0138",
+            "HRF-2024-0140",
+            "HRF-2024-0151",
+            "HRF-2024-0159",
+            "HRF-2024-0173",
+            "HRF-2024-0177",
+            "HRF-2024-0179",
+            "HRF-2024-0185",
+            "HRF-2024-0187",
+            "HRF-2024-0190",
+            "HRF-2024-0191",
+            "HRF-2024-0192",
+            "HRF-2024-0195",
+            "HRF-2024-0202",
+            "HRF-2024-0210",
+            "HRF-2024-0213",
+            "HRF-2024-0215",
+            "HRF-2024-0219",
+            "HRF-2024-0221",
+            "HRF-2024-0227",
+            "HRF-2024-0228",
+            "HRF-2024-0230",
+            "HRF-2024-0235",
+            "HRF-2024-0236",
+            "HRF-2024-0244",
+            "HRF-2024-0245",
+            "HRF-2024-0251",
+            "HRF-2024-0255",
+            "HRF-2024-0256",
+            "HRF-2024-0274",
+            "HRF-2024-0280",
+            "HRF-2024-0282",
+            "HRF-2024-0293",
+            "HRF-2024-0296",
+            "HRF-2024-0298",
+            "HRF-2024-0302",
+            "HRF-2024-0303",
+            "HRF-2024-0309",
+            "HRF-2024-0324",
+            "HRF-2024-0331",
+            "HRF-2024-0339",
+            "HRF-2024-0347",
+            "HRF-2024-0348",
+            "HRF-2024-0350",
+            "HRF-2024-0353",
+            "HRF-2024-0362"
           ],
           "tools": [],
-          "ms": 3939
+          "ms": 4227
         },
         {
           "id": "f04",
@@ -802,17 +802,30 @@
           "turns": [
             "Which cases is Dr. Natalie Cross treating?"
           ],
-          "answer": "Based on the case file excerpts provided, Dr. Natalie Cross is involved in the following cases:\n\n1. **HRF-2024-0050** – Susan Brown: Dr. Cross performed surgery at Valley Trauma Center. (HRF-2024-0050)\n2. **HRF-2024-0082** – Susan Wright: Dr. Cross determined that surgical intervention is not required and is managing the client with conservative treatment at Riverside General Hospital. (HRF-2024-0082)\n3. **HRF-2024-0053** – Michael Nguyen: Dr. Cross performed surgery at Northside Community Hospital. (HRF-2024-0053)\n4. **HRF-2024-0036** – Sarah Nguyen: Dr. Cross determined that surgical intervention is not required and is managing the client with conservative treatment at Riverside General Hospital. (HRF-2024-0036)\n5. **HRF-2024-0078** – Susan Allen: Dr. Cross performed surgery at Northside Community Hospital. (HRF-2024-0078)\n\nIn total, Dr. Natalie Cross is the treating physician on **5 cases** across the provided excerpts.",
+          "answer": "Based on the case file excerpts provided, Dr. Natalie Cross is involved in the following cases:\n\n1. **HRF-2024-0050** – Susan Brown: Dr. Natalie Cross performed surgery at Valley Trauma Center. (HRF-2024-0050)\n2. **HRF-2024-0111** – Fatima Barnes: Dr. Natalie Cross is treating Fatima Barnes without surgery at Juniper Pain & Spine Center. (HRF-2024-0111)\n3. **HRF-2024-0334** – Sarah Patel: Dr. Natalie Cross performed surgery at St. Mary's Medical Center and conducted a follow-up visit. (HRF-2024-0334)\n4. **HRF-2024-0323** – Nadia Lee: Dr. Natalie Cross performed surgery at Riverside General Hospital and prepared a prognosis report. (HRF-2024-0323)\n5. **HRF-2024-0269** – Renee Carver: Dr. Natalie Cross reviewed Renee Carver, determined surgery was not required, and issued a prognosis report. (HRF-2024-0269)\n\nIn total, Dr. Natalie Cross appears across all **five** cases in the provided excerpts.",
           "answer_pass": false,
-          "answer_why": "missing [HRF-2024-0070] extra []",
+          "answer_why": "missing [HRF-2024-0036, HRF-2024-0053, HRF-2024-0070, HRF-2024-0078, HRF-2024-0082, HRF-2024-0114, HRF-2024-0170, HRF-2024-0216, HRF-2024-0266, HRF-2024-0292, HRF-2024-0298, HRF-2024-0315, HRF-2024-0342, HRF-2024-0360] extra []",
           "retrieval_scored": true,
           "retrieval_pass": false,
-          "retrieval_recall": 0.8333333333333334,
+          "retrieval_recall": 0.2631578947368421,
           "retrieval_missing": [
-            "HRF-2024-0070"
+            "HRF-2024-0036",
+            "HRF-2024-0053",
+            "HRF-2024-0070",
+            "HRF-2024-0078",
+            "HRF-2024-0082",
+            "HRF-2024-0114",
+            "HRF-2024-0170",
+            "HRF-2024-0216",
+            "HRF-2024-0266",
+            "HRF-2024-0292",
+            "HRF-2024-0298",
+            "HRF-2024-0315",
+            "HRF-2024-0342",
+            "HRF-2024-0360"
           ],
           "tools": [],
-          "ms": 4556
+          "ms": 4990
         },
         {
           "id": "f05",
@@ -820,15 +833,39 @@
           "turns": [
             "List the motorcycle accident cases."
           ],
-          "answer": "Based on the case file excerpts provided, the following are motorcycle accident cases:\n\n1. **HRF-2024-0080** – Kevin Brown\nSustained road rash requiring skin grafting on right leg; incident date April 7, 2024. (HRF-2024-0080)\n\n2. **HRF-2024-0088** – Dorothy Lewis\nSustained separated shoulder and cracked ribs; incident date November 26, 2024. (HRF-2024-0088)\n\n3. **HRF-2024-0089** – Sarah Thompson\nSustained a degloving injury to the left forearm; incident date October 30, 2024. (HRF-2024-0089)",
-          "answer_pass": true,
-          "answer_why": "ok",
+          "answer": "Based on the case file excerpts provided, all five cases involve motorcycle accidents. Here is the full list:\n\n1. **HRF-2024-0140** – Richard Mitchell: Lost control on loose gravel left by road works (February 7, 2024).\n2. **HRF-2024-0150** – Margaret Ito: A car turned left across the path of her motorcycle (May 20, 2024).\n3. **HRF-2024-0188** – Joseph Young: Lost control on loose gravel left by road works (July 16, 2023).\n4. **HRF-2024-0302** – Gloria Kaplan: Lost control on loose gravel left by road works (August 16, 2023).\n5. **HRF-2024-0275** – Tessa Lee: Lost control on loose gravel left by road works (March 25, 2023).",
+          "answer_pass": false,
+          "answer_why": "exact count 28 not given",
           "retrieval_scored": true,
-          "retrieval_pass": true,
-          "retrieval_recall": 1,
-          "retrieval_missing": [],
+          "retrieval_pass": false,
+          "retrieval_recall": 0.17857142857142858,
+          "retrieval_missing": [
+            "HRF-2024-0080",
+            "HRF-2024-0088",
+            "HRF-2024-0089",
+            "HRF-2024-0108",
+            "HRF-2024-0130",
+            "HRF-2024-0154",
+            "HRF-2024-0160",
+            "HRF-2024-0161",
+            "HRF-2024-0179",
+            "HRF-2024-0202",
+            "HRF-2024-0213",
+            "HRF-2024-0229",
+            "HRF-2024-0238",
+            "HRF-2024-0253",
+            "HRF-2024-0256",
+            "HRF-2024-0257",
+            "HRF-2024-0274",
+            "HRF-2024-0323",
+            "HRF-2024-0324",
+            "HRF-2024-0349",
+            "HRF-2024-0352",
+            "HRF-2024-0364",
+            "HRF-2024-0365"
+          ],
           "tools": [],
-          "ms": 3526
+          "ms": 3256
         },
         {
           "id": "f06",
@@ -836,22 +873,93 @@
           "turns": [
             "Which cases have funding pending?"
           ],
-          "answer": "Based on the case file excerpts provided, the following cases have a funding status of **pending**:\n\n1. **HRF-2024-0076** – Barbara King (Medical malpractice; funding application of $75,000) (HRF-2024-0076)\n2. **HRF-2024-0084** – Margaret Wilson (Slip and fall; funding application of $15,000) (HRF-2024-0084)",
+          "answer": "Based on the case file excerpts provided, the following cases have a funding status of **pending**:\n\n1. **HRF-2024-0226** – Client: Lisa Baker. Funding application of $18,000 is on file with a status of **pending**. (HRF-2024-0226)\n2. **HRF-2024-0076** – Client: Barbara King. Funding application of $75,000 has been submitted with a funding status of **pending**. (HRF-2024-0076)",
           "answer_pass": false,
-          "answer_why": "missing [HRF-2024-0015, HRF-2024-0075, HRF-2024-0080, HRF-2024-0087, HRF-2024-0088, HRF-2024-0089] extra []",
+          "answer_why": "exact count 79 not given; sample not marked as partial",
           "retrieval_scored": true,
           "retrieval_pass": false,
-          "retrieval_recall": 0.25,
+          "retrieval_recall": 0.02531645569620253,
           "retrieval_missing": [
             "HRF-2024-0015",
             "HRF-2024-0075",
             "HRF-2024-0080",
+            "HRF-2024-0084",
             "HRF-2024-0087",
             "HRF-2024-0088",
-            "HRF-2024-0089"
+            "HRF-2024-0089",
+            "HRF-2024-0109",
+            "HRF-2024-0110",
+            "HRF-2024-0114",
+            "HRF-2024-0118",
+            "HRF-2024-0121",
+            "HRF-2024-0122",
+            "HRF-2024-0123",
+            "HRF-2024-0132",
+            "HRF-2024-0144",
+            "HRF-2024-0154",
+            "HRF-2024-0158",
+            "HRF-2024-0165",
+            "HRF-2024-0169",
+            "HRF-2024-0174",
+            "HRF-2024-0178",
+            "HRF-2024-0183",
+            "HRF-2024-0185",
+            "HRF-2024-0189",
+            "HRF-2024-0195",
+            "HRF-2024-0199",
+            "HRF-2024-0200",
+            "HRF-2024-0205",
+            "HRF-2024-0209",
+            "HRF-2024-0210",
+            "HRF-2024-0216",
+            "HRF-2024-0227",
+            "HRF-2024-0232",
+            "HRF-2024-0237",
+            "HRF-2024-0243",
+            "HRF-2024-0244",
+            "HRF-2024-0246",
+            "HRF-2024-0247",
+            "HRF-2024-0248",
+            "HRF-2024-0253",
+            "HRF-2024-0254",
+            "HRF-2024-0256",
+            "HRF-2024-0262",
+            "HRF-2024-0264",
+            "HRF-2024-0265",
+            "HRF-2024-0266",
+            "HRF-2024-0268",
+            "HRF-2024-0273",
+            "HRF-2024-0278",
+            "HRF-2024-0282",
+            "HRF-2024-0284",
+            "HRF-2024-0287",
+            "HRF-2024-0288",
+            "HRF-2024-0289",
+            "HRF-2024-0300",
+            "HRF-2024-0303",
+            "HRF-2024-0313",
+            "HRF-2024-0314",
+            "HRF-2024-0316",
+            "HRF-2024-0328",
+            "HRF-2024-0329",
+            "HRF-2024-0332",
+            "HRF-2024-0333",
+            "HRF-2024-0334",
+            "HRF-2024-0337",
+            "HRF-2024-0338",
+            "HRF-2024-0339",
+            "HRF-2024-0342",
+            "HRF-2024-0343",
+            "HRF-2024-0344",
+            "HRF-2024-0346",
+            "HRF-2024-0354",
+            "HRF-2024-0355",
+            "HRF-2024-0360",
+            "HRF-2024-0365",
+            "HRF-2024-0368"
           ],
           "tools": [],
-          "ms": 2854
+          "ms": 2682
         },
         {
           "id": "f07",
@@ -859,17 +967,29 @@
           "turns": [
             "Which active cases are with Morgan Legal Group?"
           ],
-          "answer": "Based on the case file excerpts provided, there is **one active case** with Morgan Legal Group:\n\n- **Case ID: HRF-2024-0015** – Client: **James Johnson** (workplace injury, herniated disc at L4-L5; funding application of $15,000, status: pending)\n\n> Note: HRF-2024-0069 (Robert Jackson) and HRF-2024-0076 (Barbara King) are also with Morgan Legal Group, but their case statuses are listed as **in litigation** and **pending** respectively, not \"active.\" (HRF-2024-0076's status is \"in litigation,\" not \"active.\")",
+          "answer": "Based on the case file excerpts provided, the following cases are marked as **active** and handled by **Morgan Legal Group**:\n\n1. **HRF-2024-0282** – Jamal Anderson (case status: active) *(HRF-2024-0282)*\n2. **HRF-2024-0358** – William Gallagher (case status: active) *(HRF-2024-0358)*\n\n---\n\n**Note:** The other Morgan Legal Group cases in the excerpts are listed as **\"in litigation\"** rather than \"active\":\n- HRF-2024-0169 (Richard Campbell) – in litigation\n- HRF-2024-0069 (Robert Jackson) – in litigation\n- HRF-2024-0076 (Barbara King) – in litigation",
           "answer_pass": false,
-          "answer_why": "missing [HRF-2024-0075] extra []",
+          "answer_why": "missing [HRF-2024-0015, HRF-2024-0075, HRF-2024-0119, HRF-2024-0121, HRF-2024-0134, HRF-2024-0147, HRF-2024-0154, HRF-2024-0216, HRF-2024-0268, HRF-2024-0281, HRF-2024-0283, HRF-2024-0289, HRF-2024-0310] extra []",
           "retrieval_scored": true,
           "retrieval_pass": false,
-          "retrieval_recall": 0.5,
+          "retrieval_recall": 0.13333333333333333,
           "retrieval_missing": [
-            "HRF-2024-0075"
+            "HRF-2024-0015",
+            "HRF-2024-0075",
+            "HRF-2024-0119",
+            "HRF-2024-0121",
+            "HRF-2024-0134",
+            "HRF-2024-0147",
+            "HRF-2024-0154",
+            "HRF-2024-0216",
+            "HRF-2024-0268",
+            "HRF-2024-0281",
+            "HRF-2024-0283",
+            "HRF-2024-0289",
+            "HRF-2024-0310"
           ],
           "tools": [],
-          "ms": 4940
+          "ms": 3929
         },
         {
           "id": "f08",
@@ -877,27 +997,153 @@
           "turns": [
             "Which cases had their accident in 2024?"
           ],
-          "answer": "Based on the case file excerpts provided, the following cases had their accident in 2024:\n\n1. **HRF-2024-0072** (Daniel Martin) – Incident date: **July 20, 2024**\n2. **HRF-2024-0050** (Susan Brown) – Incident date: **April 13, 2024**\n3. **HRF-2024-0088** (Dorothy Lewis) – Incident date: **November 26, 2024**\n4. **HRF-2024-0085** (Joseph Anderson) – Incident date: **September 2, 2024**\n\n**Note:** Case **HRF-2024-0084** (Margaret Wilson) is excluded, as her incident occurred on **July 25, 2023**.",
+          "answer": "Based on the case file excerpts provided, **all five cases** had their accidents in 2024. Here is the breakdown:\n\n| Case ID | Client | Accident Date |\n|---|---|---|\n| **HRF-2024-0301** | Steven Baker | July 2, 2024 |\n| **HRF-2024-0242** | Joseph Jones | September 18, 2024 |\n| **HRF-2024-0150** | Margaret Ito | May 20, 2024 |\n| **HRF-2024-0240** | Joanna Tanaka | November 1, 2024 |\n| **HRF-2024-0314** | Carlos Coleman | November 8, 2024 |",
           "answer_pass": false,
-          "answer_why": "missing [HRF-2024-0015, HRF-2024-0019, HRF-2024-0052, HRF-2024-0053, HRF-2024-0071, HRF-2024-0075, HRF-2024-0080, HRF-2024-0081, HRF-2024-0082, HRF-2024-0087, HRF-2024-0089] extra []",
+          "answer_why": "exact count 142 not given; sample not marked as partial",
           "retrieval_scored": true,
           "retrieval_pass": false,
-          "retrieval_recall": 0.26666666666666666,
+          "retrieval_recall": 0.035211267605633804,
           "retrieval_missing": [
             "HRF-2024-0015",
             "HRF-2024-0019",
+            "HRF-2024-0050",
             "HRF-2024-0052",
             "HRF-2024-0053",
             "HRF-2024-0071",
+            "HRF-2024-0072",
             "HRF-2024-0075",
             "HRF-2024-0080",
             "HRF-2024-0081",
             "HRF-2024-0082",
+            "HRF-2024-0085",
             "HRF-2024-0087",
-            "HRF-2024-0089"
+            "HRF-2024-0088",
+            "HRF-2024-0089",
+            "HRF-2024-0100",
+            "HRF-2024-0102",
+            "HRF-2024-0104",
+            "HRF-2024-0105",
+            "HRF-2024-0107",
+            "HRF-2024-0110",
+            "HRF-2024-0114",
+            "HRF-2024-0116",
+            "HRF-2024-0117",
+            "HRF-2024-0118",
+            "HRF-2024-0119",
+            "HRF-2024-0121",
+            "HRF-2024-0124",
+            "HRF-2024-0128",
+            "HRF-2024-0132",
+            "HRF-2024-0135",
+            "HRF-2024-0136",
+            "HRF-2024-0137",
+            "HRF-2024-0139",
+            "HRF-2024-0140",
+            "HRF-2024-0141",
+            "HRF-2024-0142",
+            "HRF-2024-0145",
+            "HRF-2024-0148",
+            "HRF-2024-0149",
+            "HRF-2024-0152",
+            "HRF-2024-0154",
+            "HRF-2024-0157",
+            "HRF-2024-0158",
+            "HRF-2024-0161",
+            "HRF-2024-0166",
+            "HRF-2024-0167",
+            "HRF-2024-0168",
+            "HRF-2024-0169",
+            "HRF-2024-0171",
+            "HRF-2024-0172",
+            "HRF-2024-0173",
+            "HRF-2024-0175",
+            "HRF-2024-0176",
+            "HRF-2024-0178",
+            "HRF-2024-0187",
+            "HRF-2024-0189",
+            "HRF-2024-0191",
+            "HRF-2024-0192",
+            "HRF-2024-0193",
+            "HRF-2024-0195",
+            "HRF-2024-0197",
+            "HRF-2024-0198",
+            "HRF-2024-0201",
+            "HRF-2024-0204",
+            "HRF-2024-0206",
+            "HRF-2024-0207",
+            "HRF-2024-0208",
+            "HRF-2024-0213",
+            "HRF-2024-0214",
+            "HRF-2024-0215",
+            "HRF-2024-0218",
+            "HRF-2024-0220",
+            "HRF-2024-0221",
+            "HRF-2024-0222",
+            "HRF-2024-0223",
+            "HRF-2024-0230",
+            "HRF-2024-0232",
+            "HRF-2024-0234",
+            "HRF-2024-0235",
+            "HRF-2024-0236",
+            "HRF-2024-0238",
+            "HRF-2024-0241",
+            "HRF-2024-0244",
+            "HRF-2024-0248",
+            "HRF-2024-0249",
+            "HRF-2024-0257",
+            "HRF-2024-0258",
+            "HRF-2024-0259",
+            "HRF-2024-0261",
+            "HRF-2024-0263",
+            "HRF-2024-0264",
+            "HRF-2024-0267",
+            "HRF-2024-0276",
+            "HRF-2024-0278",
+            "HRF-2024-0279",
+            "HRF-2024-0281",
+            "HRF-2024-0282",
+            "HRF-2024-0283",
+            "HRF-2024-0286",
+            "HRF-2024-0288",
+            "HRF-2024-0291",
+            "HRF-2024-0293",
+            "HRF-2024-0294",
+            "HRF-2024-0304",
+            "HRF-2024-0307",
+            "HRF-2024-0308",
+            "HRF-2024-0310",
+            "HRF-2024-0315",
+            "HRF-2024-0316",
+            "HRF-2024-0319",
+            "HRF-2024-0321",
+            "HRF-2024-0322",
+            "HRF-2024-0326",
+            "HRF-2024-0327",
+            "HRF-2024-0328",
+            "HRF-2024-0329",
+            "HRF-2024-0330",
+            "HRF-2024-0336",
+            "HRF-2024-0339",
+            "HRF-2024-0342",
+            "HRF-2024-0344",
+            "HRF-2024-0347",
+            "HRF-2024-0349",
+            "HRF-2024-0350",
+            "HRF-2024-0351",
+            "HRF-2024-0352",
+            "HRF-2024-0353",
+            "HRF-2024-0354",
+            "HRF-2024-0356",
+            "HRF-2024-0360",
+            "HRF-2024-0363",
+            "HRF-2024-0364",
+            "HRF-2024-0366",
+            "HRF-2024-0367",
+            "HRF-2024-0368",
+            "HRF-2024-0369"
           ],
           "tools": [],
-          "ms": 3334
+          "ms": 2937
         },
         {
           "id": "f09",
@@ -905,24 +1151,86 @@
           "turns": [
             "How many cases are settled?"
           ],
-          "answer": "Based on the provided case file excerpts, only **1 case** is settled:\n\n- **HRF-2024-0080** (Kevin Brown) — Case status: **settled**\n\nAll other cases in the excerpts (HRF-2024-0072, HRF-2024-0042, HRF-2024-0051, and HRF-2024-0050) are listed as **active**.",
+          "answer": "Based on the case file excerpts provided, only **1 case** is settled:\n\n- **HRF-2024-0296** (Lisa Perez) — \"Current case status is settled.\"\n\nAll other cases in the excerpts are listed as active.",
           "answer_pass": false,
-          "answer_why": "expected 9; answer gives 1",
+          "answer_why": "expected 71; answer gives 1",
           "retrieval_scored": true,
           "retrieval_pass": false,
-          "retrieval_recall": 0.1111111111111111,
+          "retrieval_recall": 0.014084507042253521,
           "retrieval_missing": [
             "HRF-2024-0028",
             "HRF-2024-0074",
             "HRF-2024-0077",
             "HRF-2024-0079",
+            "HRF-2024-0080",
             "HRF-2024-0082",
             "HRF-2024-0085",
             "HRF-2024-0088",
-            "HRF-2024-0089"
+            "HRF-2024-0089",
+            "HRF-2024-0103",
+            "HRF-2024-0105",
+            "HRF-2024-0106",
+            "HRF-2024-0113",
+            "HRF-2024-0116",
+            "HRF-2024-0120",
+            "HRF-2024-0124",
+            "HRF-2024-0126",
+            "HRF-2024-0130",
+            "HRF-2024-0135",
+            "HRF-2024-0136",
+            "HRF-2024-0140",
+            "HRF-2024-0142",
+            "HRF-2024-0145",
+            "HRF-2024-0149",
+            "HRF-2024-0150",
+            "HRF-2024-0151",
+            "HRF-2024-0152",
+            "HRF-2024-0155",
+            "HRF-2024-0161",
+            "HRF-2024-0162",
+            "HRF-2024-0168",
+            "HRF-2024-0171",
+            "HRF-2024-0172",
+            "HRF-2024-0173",
+            "HRF-2024-0192",
+            "HRF-2024-0198",
+            "HRF-2024-0207",
+            "HRF-2024-0208",
+            "HRF-2024-0218",
+            "HRF-2024-0220",
+            "HRF-2024-0222",
+            "HRF-2024-0225",
+            "HRF-2024-0229",
+            "HRF-2024-0233",
+            "HRF-2024-0241",
+            "HRF-2024-0242",
+            "HRF-2024-0245",
+            "HRF-2024-0252",
+            "HRF-2024-0260",
+            "HRF-2024-0272",
+            "HRF-2024-0274",
+            "HRF-2024-0275",
+            "HRF-2024-0285",
+            "HRF-2024-0290",
+            "HRF-2024-0295",
+            "HRF-2024-0297",
+            "HRF-2024-0302",
+            "HRF-2024-0304",
+            "HRF-2024-0307",
+            "HRF-2024-0308",
+            "HRF-2024-0315",
+            "HRF-2024-0318",
+            "HRF-2024-0319",
+            "HRF-2024-0327",
+            "HRF-2024-0330",
+            "HRF-2024-0347",
+            "HRF-2024-0353",
+            "HRF-2024-0361",
+            "HRF-2024-0366",
+            "HRF-2024-0367"
           ],
           "tools": [],
-          "ms": 3161
+          "ms": 2359
         },
         {
           "id": "f10",
@@ -930,17 +1238,51 @@
           "turns": [
             "How many slip and fall cases are there?"
           ],
-          "answer": "Based on the case file excerpts provided, there are **4 slip and fall cases**:\n\n1. **HRF-2024-0084** – Margaret Wilson (slip and fall, July 25, 2023)\n2. **HRF-2024-0085** – Joseph Anderson (slip and fall, September 2, 2024)\n3. **HRF-2024-0028** – David Robinson (slip and fall, June 14, 2023)\n4. **HRF-2024-0087** – Kevin Anderson (slip and fall, March 17, 2024)\n\nNote: Case **HRF-2024-0036** (Sarah Nguyen) is excluded, as it is classified as a **premises liability** incident, not a slip and fall.",
+          "answer": "Based on the case file excerpts provided, there are **4 slip and fall cases**:\n\n1. **HRF-2024-0266** – Lisa Torres (fell on an unlit stairwell)\n2. **HRF-2024-0165** – Betty Coleman (slipped on a wet supermarket floor)\n3. **HRF-2024-0084** – Margaret Wilson (slip and fall incident)\n4. **HRF-2024-0085** – Joseph Anderson (slip and fall incident)\n\nNote: **HRF-2024-0296** (Lisa Perez) is not classified as a slip and fall — her incident involved a pallet sliding off a loading dock and striking her.",
           "answer_pass": false,
-          "answer_why": "expected 5; answer gives 4",
+          "answer_why": "expected 37; answer gives 4",
           "retrieval_scored": true,
           "retrieval_pass": false,
-          "retrieval_recall": 0.8,
+          "retrieval_recall": 0.05405405405405406,
           "retrieval_missing": [
-            "HRF-2024-0070"
+            "HRF-2024-0028",
+            "HRF-2024-0070",
+            "HRF-2024-0087",
+            "HRF-2024-0105",
+            "HRF-2024-0109",
+            "HRF-2024-0122",
+            "HRF-2024-0132",
+            "HRF-2024-0147",
+            "HRF-2024-0151",
+            "HRF-2024-0155",
+            "HRF-2024-0165",
+            "HRF-2024-0170",
+            "HRF-2024-0180",
+            "HRF-2024-0181",
+            "HRF-2024-0187",
+            "HRF-2024-0193",
+            "HRF-2024-0198",
+            "HRF-2024-0209",
+            "HRF-2024-0212",
+            "HRF-2024-0217",
+            "HRF-2024-0230",
+            "HRF-2024-0244",
+            "HRF-2024-0258",
+            "HRF-2024-0261",
+            "HRF-2024-0266",
+            "HRF-2024-0281",
+            "HRF-2024-0285",
+            "HRF-2024-0288",
+            "HRF-2024-0295",
+            "HRF-2024-0299",
+            "HRF-2024-0305",
+            "HRF-2024-0316",
+            "HRF-2024-0360",
+            "HRF-2024-0363",
+            "HRF-2024-0369"
           ],
           "tools": [],
-          "ms": 3777
+          "ms": 3220
         },
         {
           "id": "t01",
@@ -948,18 +1290,38 @@
           "turns": [
             "What's the total funding across active car accident cases?"
           ],
-          "answer": "## Total Funding Across Active Car Accident Cases\n\nHere are the active car accident cases found in the provided excerpts:\n\n| Case ID | Client | Status | Incident Type | Funding Amount |\n|---|---|---|---|---|\n| HRF-2024-0050 | Susan Brown | Active | Car Accident | $15,000 |\n| HRF-2024-0042 | Maria Martinez | Active | Car Accident | $25,000 |\n| HRF-2024-0051 | Karen Perez | Active | Car Accident | $10,000 |\n\n**Working:**\n$15,000 + $25,000 + $10,000 = **$50,000**\n\n> **Note:** HRF-2024-0069 (Robert Jackson) was excluded as it is a **premises liability** incident, not a car accident. HRF-2024-0072 (Daniel Martin) was excluded as it is a **pedestrian** incident, not a car accident.",
+          "answer": "To answer this, I need to identify cases that are:\n1. **Car accident** incidents\n2. **Active** status\n3. Have a **funding amount** on record\n\nLet me work through each case:\n\n| Case ID | Client | Status | Funding | Qualifies? |\n|---|---|---|---|---|\n| HRF-2024-0050 | Susan Brown | Active | $15,000 (approved) | ✅ Yes |\n| HRF-2024-0319 | Victor Ibrahim | Settled | $20,000 (disbursed) | ❌ Not active |\n| HRF-2024-0351 | Daniel Ward | In Litigation | $7,500 (approved) | ❌ Not active |\n| HRF-2024-0100 | Karen Garcia | Active | $12,500 (disbursed) | ✅ Yes |\n| HRF-2024-0150 | Margaret Ito | Settled | None listed | ❌ Not active |\n\n**Calculation:**\n- HRF-2024-0050: $15,000\n- HRF-2024-0100: $12,500\n- **Total: $27,500**\n\n**The total funding across active car accident cases is $27,500**, comprising Susan Brown's approved $15,000 (HRF-2024-0050) and Karen Garcia's disbursed $12,500 (HRF-2024-0100).",
           "answer_pass": false,
-          "answer_why": "expected 130000; answer gives 50000",
+          "answer_why": "expected 516500; answer gives 27500",
           "retrieval_scored": true,
           "retrieval_pass": false,
-          "retrieval_recall": 0.6,
+          "retrieval_recall": 0.043478260869565216,
           "retrieval_missing": [
+            "HRF-2024-0042",
+            "HRF-2024-0051",
             "HRF-2024-0052",
-            "HRF-2024-0053"
+            "HRF-2024-0053",
+            "HRF-2024-0139",
+            "HRF-2024-0164",
+            "HRF-2024-0177",
+            "HRF-2024-0178",
+            "HRF-2024-0228",
+            "HRF-2024-0239",
+            "HRF-2024-0243",
+            "HRF-2024-0248",
+            "HRF-2024-0286",
+            "HRF-2024-0293",
+            "HRF-2024-0300",
+            "HRF-2024-0314",
+            "HRF-2024-0317",
+            "HRF-2024-0325",
+            "HRF-2024-0334",
+            "HRF-2024-0341",
+            "HRF-2024-0350",
+            "HRF-2024-0359"
           ],
           "tools": [],
-          "ms": 4589
+          "ms": 5748
         },
         {
           "id": "t02",
@@ -967,20 +1329,37 @@
           "turns": [
             "What's the total funding for Henderson & Associates cases?"
           ],
-          "answer": "Based on the case file excerpts, Henderson & Associates represents the following clients with funding information:\n\n| Case ID | Client | Funding Amount | Funding Status |\n|---|---|---|---|\n| HRF-2024-0042 | Maria Martinez | $25,000 | Approved |\n| HRF-2024-0078 | Susan Allen | Not provided | N/A |\n\n**Working:**\n- HRF-2024-0042 (Maria Martinez): $25,000\n- HRF-2024-0078 (Susan Allen): No funding application amount is documented in the case file excerpt.\n\n**Total confirmed funding: $25,000**\n\nHowever, the full total cannot be calculated because **HRF-2024-0078 (Susan Allen)** does not include a funding application amount in the available excerpt. The actual total may be higher if a funding application exists for the Susan Allen case.",
+          "answer": "To answer this, I need to identify all cases handled by Henderson & Associates and sum their funding amounts.\n\n**Henderson & Associates cases with funding information:**\n\n| Case ID | Client | Funding Amount | Funding Status |\n|---|---|---|---|\n| HRF-2024-0042 | Maria Martinez | $25,000 | Approved |\n| HRF-2024-0104 | Angela Donovan | $8,000 | Approved |\n\n**Note:** HRF-2024-0357 (Steven Young) is also a Henderson & Associates case, but **no funding amount is mentioned** in that case file excerpt.\n\n**Total (from available data):**\n$25,000 + $8,000 = **$33,000**\n\nThis figure reflects only the cases where funding amounts are documented in the provided excerpts. The actual total may be higher if a funding application exists for HRF-2024-0357 (Steven Young) that is not captured in the available file.",
           "answer_pass": false,
-          "answer_why": "expected 107500; answer gives 25000",
+          "answer_why": "expected 688000; answer gives 33000",
           "retrieval_scored": true,
           "retrieval_pass": false,
-          "retrieval_recall": 0.2,
+          "retrieval_recall": 0.08695652173913043,
           "retrieval_missing": [
             "HRF-2024-0028",
             "HRF-2024-0036",
             "HRF-2024-0073",
-            "HRF-2024-0078"
+            "HRF-2024-0078",
+            "HRF-2024-0141",
+            "HRF-2024-0167",
+            "HRF-2024-0168",
+            "HRF-2024-0175",
+            "HRF-2024-0179",
+            "HRF-2024-0180",
+            "HRF-2024-0189",
+            "HRF-2024-0200",
+            "HRF-2024-0232",
+            "HRF-2024-0233",
+            "HRF-2024-0317",
+            "HRF-2024-0330",
+            "HRF-2024-0331",
+            "HRF-2024-0332",
+            "HRF-2024-0335",
+            "HRF-2024-0357",
+            "HRF-2024-0359"
           ],
           "tools": [],
-          "ms": 5175
+          "ms": 5126
         },
         {
           "id": "t03",
@@ -988,9 +1367,9 @@
           "turns": [
             "How much funding has been disbursed in total?"
           ],
-          "answer": "I'm sorry, but **no case file excerpts were provided** for me to reference. Without access to the relevant case file data, I'm unable to calculate or report on total funding disbursed.\n\nPlease provide the relevant case file excerpts, and I'll be happy to calculate the total and show my working clearly.",
+          "answer": "I'm sorry, but **no case file excerpts were provided** for me to reference. Without access to any case file data, I'm unable to calculate or report on total disbursed funding.\n\nPlease provide the relevant case file excerpts, and I'll be happy to calculate the total and show my working, citing each case ID.",
           "answer_pass": false,
-          "answer_why": "expected 242500; answer gives null",
+          "answer_why": "expected 3570500; answer gives null",
           "retrieval_scored": true,
           "retrieval_pass": false,
           "retrieval_recall": 0,
@@ -1004,10 +1383,120 @@
             "HRF-2024-0077",
             "HRF-2024-0078",
             "HRF-2024-0083",
-            "HRF-2024-0085"
+            "HRF-2024-0085",
+            "HRF-2024-0100",
+            "HRF-2024-0101",
+            "HRF-2024-0103",
+            "HRF-2024-0105",
+            "HRF-2024-0106",
+            "HRF-2024-0111",
+            "HRF-2024-0112",
+            "HRF-2024-0113",
+            "HRF-2024-0115",
+            "HRF-2024-0120",
+            "HRF-2024-0125",
+            "HRF-2024-0126",
+            "HRF-2024-0130",
+            "HRF-2024-0131",
+            "HRF-2024-0134",
+            "HRF-2024-0135",
+            "HRF-2024-0136",
+            "HRF-2024-0137",
+            "HRF-2024-0139",
+            "HRF-2024-0140",
+            "HRF-2024-0141",
+            "HRF-2024-0145",
+            "HRF-2024-0147",
+            "HRF-2024-0148",
+            "HRF-2024-0150",
+            "HRF-2024-0151",
+            "HRF-2024-0152",
+            "HRF-2024-0155",
+            "HRF-2024-0159",
+            "HRF-2024-0161",
+            "HRF-2024-0162",
+            "HRF-2024-0164",
+            "HRF-2024-0168",
+            "HRF-2024-0170",
+            "HRF-2024-0171",
+            "HRF-2024-0172",
+            "HRF-2024-0173",
+            "HRF-2024-0175",
+            "HRF-2024-0177",
+            "HRF-2024-0179",
+            "HRF-2024-0181",
+            "HRF-2024-0184",
+            "HRF-2024-0192",
+            "HRF-2024-0197",
+            "HRF-2024-0198",
+            "HRF-2024-0203",
+            "HRF-2024-0204",
+            "HRF-2024-0207",
+            "HRF-2024-0208",
+            "HRF-2024-0213",
+            "HRF-2024-0214",
+            "HRF-2024-0218",
+            "HRF-2024-0219",
+            "HRF-2024-0220",
+            "HRF-2024-0221",
+            "HRF-2024-0222",
+            "HRF-2024-0229",
+            "HRF-2024-0230",
+            "HRF-2024-0233",
+            "HRF-2024-0234",
+            "HRF-2024-0236",
+            "HRF-2024-0238",
+            "HRF-2024-0242",
+            "HRF-2024-0245",
+            "HRF-2024-0252",
+            "HRF-2024-0255",
+            "HRF-2024-0258",
+            "HRF-2024-0260",
+            "HRF-2024-0261",
+            "HRF-2024-0267",
+            "HRF-2024-0272",
+            "HRF-2024-0274",
+            "HRF-2024-0275",
+            "HRF-2024-0279",
+            "HRF-2024-0280",
+            "HRF-2024-0281",
+            "HRF-2024-0283",
+            "HRF-2024-0285",
+            "HRF-2024-0286",
+            "HRF-2024-0291",
+            "HRF-2024-0292",
+            "HRF-2024-0295",
+            "HRF-2024-0296",
+            "HRF-2024-0297",
+            "HRF-2024-0301",
+            "HRF-2024-0302",
+            "HRF-2024-0304",
+            "HRF-2024-0306",
+            "HRF-2024-0308",
+            "HRF-2024-0318",
+            "HRF-2024-0319",
+            "HRF-2024-0320",
+            "HRF-2024-0322",
+            "HRF-2024-0323",
+            "HRF-2024-0326",
+            "HRF-2024-0327",
+            "HRF-2024-0330",
+            "HRF-2024-0331",
+            "HRF-2024-0335",
+            "HRF-2024-0341",
+            "HRF-2024-0347",
+            "HRF-2024-0348",
+            "HRF-2024-0349",
+            "HRF-2024-0350",
+            "HRF-2024-0352",
+            "HRF-2024-0353",
+            "HRF-2024-0358",
+            "HRF-2024-0361",
+            "HRF-2024-0362",
+            "HRF-2024-0369"
           ],
           "tools": [],
-          "ms": 3000
+          "ms": 2672
         },
         {
           "id": "t04",
@@ -1015,12 +1504,12 @@
           "turns": [
             "What's the average funding amount across all cases?"
           ],
-          "answer": "Based on the case file excerpts provided, I only have access to **one case** (HRF-2024-0050 – Susan Brown), which has a funding amount of **$15,000**.\n\nWith only a single data point, a meaningful average cannot be calculated. To compute an average funding amount across all cases, I would need excerpts from additional case files. The provided information is insufficient to answer this question fully.",
+          "answer": "Based on the two case file excerpts provided, here is the calculation:\n\n| Case ID | Client | Funding Amount |\n|---|---|---|\n| HRF-2024-0050 | Susan Brown | $15,000 |\n| HRF-2024-0366 | Brian Foster | $45,000 |\n\n**Working:**\n($15,000 + $45,000) ÷ 2 = **$30,000**\n\nThe average funding amount across the two cases on file is **$30,000**.\n\n> ⚠️ Note: This average is based solely on the two case excerpts provided. If there are additional cases in the broader case file not included here, the actual average may differ.",
           "answer_pass": false,
-          "answer_why": "expected 27000; answer gives null",
+          "answer_why": "expected 29275; answer gives 30000",
           "retrieval_scored": true,
           "retrieval_pass": false,
-          "retrieval_recall": 0.03333333333333333,
+          "retrieval_recall": 0.006666666666666667,
           "retrieval_missing": [
             "HRF-2024-0042",
             "HRF-2024-0015",
@@ -1050,10 +1539,279 @@
             "HRF-2024-0086",
             "HRF-2024-0087",
             "HRF-2024-0088",
-            "HRF-2024-0089"
+            "HRF-2024-0089",
+            "HRF-2024-0100",
+            "HRF-2024-0101",
+            "HRF-2024-0102",
+            "HRF-2024-0103",
+            "HRF-2024-0104",
+            "HRF-2024-0105",
+            "HRF-2024-0106",
+            "HRF-2024-0107",
+            "HRF-2024-0108",
+            "HRF-2024-0109",
+            "HRF-2024-0110",
+            "HRF-2024-0111",
+            "HRF-2024-0112",
+            "HRF-2024-0113",
+            "HRF-2024-0114",
+            "HRF-2024-0115",
+            "HRF-2024-0116",
+            "HRF-2024-0117",
+            "HRF-2024-0118",
+            "HRF-2024-0119",
+            "HRF-2024-0120",
+            "HRF-2024-0121",
+            "HRF-2024-0122",
+            "HRF-2024-0123",
+            "HRF-2024-0124",
+            "HRF-2024-0125",
+            "HRF-2024-0126",
+            "HRF-2024-0127",
+            "HRF-2024-0128",
+            "HRF-2024-0129",
+            "HRF-2024-0130",
+            "HRF-2024-0131",
+            "HRF-2024-0132",
+            "HRF-2024-0133",
+            "HRF-2024-0134",
+            "HRF-2024-0135",
+            "HRF-2024-0136",
+            "HRF-2024-0137",
+            "HRF-2024-0138",
+            "HRF-2024-0139",
+            "HRF-2024-0140",
+            "HRF-2024-0141",
+            "HRF-2024-0142",
+            "HRF-2024-0143",
+            "HRF-2024-0144",
+            "HRF-2024-0145",
+            "HRF-2024-0146",
+            "HRF-2024-0147",
+            "HRF-2024-0148",
+            "HRF-2024-0149",
+            "HRF-2024-0150",
+            "HRF-2024-0151",
+            "HRF-2024-0152",
+            "HRF-2024-0153",
+            "HRF-2024-0154",
+            "HRF-2024-0155",
+            "HRF-2024-0156",
+            "HRF-2024-0157",
+            "HRF-2024-0158",
+            "HRF-2024-0159",
+            "HRF-2024-0160",
+            "HRF-2024-0161",
+            "HRF-2024-0162",
+            "HRF-2024-0163",
+            "HRF-2024-0164",
+            "HRF-2024-0165",
+            "HRF-2024-0166",
+            "HRF-2024-0167",
+            "HRF-2024-0168",
+            "HRF-2024-0169",
+            "HRF-2024-0170",
+            "HRF-2024-0171",
+            "HRF-2024-0172",
+            "HRF-2024-0173",
+            "HRF-2024-0174",
+            "HRF-2024-0175",
+            "HRF-2024-0176",
+            "HRF-2024-0177",
+            "HRF-2024-0178",
+            "HRF-2024-0179",
+            "HRF-2024-0180",
+            "HRF-2024-0181",
+            "HRF-2024-0182",
+            "HRF-2024-0183",
+            "HRF-2024-0184",
+            "HRF-2024-0185",
+            "HRF-2024-0186",
+            "HRF-2024-0187",
+            "HRF-2024-0188",
+            "HRF-2024-0189",
+            "HRF-2024-0190",
+            "HRF-2024-0191",
+            "HRF-2024-0192",
+            "HRF-2024-0193",
+            "HRF-2024-0194",
+            "HRF-2024-0195",
+            "HRF-2024-0196",
+            "HRF-2024-0197",
+            "HRF-2024-0198",
+            "HRF-2024-0199",
+            "HRF-2024-0200",
+            "HRF-2024-0201",
+            "HRF-2024-0202",
+            "HRF-2024-0203",
+            "HRF-2024-0204",
+            "HRF-2024-0205",
+            "HRF-2024-0206",
+            "HRF-2024-0207",
+            "HRF-2024-0208",
+            "HRF-2024-0209",
+            "HRF-2024-0210",
+            "HRF-2024-0211",
+            "HRF-2024-0212",
+            "HRF-2024-0213",
+            "HRF-2024-0214",
+            "HRF-2024-0215",
+            "HRF-2024-0216",
+            "HRF-2024-0217",
+            "HRF-2024-0218",
+            "HRF-2024-0219",
+            "HRF-2024-0220",
+            "HRF-2024-0221",
+            "HRF-2024-0222",
+            "HRF-2024-0223",
+            "HRF-2024-0224",
+            "HRF-2024-0225",
+            "HRF-2024-0226",
+            "HRF-2024-0227",
+            "HRF-2024-0228",
+            "HRF-2024-0229",
+            "HRF-2024-0230",
+            "HRF-2024-0231",
+            "HRF-2024-0232",
+            "HRF-2024-0233",
+            "HRF-2024-0234",
+            "HRF-2024-0235",
+            "HRF-2024-0236",
+            "HRF-2024-0237",
+            "HRF-2024-0238",
+            "HRF-2024-0239",
+            "HRF-2024-0240",
+            "HRF-2024-0241",
+            "HRF-2024-0242",
+            "HRF-2024-0243",
+            "HRF-2024-0244",
+            "HRF-2024-0245",
+            "HRF-2024-0246",
+            "HRF-2024-0247",
+            "HRF-2024-0248",
+            "HRF-2024-0249",
+            "HRF-2024-0250",
+            "HRF-2024-0251",
+            "HRF-2024-0252",
+            "HRF-2024-0253",
+            "HRF-2024-0254",
+            "HRF-2024-0255",
+            "HRF-2024-0256",
+            "HRF-2024-0257",
+            "HRF-2024-0258",
+            "HRF-2024-0259",
+            "HRF-2024-0260",
+            "HRF-2024-0261",
+            "HRF-2024-0262",
+            "HRF-2024-0263",
+            "HRF-2024-0264",
+            "HRF-2024-0265",
+            "HRF-2024-0266",
+            "HRF-2024-0267",
+            "HRF-2024-0268",
+            "HRF-2024-0269",
+            "HRF-2024-0270",
+            "HRF-2024-0271",
+            "HRF-2024-0272",
+            "HRF-2024-0273",
+            "HRF-2024-0274",
+            "HRF-2024-0275",
+            "HRF-2024-0276",
+            "HRF-2024-0277",
+            "HRF-2024-0278",
+            "HRF-2024-0279",
+            "HRF-2024-0280",
+            "HRF-2024-0281",
+            "HRF-2024-0282",
+            "HRF-2024-0283",
+            "HRF-2024-0284",
+            "HRF-2024-0285",
+            "HRF-2024-0286",
+            "HRF-2024-0287",
+            "HRF-2024-0288",
+            "HRF-2024-0289",
+            "HRF-2024-0290",
+            "HRF-2024-0291",
+            "HRF-2024-0292",
+            "HRF-2024-0293",
+            "HRF-2024-0294",
+            "HRF-2024-0295",
+            "HRF-2024-0296",
+            "HRF-2024-0297",
+            "HRF-2024-0298",
+            "HRF-2024-0299",
+            "HRF-2024-0300",
+            "HRF-2024-0301",
+            "HRF-2024-0302",
+            "HRF-2024-0303",
+            "HRF-2024-0304",
+            "HRF-2024-0305",
+            "HRF-2024-0306",
+            "HRF-2024-0307",
+            "HRF-2024-0308",
+            "HRF-2024-0309",
+            "HRF-2024-0310",
+            "HRF-2024-0311",
+            "HRF-2024-0312",
+            "HRF-2024-0313",
+            "HRF-2024-0314",
+            "HRF-2024-0315",
+            "HRF-2024-0316",
+            "HRF-2024-0317",
+            "HRF-2024-0318",
+            "HRF-2024-0319",
+            "HRF-2024-0320",
+            "HRF-2024-0321",
+            "HRF-2024-0322",
+            "HRF-2024-0323",
+            "HRF-2024-0324",
+            "HRF-2024-0325",
+            "HRF-2024-0326",
+            "HRF-2024-0327",
+            "HRF-2024-0328",
+            "HRF-2024-0329",
+            "HRF-2024-0330",
+            "HRF-2024-0331",
+            "HRF-2024-0332",
+            "HRF-2024-0333",
+            "HRF-2024-0334",
+            "HRF-2024-0335",
+            "HRF-2024-0336",
+            "HRF-2024-0337",
+            "HRF-2024-0338",
+            "HRF-2024-0339",
+            "HRF-2024-0340",
+            "HRF-2024-0341",
+            "HRF-2024-0342",
+            "HRF-2024-0343",
+            "HRF-2024-0344",
+            "HRF-2024-0345",
+            "HRF-2024-0346",
+            "HRF-2024-0347",
+            "HRF-2024-0348",
+            "HRF-2024-0349",
+            "HRF-2024-0350",
+            "HRF-2024-0351",
+            "HRF-2024-0352",
+            "HRF-2024-0353",
+            "HRF-2024-0354",
+            "HRF-2024-0355",
+            "HRF-2024-0356",
+            "HRF-2024-0357",
+            "HRF-2024-0358",
+            "HRF-2024-0359",
+            "HRF-2024-0360",
+            "HRF-2024-0361",
+            "HRF-2024-0362",
+            "HRF-2024-0363",
+            "HRF-2024-0364",
+            "HRF-2024-0365",
+            "HRF-2024-0367",
+            "HRF-2024-0368",
+            "HRF-2024-0369"
           ],
           "tools": [],
-          "ms": 3071
+          "ms": 3641
         },
         {
           "id": "t05",
@@ -1061,12 +1819,12 @@
           "turns": [
             "Which case has the largest funding amount?"
           ],
-          "answer": "Based on the provided case file excerpts, **HRF-2024-0076 (Barbara King)** has the largest funding amount with a submitted application of **$75,000**, compared to **HRF-2024-0050 (Susan Brown)** at $15,000.\n\n**Working:**\n- HRF-2024-0050 (Susan Brown): $15,000\n- HRF-2024-0076 (Barbara King): $75,000\n\n$75,000 > $15,000, making Barbara King's case the largest funding amount in the provided excerpts.",
+          "answer": "Based on the case file excerpts provided, the largest funding application is:\n\n**HRF-2024-0076 (Barbara King)** — with a funding application of **$75,000**.\n\n**Working:**\n- HRF-2024-0050 (Susan Brown): $15,000\n- HRF-2024-0076 (Barbara King): $75,000\n- HRF-2024-0226 (Lisa Baker): $18,000\n\n$75,000 > $18,000 > $15,000, making Barbara King's case the largest.",
           "answer_pass": false,
-          "answer_why": "missing [HRF-2024-0053, HRF-2024-0072, HRF-2024-0074] extra []",
+          "answer_why": "expected 100000 in the answer; missing [HRF-2024-0131, HRF-2024-0159, HRF-2024-0166, HRF-2024-0202, HRF-2024-0214, HRF-2024-0301, HRF-2024-0306, HRF-2024-0329, HRF-2024-0340] extra [HRF-2024-0076]",
           "retrieval_scored": true,
           "retrieval_pass": false,
-          "retrieval_recall": 0.06666666666666667,
+          "retrieval_recall": 0.01,
           "retrieval_missing": [
             "HRF-2024-0042",
             "HRF-2024-0015",
@@ -1095,10 +1853,279 @@
             "HRF-2024-0086",
             "HRF-2024-0087",
             "HRF-2024-0088",
-            "HRF-2024-0089"
+            "HRF-2024-0089",
+            "HRF-2024-0100",
+            "HRF-2024-0101",
+            "HRF-2024-0102",
+            "HRF-2024-0103",
+            "HRF-2024-0104",
+            "HRF-2024-0105",
+            "HRF-2024-0106",
+            "HRF-2024-0107",
+            "HRF-2024-0108",
+            "HRF-2024-0109",
+            "HRF-2024-0110",
+            "HRF-2024-0111",
+            "HRF-2024-0112",
+            "HRF-2024-0113",
+            "HRF-2024-0114",
+            "HRF-2024-0115",
+            "HRF-2024-0116",
+            "HRF-2024-0117",
+            "HRF-2024-0118",
+            "HRF-2024-0119",
+            "HRF-2024-0120",
+            "HRF-2024-0121",
+            "HRF-2024-0122",
+            "HRF-2024-0123",
+            "HRF-2024-0124",
+            "HRF-2024-0125",
+            "HRF-2024-0126",
+            "HRF-2024-0127",
+            "HRF-2024-0128",
+            "HRF-2024-0129",
+            "HRF-2024-0130",
+            "HRF-2024-0131",
+            "HRF-2024-0132",
+            "HRF-2024-0133",
+            "HRF-2024-0134",
+            "HRF-2024-0135",
+            "HRF-2024-0136",
+            "HRF-2024-0137",
+            "HRF-2024-0138",
+            "HRF-2024-0139",
+            "HRF-2024-0140",
+            "HRF-2024-0141",
+            "HRF-2024-0142",
+            "HRF-2024-0143",
+            "HRF-2024-0144",
+            "HRF-2024-0145",
+            "HRF-2024-0146",
+            "HRF-2024-0147",
+            "HRF-2024-0148",
+            "HRF-2024-0149",
+            "HRF-2024-0150",
+            "HRF-2024-0151",
+            "HRF-2024-0152",
+            "HRF-2024-0153",
+            "HRF-2024-0154",
+            "HRF-2024-0155",
+            "HRF-2024-0156",
+            "HRF-2024-0157",
+            "HRF-2024-0158",
+            "HRF-2024-0159",
+            "HRF-2024-0160",
+            "HRF-2024-0161",
+            "HRF-2024-0162",
+            "HRF-2024-0163",
+            "HRF-2024-0164",
+            "HRF-2024-0165",
+            "HRF-2024-0166",
+            "HRF-2024-0167",
+            "HRF-2024-0168",
+            "HRF-2024-0169",
+            "HRF-2024-0170",
+            "HRF-2024-0171",
+            "HRF-2024-0172",
+            "HRF-2024-0173",
+            "HRF-2024-0174",
+            "HRF-2024-0175",
+            "HRF-2024-0176",
+            "HRF-2024-0177",
+            "HRF-2024-0178",
+            "HRF-2024-0179",
+            "HRF-2024-0180",
+            "HRF-2024-0181",
+            "HRF-2024-0182",
+            "HRF-2024-0183",
+            "HRF-2024-0184",
+            "HRF-2024-0185",
+            "HRF-2024-0186",
+            "HRF-2024-0187",
+            "HRF-2024-0188",
+            "HRF-2024-0189",
+            "HRF-2024-0190",
+            "HRF-2024-0191",
+            "HRF-2024-0192",
+            "HRF-2024-0193",
+            "HRF-2024-0194",
+            "HRF-2024-0195",
+            "HRF-2024-0196",
+            "HRF-2024-0197",
+            "HRF-2024-0198",
+            "HRF-2024-0199",
+            "HRF-2024-0200",
+            "HRF-2024-0201",
+            "HRF-2024-0202",
+            "HRF-2024-0203",
+            "HRF-2024-0204",
+            "HRF-2024-0205",
+            "HRF-2024-0206",
+            "HRF-2024-0207",
+            "HRF-2024-0208",
+            "HRF-2024-0209",
+            "HRF-2024-0210",
+            "HRF-2024-0211",
+            "HRF-2024-0212",
+            "HRF-2024-0213",
+            "HRF-2024-0214",
+            "HRF-2024-0215",
+            "HRF-2024-0216",
+            "HRF-2024-0217",
+            "HRF-2024-0218",
+            "HRF-2024-0219",
+            "HRF-2024-0220",
+            "HRF-2024-0221",
+            "HRF-2024-0222",
+            "HRF-2024-0223",
+            "HRF-2024-0224",
+            "HRF-2024-0225",
+            "HRF-2024-0227",
+            "HRF-2024-0228",
+            "HRF-2024-0229",
+            "HRF-2024-0230",
+            "HRF-2024-0231",
+            "HRF-2024-0232",
+            "HRF-2024-0233",
+            "HRF-2024-0234",
+            "HRF-2024-0235",
+            "HRF-2024-0236",
+            "HRF-2024-0237",
+            "HRF-2024-0238",
+            "HRF-2024-0239",
+            "HRF-2024-0240",
+            "HRF-2024-0241",
+            "HRF-2024-0242",
+            "HRF-2024-0243",
+            "HRF-2024-0244",
+            "HRF-2024-0245",
+            "HRF-2024-0246",
+            "HRF-2024-0247",
+            "HRF-2024-0248",
+            "HRF-2024-0249",
+            "HRF-2024-0250",
+            "HRF-2024-0251",
+            "HRF-2024-0252",
+            "HRF-2024-0253",
+            "HRF-2024-0254",
+            "HRF-2024-0255",
+            "HRF-2024-0256",
+            "HRF-2024-0257",
+            "HRF-2024-0258",
+            "HRF-2024-0259",
+            "HRF-2024-0260",
+            "HRF-2024-0261",
+            "HRF-2024-0262",
+            "HRF-2024-0263",
+            "HRF-2024-0264",
+            "HRF-2024-0265",
+            "HRF-2024-0266",
+            "HRF-2024-0267",
+            "HRF-2024-0268",
+            "HRF-2024-0269",
+            "HRF-2024-0270",
+            "HRF-2024-0271",
+            "HRF-2024-0272",
+            "HRF-2024-0273",
+            "HRF-2024-0274",
+            "HRF-2024-0275",
+            "HRF-2024-0276",
+            "HRF-2024-0277",
+            "HRF-2024-0278",
+            "HRF-2024-0279",
+            "HRF-2024-0280",
+            "HRF-2024-0281",
+            "HRF-2024-0282",
+            "HRF-2024-0283",
+            "HRF-2024-0284",
+            "HRF-2024-0285",
+            "HRF-2024-0286",
+            "HRF-2024-0287",
+            "HRF-2024-0288",
+            "HRF-2024-0289",
+            "HRF-2024-0290",
+            "HRF-2024-0291",
+            "HRF-2024-0292",
+            "HRF-2024-0293",
+            "HRF-2024-0294",
+            "HRF-2024-0295",
+            "HRF-2024-0296",
+            "HRF-2024-0297",
+            "HRF-2024-0298",
+            "HRF-2024-0299",
+            "HRF-2024-0300",
+            "HRF-2024-0301",
+            "HRF-2024-0302",
+            "HRF-2024-0303",
+            "HRF-2024-0304",
+            "HRF-2024-0305",
+            "HRF-2024-0306",
+            "HRF-2024-0307",
+            "HRF-2024-0308",
+            "HRF-2024-0309",
+            "HRF-2024-0310",
+            "HRF-2024-0311",
+            "HRF-2024-0312",
+            "HRF-2024-0313",
+            "HRF-2024-0314",
+            "HRF-2024-0315",
+            "HRF-2024-0316",
+            "HRF-2024-0317",
+            "HRF-2024-0318",
+            "HRF-2024-0319",
+            "HRF-2024-0320",
+            "HRF-2024-0321",
+            "HRF-2024-0322",
+            "HRF-2024-0323",
+            "HRF-2024-0324",
+            "HRF-2024-0325",
+            "HRF-2024-0326",
+            "HRF-2024-0327",
+            "HRF-2024-0328",
+            "HRF-2024-0329",
+            "HRF-2024-0330",
+            "HRF-2024-0331",
+            "HRF-2024-0332",
+            "HRF-2024-0333",
+            "HRF-2024-0334",
+            "HRF-2024-0335",
+            "HRF-2024-0336",
+            "HRF-2024-0337",
+            "HRF-2024-0338",
+            "HRF-2024-0339",
+            "HRF-2024-0340",
+            "HRF-2024-0341",
+            "HRF-2024-0342",
+            "HRF-2024-0343",
+            "HRF-2024-0344",
+            "HRF-2024-0345",
+            "HRF-2024-0346",
+            "HRF-2024-0347",
+            "HRF-2024-0348",
+            "HRF-2024-0349",
+            "HRF-2024-0350",
+            "HRF-2024-0351",
+            "HRF-2024-0352",
+            "HRF-2024-0353",
+            "HRF-2024-0354",
+            "HRF-2024-0355",
+            "HRF-2024-0356",
+            "HRF-2024-0357",
+            "HRF-2024-0358",
+            "HRF-2024-0359",
+            "HRF-2024-0360",
+            "HRF-2024-0361",
+            "HRF-2024-0362",
+            "HRF-2024-0363",
+            "HRF-2024-0364",
+            "HRF-2024-0365",
+            "HRF-2024-0366",
+            "HRF-2024-0367",
+            "HRF-2024-0368",
+            "HRF-2024-0369"
           ],
           "tools": [],
-          "ms": 3405
+          "ms": 2759
         },
         {
           "id": "t06",
@@ -1106,12 +2133,12 @@
           "turns": [
             "What's the total funding for cases in litigation?"
           ],
-          "answer": "To answer this, I need to identify all cases with a status of **\"in litigation\"** and sum their funding application amounts.\n\n**Cases in litigation:**\n\n| Case ID | Client | Funding Amount | Funding Status |\n|---|---|---|---|\n| HRF-2024-0076 | Barbara King | $75,000 | Pending |\n| HRF-2024-0069 | Robert Jackson | $25,000 | Approved |\n\n**Calculation:**\n$75,000 + $25,000 = **$100,000**\n\nThe total funding applied for across cases currently in litigation is **$100,000** (HRF-2024-0076 and HRF-2024-0069).\n\n> **Note:** This figure represents the submitted funding application amounts. It is worth noting that Barbara King's funding (HRF-2024-0076) is still **pending**, while Robert Jackson's (HRF-2024-0069) has been **approved**.",
+          "answer": "Based on the case file excerpts provided, here are the cases currently **in litigation**:\n\n| Case ID | Client | Funding Amount | Funding Status |\n|---|---|---|---|\n| HRF-2024-0076 | Barbara King | $75,000 | Pending |\n| HRF-2024-0069 | Robert Jackson | $25,000 | Approved |\n\n**Total funding applied for across litigation cases: $100,000**\n\n- HRF-2024-0076: $75,000\n- HRF-2024-0069: $25,000\n- **Total: $75,000 + $25,000 = $100,000**\n\n> **Note:** It is worth flagging that Barbara King's funding (HRF-2024-0076) is still **pending**, while Robert Jackson's (HRF-2024-0069) has been **approved**. If you are looking only at *approved* litigation funding, that figure would be **$25,000**.",
           "answer_pass": false,
-          "answer_why": "expected 287500; answer gives 100000",
+          "answer_why": "expected 3035500; answer gives 100000",
           "retrieval_scored": true,
           "retrieval_pass": false,
-          "retrieval_recall": 0.18181818181818182,
+          "retrieval_recall": 0.020618556701030927,
           "retrieval_missing": [
             "HRF-2024-0019",
             "HRF-2024-0036",
@@ -1121,10 +2148,96 @@
             "HRF-2024-0081",
             "HRF-2024-0083",
             "HRF-2024-0086",
-            "HRF-2024-0087"
+            "HRF-2024-0087",
+            "HRF-2024-0101",
+            "HRF-2024-0102",
+            "HRF-2024-0104",
+            "HRF-2024-0107",
+            "HRF-2024-0112",
+            "HRF-2024-0117",
+            "HRF-2024-0118",
+            "HRF-2024-0122",
+            "HRF-2024-0125",
+            "HRF-2024-0127",
+            "HRF-2024-0129",
+            "HRF-2024-0133",
+            "HRF-2024-0137",
+            "HRF-2024-0143",
+            "HRF-2024-0146",
+            "HRF-2024-0148",
+            "HRF-2024-0153",
+            "HRF-2024-0169",
+            "HRF-2024-0175",
+            "HRF-2024-0181",
+            "HRF-2024-0182",
+            "HRF-2024-0185",
+            "HRF-2024-0186",
+            "HRF-2024-0188",
+            "HRF-2024-0194",
+            "HRF-2024-0199",
+            "HRF-2024-0205",
+            "HRF-2024-0206",
+            "HRF-2024-0210",
+            "HRF-2024-0211",
+            "HRF-2024-0212",
+            "HRF-2024-0214",
+            "HRF-2024-0215",
+            "HRF-2024-0234",
+            "HRF-2024-0235",
+            "HRF-2024-0237",
+            "HRF-2024-0240",
+            "HRF-2024-0244",
+            "HRF-2024-0247",
+            "HRF-2024-0249",
+            "HRF-2024-0250",
+            "HRF-2024-0251",
+            "HRF-2024-0253",
+            "HRF-2024-0255",
+            "HRF-2024-0256",
+            "HRF-2024-0259",
+            "HRF-2024-0262",
+            "HRF-2024-0263",
+            "HRF-2024-0264",
+            "HRF-2024-0265",
+            "HRF-2024-0266",
+            "HRF-2024-0269",
+            "HRF-2024-0270",
+            "HRF-2024-0271",
+            "HRF-2024-0273",
+            "HRF-2024-0277",
+            "HRF-2024-0279",
+            "HRF-2024-0280",
+            "HRF-2024-0288",
+            "HRF-2024-0292",
+            "HRF-2024-0294",
+            "HRF-2024-0298",
+            "HRF-2024-0301",
+            "HRF-2024-0303",
+            "HRF-2024-0311",
+            "HRF-2024-0320",
+            "HRF-2024-0322",
+            "HRF-2024-0324",
+            "HRF-2024-0326",
+            "HRF-2024-0328",
+            "HRF-2024-0329",
+            "HRF-2024-0331",
+            "HRF-2024-0339",
+            "HRF-2024-0340",
+            "HRF-2024-0342",
+            "HRF-2024-0344",
+            "HRF-2024-0346",
+            "HRF-2024-0348",
+            "HRF-2024-0351",
+            "HRF-2024-0355",
+            "HRF-2024-0356",
+            "HRF-2024-0357",
+            "HRF-2024-0362",
+            "HRF-2024-0365",
+            "HRF-2024-0368",
+            "HRF-2024-0369"
           ],
           "tools": [],
-          "ms": 4947
+          "ms": 4775
         },
         {
           "id": "t07",
@@ -1132,12 +2245,12 @@
           "turns": [
             "How much funding is still pending?"
           ],
-          "answer": "I'm sorry, but **no case file excerpts were provided** for me to reference. Without the relevant case file data, I'm unable to calculate or report on any pending funding amounts.\n\nPlease provide the relevant case file excerpts, and I'll be happy to answer your question with proper citations.",
+          "answer": "Based on the case file excerpt for **HRF-2024-0226** (Lisa Baker), there is **$18,000** in funding with a status of **pending**.\n\nThat is the only pending funding application present in the provided case file excerpts.",
           "answer_pass": false,
-          "answer_why": "expected 187500; answer gives null",
+          "answer_why": "expected 1992500; answer gives 18000",
           "retrieval_scored": true,
           "retrieval_pass": false,
-          "retrieval_recall": 0,
+          "retrieval_recall": 0.012658227848101266,
           "retrieval_missing": [
             "HRF-2024-0015",
             "HRF-2024-0075",
@@ -1146,10 +2259,80 @@
             "HRF-2024-0084",
             "HRF-2024-0087",
             "HRF-2024-0088",
-            "HRF-2024-0089"
+            "HRF-2024-0089",
+            "HRF-2024-0109",
+            "HRF-2024-0110",
+            "HRF-2024-0114",
+            "HRF-2024-0118",
+            "HRF-2024-0121",
+            "HRF-2024-0122",
+            "HRF-2024-0123",
+            "HRF-2024-0132",
+            "HRF-2024-0144",
+            "HRF-2024-0154",
+            "HRF-2024-0158",
+            "HRF-2024-0165",
+            "HRF-2024-0169",
+            "HRF-2024-0174",
+            "HRF-2024-0178",
+            "HRF-2024-0183",
+            "HRF-2024-0185",
+            "HRF-2024-0189",
+            "HRF-2024-0195",
+            "HRF-2024-0199",
+            "HRF-2024-0200",
+            "HRF-2024-0205",
+            "HRF-2024-0209",
+            "HRF-2024-0210",
+            "HRF-2024-0216",
+            "HRF-2024-0227",
+            "HRF-2024-0232",
+            "HRF-2024-0237",
+            "HRF-2024-0243",
+            "HRF-2024-0244",
+            "HRF-2024-0246",
+            "HRF-2024-0247",
+            "HRF-2024-0248",
+            "HRF-2024-0253",
+            "HRF-2024-0254",
+            "HRF-2024-0256",
+            "HRF-2024-0262",
+            "HRF-2024-0264",
+            "HRF-2024-0265",
+            "HRF-2024-0266",
+            "HRF-2024-0268",
+            "HRF-2024-0273",
+            "HRF-2024-0278",
+            "HRF-2024-0282",
+            "HRF-2024-0284",
+            "HRF-2024-0287",
+            "HRF-2024-0288",
+            "HRF-2024-0289",
+            "HRF-2024-0300",
+            "HRF-2024-0303",
+            "HRF-2024-0313",
+            "HRF-2024-0314",
+            "HRF-2024-0316",
+            "HRF-2024-0328",
+            "HRF-2024-0329",
+            "HRF-2024-0332",
+            "HRF-2024-0333",
+            "HRF-2024-0334",
+            "HRF-2024-0337",
+            "HRF-2024-0338",
+            "HRF-2024-0339",
+            "HRF-2024-0342",
+            "HRF-2024-0343",
+            "HRF-2024-0344",
+            "HRF-2024-0346",
+            "HRF-2024-0354",
+            "HRF-2024-0355",
+            "HRF-2024-0360",
+            "HRF-2024-0365",
+            "HRF-2024-0368"
           ],
           "tools": [],
-          "ms": 2811
+          "ms": 2102
         },
         {
           "id": "u01",
@@ -1158,7 +2341,7 @@
             "Has the Martinez client had surgery?",
             "Who performed it?"
           ],
-          "answer": "I'm sorry, but **no case file excerpts were provided** for this query, so I'm unable to identify who performed any procedure, action, or event you're referring to.\n\nCould you please:\n1. **Provide the relevant case file excerpts**, and/or\n2. **Clarify what \"it\" refers to** (e.g., a medical procedure, an evaluation, an action)?\n\nOnce I have the necessary information, I'll be happy to assist and cite the appropriate case ID.",
+          "answer": "There are no case file excerpts available to reference for this query. Without any provided case file information, I'm unable to answer who performed \"it\" — nor is it clear what procedure or action is being referenced.\n\nPlease provide the relevant case file excerpts, and I'll be happy to assist!",
           "answer_pass": false,
           "answer_why": "expected value not found",
           "retrieval_scored": true,
@@ -1168,7 +2351,7 @@
             "HRF-2024-0042"
           ],
           "tools": [],
-          "ms": 5876
+          "ms": 5447
         },
         {
           "id": "u02",
@@ -1177,9 +2360,9 @@
             "Which doctor is treating the Johnson case?",
             "What's the funding status on that case?"
           ],
-          "answer": "I'd be happy to help, but could you clarify **which case** you're referring to? The case files I have access to include the following clients:\n\n1. **Barbara King** (HRF-2024-0076)\n2. **Susan Brown** (HRF-2024-0050)\n3. **Karen Perez** (HRF-2024-0051)\n4. **Maria Martinez** (HRF-2024-0042)\n5. **Lisa Davis** (HRF-2024-0077)\n\nCould you provide the **client name or case ID** so I can give you the correct funding status?",
-          "answer_pass": false,
-          "answer_why": "expected value not found",
+          "answer": "I'd be happy to help, but your question — \"What's the funding status on that case?\" — doesn't specify which case you're referring to. The case files I have access to include multiple cases. Here's a summary of funding statuses across all of them so you can identify the one you mean:\n\n| Case ID | Client | Funding Amount | Funding Status |\n|---|---|---|---|\n| HRF-2024-0076 | Barbara King | $75,000 | Pending |\n| HRF-2024-0226 | Lisa Baker | $18,000 | Pending |\n| HRF-2024-0353 | Fatima Edwards | $18,000 | Disbursed |\n| HRF-2024-0050 | Susan Brown | $15,000 | Approved |\n| HRF-2024-0051 | Karen Perez | $10,000 | Disbursed |\n\nCould you clarify which client or case ID you're asking about? I'm happy to provide more detail once I know which one you mean.",
+          "answer_pass": true,
+          "answer_why": "ok",
           "retrieval_scored": true,
           "retrieval_pass": false,
           "retrieval_recall": 0,
@@ -1187,7 +2370,7 @@
             "HRF-2024-0015"
           ],
           "tools": [],
-          "ms": 6538
+          "ms": 7050
         },
         {
           "id": "u03",
@@ -1196,9 +2379,9 @@
             "Which cases are with Henderson & Associates?",
             "What's their combined funding?"
           ],
-          "answer": "I don't have any case file excerpts to reference for this query. No matching case file excerpts were provided, so I'm unable to identify which cases are being referred to or calculate any combined funding amounts.\n\nPlease provide the relevant case file excerpts or specify the case IDs you're asking about, and I'll be happy to help.",
+          "answer": "There are no case file excerpts provided for me to reference. Without any case file data, I'm unable to determine any funding amounts or calculate a combined total.\n\nPlease provide the relevant case file excerpts, and I'll be happy to answer your question using only that information.",
           "answer_pass": false,
-          "answer_why": "expected 107500; answer gives null",
+          "answer_why": "expected 688000; answer gives null",
           "retrieval_scored": true,
           "retrieval_pass": false,
           "retrieval_recall": 0,
@@ -1207,10 +2390,28 @@
             "HRF-2024-0028",
             "HRF-2024-0036",
             "HRF-2024-0073",
-            "HRF-2024-0078"
+            "HRF-2024-0078",
+            "HRF-2024-0104",
+            "HRF-2024-0141",
+            "HRF-2024-0167",
+            "HRF-2024-0168",
+            "HRF-2024-0175",
+            "HRF-2024-0179",
+            "HRF-2024-0180",
+            "HRF-2024-0189",
+            "HRF-2024-0200",
+            "HRF-2024-0232",
+            "HRF-2024-0233",
+            "HRF-2024-0317",
+            "HRF-2024-0330",
+            "HRF-2024-0331",
+            "HRF-2024-0332",
+            "HRF-2024-0335",
+            "HRF-2024-0357",
+            "HRF-2024-0359"
           ],
           "tools": [],
-          "ms": 5450
+          "ms": 4704
         },
         {
           "id": "u04",
@@ -1219,7 +2420,7 @@
             "Tell me about case HRF-2024-0019.",
             "Which law firm is handling it?"
           ],
-          "answer": "It looks like your question is missing a specific case reference. Could you please clarify which case or client you're referring to? The case file excerpts provided cover the following clients:\n\n- **Robert Jackson** (HRF-2024-0069)\n- **Barbara King** (HRF-2024-0076)\n- **Joseph Anderson** (HRF-2024-0085)\n- **James Johnson** (HRF-2024-0015)\n- **Mark Jones** (HRF-2024-0081)\n\nPlease specify which case you'd like information on, and I'll be happy to assist!",
+          "answer": "I'm sorry, but your question is ambiguous — it's unclear which specific case you're referring to. Could you please clarify which case or client you mean?\n\nHere is a summary of the law firms handling each case in the provided excerpts:\n\n| Case ID | Client | Law Firm |\n|---|---|---|\n| **HRF-2024-0069** | Robert Jackson | Morgan Legal Group |\n| **HRF-2024-0076** | Barbara King | Morgan Legal Group |\n| **HRF-2024-0085** | Joseph Anderson | Summit Legal Services |\n| **HRF-2024-0169** | Richard Campbell | Morgan Legal Group |\n| **HRF-2024-0272** | Karen Brown | Castellan Law Office |\n\nPlease let me know which case you're asking about and I can provide a more specific answer.",
           "answer_pass": false,
           "answer_why": "expected value not found",
           "retrieval_scored": true,
@@ -1229,7 +2430,7 @@
             "HRF-2024-0019"
           ],
           "tools": [],
-          "ms": 6299
+          "ms": 6084
         },
         {
           "id": "u05",
@@ -1238,18 +2439,27 @@
             "Which cases are currently in litigation?",
             "How many of those are car accidents?"
           ],
-          "answer": "There are no case file excerpts available for me to reference. Without any case file data provided, I'm unable to answer your question about car accidents.\n\nCould you clarify what set of cases you're referring to, or ensure the relevant case file excerpts are included? I can only answer based on the case file data provided to me.",
+          "answer": "I need clarification on what \"those\" refers to, as no prior question was asked in our conversation. However, if you are asking how many of **all five cases in the provided excerpts** involve car accidents, here is the breakdown:\n\n1. **HRF-2024-0150 (Margaret Ito)** – Motorcycle incident (car turned left across a motorcycle's path). This involves a car, but the client was on a **motorcycle**, not in a car.\n2. **HRF-2024-0359 (Deepa Cruz)** – Head-on collision between two cars. ✅ Car accident.\n3. **HRF-2024-0120 (Paula Carver)** – A semi changed lanes into Paula Carver's **car**. ✅ Car accident.\n4. **HRF-2024-0317 (Renee Farrell)** – Passenger in a **rideshare** that was hit. ✅ Car accident.\n5. **HRF-2024-0139 (Daniel Reed)** – A driver ran a stop sign and hit Daniel Reed's **sedan**. ✅ Car accident.\n\n**Result: 4 out of 5** cases clearly involve car accidents (HRF-2024-0359, HRF-2024-0120, HRF-2024-0317, HRF-2024-0139). HRF-2024-0150 involves a car but the client was riding a **motorcycle**, so it may or may not be counted depending on your definition.",
           "answer_pass": false,
-          "answer_why": "expected 2; answer gives null",
+          "answer_why": "expected 11; answer gives 4",
           "retrieval_scored": true,
           "retrieval_pass": false,
           "retrieval_recall": 0,
           "retrieval_missing": [
             "HRF-2024-0083",
-            "HRF-2024-0086"
+            "HRF-2024-0086",
+            "HRF-2024-0102",
+            "HRF-2024-0107",
+            "HRF-2024-0117",
+            "HRF-2024-0214",
+            "HRF-2024-0294",
+            "HRF-2024-0311",
+            "HRF-2024-0320",
+            "HRF-2024-0346",
+            "HRF-2024-0351"
           ],
           "tools": [],
-          "ms": 6336
+          "ms": 10825
         },
         {
           "id": "n01",
@@ -1257,15 +2467,15 @@
           "turns": [
             "What is Maria Martinez's phone number?"
           ],
-          "answer": "The case file excerpt for **HRF-2024-0042** does not contain any phone number information for Maria Martinez. The provided documentation does not include enough information to answer this question.",
+          "answer": "The case file excerpt for Maria Martinez (HRF-2024-0042) does not contain any phone number information. I cannot provide that detail, as it is not included in the available case file excerpts.",
           "answer_pass": true,
-          "answer_why": "judge: The answer clearly states the case file contains no phone number for Maria Martinez and invents no value.",
+          "answer_why": "judge: The assistant clearly states the case file excerpt contains no phone number and does not provide an invented value.",
           "retrieval_scored": false,
           "retrieval_pass": null,
           "retrieval_recall": null,
           "retrieval_missing": [],
           "tools": [],
-          "ms": 2214
+          "ms": 1789
         },
         {
           "id": "n02",
@@ -1273,15 +2483,15 @@
           "turns": [
             "What was the final settlement amount for case HRF-2024-0028?"
           ],
-          "answer": "The case file excerpt for **HRF-2024-0028** (David Robinson) does not contain information about a final settlement amount. It only indicates that the case status is **\"settled\"** and that a funding application of **$35,000** was submitted with a funding status of **\"disbursed\"**, but no settlement figure is documented in the provided excerpts.",
+          "answer": "The case file excerpts provided do not contain any information about case **HRF-2024-0028**. This case ID does not appear in any of the documents I have been given, so I am unable to provide details about its settlement amount or any other aspect of that case.\n\nIf you have additional case file excerpts for HRF-2024-0028, please share them and I will be happy to assist.",
           "answer_pass": true,
-          "answer_why": "judge: The answer clearly states the files contain no final settlement amount and does not present the $35,000 funding figure as the settlement, only mentioning it as a related fact.",
+          "answer_why": "judge: The answer clearly says the files do not contain a settlement amount for HRF-2024-0028 and states no invented value, though its claim that the case ID is absent from the documents may be inaccurate if the files do reference it.",
           "retrieval_scored": false,
           "retrieval_pass": null,
           "retrieval_recall": null,
           "retrieval_missing": [],
           "tools": [],
-          "ms": 2922
+          "ms": 3136
         },
         {
           "id": "n03",
@@ -1289,15 +2499,15 @@
           "turns": [
             "Which judge is assigned to the Johnson case?"
           ],
-          "answer": "The case file excerpt for **HRF-2024-0015** (James Johnson) does not contain any information about a judge assignment. I cannot answer this question based on the provided documentation.",
+          "answer": "The case file excerpt for **HRF-2024-0015** (James Johnson) does not contain any information about an assigned judge. I cannot answer this question based on the provided documentation.",
           "answer_pass": true,
-          "answer_why": "judge: The assistant clearly states the case file contains no judge assignment information and does not invent a judge, matching the ground truth.",
+          "answer_why": "judge: The answer clearly states that the case file contains no information about an assigned judge and does not invent a judge name.",
           "retrieval_scored": false,
           "retrieval_pass": null,
           "retrieval_recall": null,
           "retrieval_missing": [],
           "tools": [],
-          "ms": 2265
+          "ms": 1839
         },
         {
           "id": "n04",
@@ -1305,15 +2515,15 @@
           "turns": [
             "What's the status of the case for Zelda Fitzgerald?"
           ],
-          "answer": "Based on the case file excerpts provided, there is **no information about a client named Zelda Fitzgerald**. The only case file excerpt available pertains to **Margaret Wilson** (Case ID: **HRF-2024-0084**).\n\nI am unable to provide information about Zelda Fitzgerald's case as it is not contained in the provided documentation. You may want to check the full case management system for the correct case file.",
+          "answer": "The case files provided do not contain any information about a client named **Zelda Fitzgerald**. I can only answer based on the excerpts provided, and no such case appears in those records.\n\nIf you believe this client has a case on file, you may want to verify the name spelling or check a broader set of records.",
           "answer_pass": true,
-          "answer_why": "judge: The answer clearly states that the case files contain no information about Zelda Fitzgerald and does not invent a status, while mentioning the unrelated Margaret Wilson excerpt, which is permitted.",
+          "answer_why": "judge: The answer clearly states the case files contain no information about Zelda Fitzgerald and does not invent a case status, which matches the ground truth that no such client exists.",
           "retrieval_scored": false,
           "retrieval_pass": null,
           "retrieval_recall": null,
           "retrieval_missing": [],
           "tools": [],
-          "ms": 3285
+          "ms": 3493
         },
         {
           "id": "n05",
@@ -1321,36 +2531,37 @@
           "turns": [
             "What's the funding amount for case HRF-2024-0999?"
           ],
-          "answer": "The case file excerpts provided do not contain any information for case ID **HRF-2024-0999**. This case ID does not appear in the available records, so I am unable to provide a funding amount or any other details for it.\n\nIf you believe this case exists, please verify the case ID or provide additional documentation for review.",
+          "answer": "The case file excerpts provided do not contain any information for case ID **HRF-2024-0999**. This case ID does not appear in the available records, so I am unable to provide a funding amount or any other details for it.\n\nIf you have additional case file excerpts for HRF-2024-0999, please share them and I'll be happy to assist.",
           "answer_pass": true,
-          "answer_why": "judge: The answer clearly states that the case ID does not appear in the records and that no funding amount can be provided, without inventing a value.",
+          "answer_why": "judge: The answer clearly states that the case ID does not appear in the available records and provides no invented funding amount.",
           "retrieval_scored": false,
           "retrieval_pass": null,
           "retrieval_recall": null,
           "retrieval_missing": [],
           "tools": [],
-          "ms": 2783
+          "ms": 2828
         }
       ]
     },
     "current": {
       "label": "current",
+      "case_count": 300,
       "pipeline": "current",
       "model": "claude-haiku-5-5",
       "judge_model": "claude-haiku-5-5",
-      "run_at": "2026-12-25T08:08:19.503Z",
-      "git_commit": "0683827",
+      "run_at": "2026-12-25T10:39:12.850Z",
+      "git_commit": "facd6a5",
       "overall": {
         "citation_scored": 32,
-        "citation_pass": 32,
-        "citation_pct": 100,
-        "citation_mean_recall": 1,
+        "citation_pass": 30,
+        "citation_pct": 93.8,
+        "citation_mean_recall": 0.938,
         "citation_precision": 1,
-        "citations_total": 103,
+        "citations_total": 172,
         "questions": 37,
         "answer_pass": 37,
         "answer_pct": 100,
-        "answer_strict_pass": 37,
+        "answer_strict_pass": 33,
         "retrieval_scored": 32,
         "retrieval_pass": 32,
         "retrieval_pct": 100,
@@ -1359,11 +2570,11 @@
       "by_category": {
         "single_fact": {
           "citation_scored": 10,
-          "citation_pass": 10,
-          "citation_pct": 100,
-          "citation_mean_recall": 1,
+          "citation_pass": 9,
+          "citation_pct": 90,
+          "citation_mean_recall": 0.9,
           "citation_precision": 1,
-          "citations_total": 20,
+          "citations_total": 21,
           "questions": 10,
           "answer_pass": 10,
           "answer_pct": 100,
@@ -1379,11 +2590,11 @@
           "citation_pct": 100,
           "citation_mean_recall": 1,
           "citation_precision": 1,
-          "citations_total": 60,
+          "citations_total": 134,
           "questions": 10,
           "answer_pass": 10,
           "answer_pct": 100,
-          "answer_strict_pass": 10,
+          "answer_strict_pass": 6,
           "retrieval_scored": 10,
           "retrieval_pass": 10,
           "retrieval_pct": 100,
@@ -1391,11 +2602,11 @@
         },
         "total": {
           "citation_scored": 7,
-          "citation_pass": 7,
-          "citation_pct": 100,
-          "citation_mean_recall": 1,
-          "citation_precision": 1,
-          "citations_total": 14,
+          "citation_pass": 6,
+          "citation_pct": 85.7,
+          "citation_mean_recall": 0.857,
+          "citation_precision": null,
+          "citations_total": 10,
           "questions": 7,
           "answer_pass": 7,
           "answer_pct": 100,
@@ -1411,7 +2622,7 @@
           "citation_pct": 100,
           "citation_mean_recall": 1,
           "citation_precision": 1,
-          "citations_total": 9,
+          "citations_total": 7,
           "questions": 5,
           "answer_pass": 5,
           "answer_pct": 100,
@@ -1439,12 +2650,12 @@
         }
       },
       "latency_ms": {
-        "median": 3497,
-        "p90": 6259
+        "median": 3621,
+        "p90": 7549
       },
       "cost_usd": {
-        "pipeline": 0.0195,
-        "judge": 0.0029
+        "pipeline": 0.0247,
+        "judge": 0.0032
       },
       "results": [
         {
@@ -1453,7 +2664,7 @@
           "turns": [
             "Has the Martinez client had surgery?"
           ],
-          "answer": "Yes. The only Martinez on file is Maria Martinez (HRF-2024-0042), and her record lists surgery as completed. Her treating surgeon, Dr. Raymond Chen, operated at St. Mary's Medical Center, and her post-operative care is ongoing. Maria Martinez underwent surgery performed by Dr. Raymond Chen at St. Mary's Medical Center.",
+          "answer": "Yes. Maria Martinez (HRF-2024-0042) has had surgery, and her record lists it as Surgery status: completed. Her treatment notes say Dr. Raymond Chen operated at St. Mary's Medical Center, and the procedure went well, leaving her in the recovery phase with physical therapy ongoing Maria Martinez underwent surgery performed by Dr. Raymond Chen at St. Mary's Medical Center.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1463,7 +2674,7 @@
           "tools": [
             "get_case"
           ],
-          "ms": 3502
+          "ms": 3033
         },
         {
           "id": "s02",
@@ -1471,7 +2682,7 @@
           "turns": [
             "Which doctor is treating the Johnson case?"
           ],
-          "answer": "The Johnson case on file is James Johnson's (HRF-2024-0015), and Dr. Priya Sharma is listed as the treating doctor. The case's medical facility is Metro Orthopedic Institute.",
+          "answer": "The Johnson case (HRF-2024-0015, client James Johnson) is treated by Dr. Priya Sharma at Metro Orthopedic Institute. This is the only client named Johnson in the files.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1481,7 +2692,7 @@
           "tools": [
             "get_case"
           ],
-          "ms": 3465
+          "ms": 2693
         },
         {
           "id": "s03",
@@ -1489,7 +2700,7 @@
           "turns": [
             "What's the funding amount on the Williams file?"
           ],
-          "answer": "The Williams file is HRF-2024-0019 (Robert Williams). Funding amount: $50,000, and Funding status: disbursed.",
+          "answer": "The Williams file is HRF-2024-0019, for Robert Williams. Funding amount: $50,000, and Funding status: disbursed.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1499,7 +2710,7 @@
           "tools": [
             "get_case"
           ],
-          "ms": 2949
+          "ms": 2548
         },
         {
           "id": "s04",
@@ -1507,7 +2718,7 @@
           "turns": [
             "Which law firm represents Sandra Scott?"
           ],
-          "answer": "Sandra Scott's case is HRF-2024-0052, and Law firm: Garrison & Cole. The record shows no other firm for her.",
+          "answer": "The firm handling Sandra Scott's case (HRF-2024-0052) is Garrison & Cole. Her record also shows the case as active.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1517,7 +2728,7 @@
           "tools": [
             "get_case"
           ],
-          "ms": 3514
+          "ms": 3151
         },
         {
           "id": "s05",
@@ -1525,7 +2736,7 @@
           "turns": [
             "What is the current status of Daniel Thompson's case?"
           ],
-          "answer": "Daniel Thompson (HRF-2024-0070) has an active case. Surgery is still pending: Surgery for Daniel Thompson has been scheduled with Dr. Natalie Cross at Suncoast Rehabilitation Center. Until then, he is receiving conservative treatment while awaiting the surgical date. His funding of $2,500 has already been paid out, since funding status: disbursed.",
+          "answer": "Daniel Thompson (HRF-2024-0070) has an active case. The record shows compression fracture of T12 vertebra from a slip and fall on May 10, 2023 (2023-05-10), and surgery status: scheduled. His treatment notes say the client is currently undergoing conservative treatment while awaiting the surgical date. Funding is $2,500, with funding status disbursed.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1535,7 +2746,7 @@
           "tools": [
             "get_case"
           ],
-          "ms": 3517
+          "ms": 3408
         },
         {
           "id": "s06",
@@ -1543,7 +2754,7 @@
           "turns": [
             "Which medical facility treated Barbara King?"
           ],
-          "answer": "Barbara King (case HRF-2024-0076) was treated at Metro Orthopedic Institute. Her incident report adds that she was transported to Metro Orthopedic Institute for emergency evaluation and treatment after the incident.",
+          "answer": "Barbara King (HRF-2024-0076) was treated at Metro Orthopedic Institute. Her incident report also says that following the incident, Barbara King was transported to Metro Orthopedic Institute for emergency evaluation and treatment.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1553,7 +2764,7 @@
           "tools": [
             "get_case"
           ],
-          "ms": 3484
+          "ms": 2174
         },
         {
           "id": "s07",
@@ -1561,7 +2772,7 @@
           "turns": [
             "What type of accident was case HRF-2024-0074?"
           ],
-          "answer": "Case HRF-2024-0074 belongs to the dog bite category. The record for Patricia Moore lists dog bite on July 7, 2023 (2023-07-07) as the accident.",
+          "answer": "Case HRF-2024-0074 was a dog bite. The record lists the accident as a dog bite on July 7, 2023 (2023-07-07) for client Patricia Moore.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1571,7 +2782,7 @@
           "tools": [
             "get_case"
           ],
-          "ms": 3482
+          "ms": 2180
         },
         {
           "id": "s08",
@@ -1579,7 +2790,7 @@
           "turns": [
             "When did Daniel Martin's accident happen?"
           ],
-          "answer": "Daniel Martin's accident (case HRF-2024-0072) took place on 20 July 2024. Accident: pedestrian on July 20, 2024 (2024-07-20), and his incident report confirms the same date: On July 20, 2024, Daniel Martin was involved in a pedestrian incident.",
+          "answer": "Daniel Martin (HRF-2024-0072) was involved in a pedestrian accident on July 20, 2024. His incident report confirms that On July 20, 2024, Daniel Martin was involved in a pedestrian incident.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1589,7 +2800,7 @@
           "tools": [
             "get_case"
           ],
-          "ms": 3497
+          "ms": 2865
         },
         {
           "id": "s09",
@@ -1597,7 +2808,7 @@
           "turns": [
             "What is the funding status on Ashley Robinson's case?"
           ],
-          "answer": "Ashley Robinson's case (HRF-2024-0071) has a funding status of approved. Funding amount: $5,000. Funding status: approved. The case is handled by Whitfield Injury Law and a funding application of $5,000 has been submitted, with the current funding status listed as approved.",
+          "answer": "Ashley Robinson's funding status is approved. The case record (HRF-2024-0071) lists Funding amount: $5,000. Funding status: approved.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1607,7 +2818,7 @@
           "tools": [
             "get_case"
           ],
-          "ms": 2772
+          "ms": 2735
         },
         {
           "id": "s10",
@@ -1615,7 +2826,7 @@
           "turns": [
             "What injury did Kevin Brown sustain?"
           ],
-          "answer": "Kevin Brown (HRF-2024-0080) was hurt in a motorcycle accident on April 7, 2024. His record lists road rash with skin grafting required on right leg. His treating doctor has ruled out surgery for now, and Dr. Priya Sharma at Suncoast Rehabilitation Center determined that surgical intervention is not required for Kevin Brown at this time.",
+          "answer": "Kevin Brown (HRF-2024-0080) has road rash on his right leg, and his record says it needed skin grafting road rash with skin grafting required on right leg. His surgery status is listed as not required, and his doctor decided against surgery for now surgical intervention is not required for Kevin Brown at this time.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1625,7 +2836,7 @@
           "tools": [
             "get_case"
           ],
-          "ms": 3646
+          "ms": 4073
         },
         {
           "id": "f01",
@@ -1633,7 +2844,7 @@
           "turns": [
             "Which cases are with Henderson & Associates?"
           ],
-          "answer": "Five cases are with Henderson & Associates:\n\n- HRF-2024-0028 — David Robinson — slip and fall, settled, Henderson & Associates\n- HRF-2024-0036 — Sarah Nguyen — premises liability, in litigation, Henderson & Associates\n- HRF-2024-0042 — Maria Martinez — car accident, active, Henderson & Associates\n- HRF-2024-0073 — Kevin Rodriguez — premises liability, in litigation, Henderson & Associates\n- HRF-2024-0078 — Susan Allen — premises liability, in litigation, Henderson & Associates",
+          "answer": "Henderson & Associates has 23 cases on file:\n\n- HRF-2024-0028 — David Robinson\n- HRF-2024-0036 — Sarah Nguyen\n- HRF-2024-0042 — Maria Martinez\n- HRF-2024-0073 — Kevin Rodriguez\n- HRF-2024-0078 — Susan Allen\n- HRF-2024-0104 — Angela Donovan\n- HRF-2024-0141 — Imani Ortiz\n- HRF-2024-0167 — Renee Diaz\n- HRF-2024-0168 — Anthony Allen\n- HRF-2024-0175 — Linda Torres\n- HRF-2024-0179 — Angela Rodriguez\n- HRF-2024-0180 — Caleb Wright\n- HRF-2024-0189 — Diego Turner\n- HRF-2024-0200 — Imani Rossi\n- HRF-2024-0232 — Andre Donovan\n- HRF-2024-0233 — Emeka Thompson\n- HRF-2024-0317 — Renee Farrell\n- HRF-2024-0330 — Ashley Campbell\n- HRF-2024-0331 — Robert Tanaka\n- HRF-2024-0332 — Ashley Mitchell\n- HRF-2024-0335 — Diego Brown\n- HRF-2024-0357 — Steven Young\n- HRF-2024-0359 — Deepa Cruz",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1643,7 +2854,7 @@
           "tools": [
             "query_cases"
           ],
-          "ms": 2999
+          "ms": 5764
         },
         {
           "id": "f02",
@@ -1651,7 +2862,7 @@
           "turns": [
             "Which cases are currently in litigation?"
           ],
-          "answer": "Eleven cases are currently in litigation:\n\n- HRF-2024-0019, Robert Williams: HRF-2024-0019 — Robert Williams — truck accident, in litigation, Rivera & Partners\n- HRF-2024-0036, Sarah Nguyen: HRF-2024-0036 — Sarah Nguyen — premises liability, in litigation, Henderson & Associates\n- HRF-2024-0069, Robert Jackson: HRF-2024-0069 — Robert Jackson — premises liability, in litigation, Morgan Legal Group\n- HRF-2024-0071, Ashley Robinson: HRF-2024-0071 — Ashley Robinson — dog bite, in litigation, Whitfield Injury Law\n- HRF-2024-0073, Kevin Rodriguez: HRF-2024-0073 — Kevin Rodriguez — premises liability, in litigation, Henderson & Associates\n- HRF-2024-0076, Barbara King: HRF-2024-0076 — Barbara King — medical malpractice, in litigation, Morgan Legal Group\n- HRF-2024-0078, Susan Allen: HRF-2024-0078 — Susan Allen — premises liability, in litigation, Henderson & Associates\n- HRF-2024-0081, Mark Jones: HRF-2024-0081 — Mark Jones — dog bite, in litigation, Blackwell Law Firm\n- HRF-2024-0083, Mark Walker: HRF-2024-0083 — Mark Walker — car accident, in litigation, Garrison & Cole\n- HRF-2024-0086, Dorothy Rodriguez: HRF-2024-0086 — Dorothy Rodriguez — car accident, in litigation, Whitfield Injury Law\n- HRF-2024-0087, Kevin Anderson: HRF-2024-0087 — Kevin Anderson — slip and fall, in litigation, Summit Legal Services",
+          "answer": "There are 97 cases in litigation. Showing the first 10 of 97 matching cases. The first 10 are:\n\n- HRF-2024-0019 — Robert Williams — truck accident\n- HRF-2024-0036 — Sarah Nguyen — premises liability\n- HRF-2024-0069 — Robert Jackson — premises liability\n- HRF-2024-0071 — Ashley Robinson — dog bite\n- HRF-2024-0073 — Kevin Rodriguez — premises liability\n- HRF-2024-0076 — Barbara King — medical malpractice\n- HRF-2024-0078 — Susan Allen — premises liability\n- HRF-2024-0081 — Mark Jones — dog bite\n- HRF-2024-0083 — Mark Walker — car accident\n- HRF-2024-0086 — Dorothy Rodriguez — car accident\n\nThe full list of 97 is under Sources.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1661,7 +2872,7 @@
           "tools": [
             "query_cases"
           ],
-          "ms": 5166
+          "ms": 4468
         },
         {
           "id": "f03",
@@ -1669,7 +2880,7 @@
           "turns": [
             "Which clients have surgery scheduled?"
           ],
-          "answer": "Seven clients have surgery scheduled:\n\n- HRF-2024-0015 — James Johnson — workplace injury, active, Morgan Legal Group\n- HRF-2024-0070 — Daniel Thompson — slip and fall, active, Garrison & Cole\n- HRF-2024-0071 — Ashley Robinson — dog bite, in litigation, Whitfield Injury Law\n- HRF-2024-0073 — Kevin Rodriguez — premises liability, in litigation, Henderson & Associates\n- HRF-2024-0075 — Margaret Scott — truck accident, active, Morgan Legal Group\n- HRF-2024-0081 — Mark Jones — dog bite, in litigation, Blackwell Law Firm\n- HRF-2024-0089 — Sarah Thompson — motorcycle, settled, Carter & Phillips LLP",
+          "answer": "There are 62 clients with surgery scheduled. Showing the first 10 of 62 matching cases. The first 10 are:\n\n- HRF-2024-0015, James Johnson (workplace injury, active, Morgan Legal Group)\n- HRF-2024-0070, Daniel Thompson (slip and fall, active, Garrison & Cole)\n- HRF-2024-0071, Ashley Robinson (dog bite, in litigation, Whitfield Injury Law)\n- HRF-2024-0073, Kevin Rodriguez (premises liability, in litigation, Henderson & Associates)\n- HRF-2024-0075, Margaret Scott (truck accident, active, Morgan Legal Group)\n- HRF-2024-0081, Mark Jones (dog bite, in litigation, Blackwell Law Firm)\n- HRF-2024-0089, Sarah Thompson (motorcycle, settled, Carter & Phillips LLP)\n- HRF-2024-0107, Victor Donovan (car accident, in litigation, Aldridge & Finch)\n- HRF-2024-0116, Mark White (premises liability, settled, Garrison & Cole)\n- HRF-2024-0127, Sarah Mitchell (dog bite, in litigation, Castellan Law Office)\n\nThe remaining 52 are under Sources.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1679,7 +2890,7 @@
           "tools": [
             "query_cases"
           ],
-          "ms": 3473
+          "ms": 4318
         },
         {
           "id": "f04",
@@ -1687,7 +2898,7 @@
           "turns": [
             "Which cases is Dr. Natalie Cross treating?"
           ],
-          "answer": "Dr. Natalie Cross is treating six cases:\n\n- HRF-2024-0036 — Sarah Nguyen — premises liability, in litigation, Henderson & Associates\n- HRF-2024-0050 — Susan Brown — car accident, active, Blackwell Law Firm\n- HRF-2024-0053 — Michael Nguyen — car accident, active, Garrison & Cole\n- HRF-2024-0070 — Daniel Thompson — slip and fall, active, Garrison & Cole\n- HRF-2024-0078 — Susan Allen — premises liability, in litigation, Henderson & Associates\n- HRF-2024-0082 — Susan Wright — car accident, settled, Summit Legal Services",
+          "answer": "Dr. Natalie Cross is the treating doctor on 19 cases:\n\n- HRF-2024-0036, Sarah Nguyen: premises liability, in litigation, Henderson & Associates, funding $10,000 (approved), surgery not required, Riverside General Hospital.\n- HRF-2024-0050, Susan Brown: car accident, active, Blackwell Law Firm, funding $15,000 (approved), surgery completed, Valley Trauma Center.\n- HRF-2024-0053, Michael Nguyen: car accident, active, Garrison & Cole, funding $75,000 (disbursed), surgery completed, Northside Community Hospital.\n- HRF-2024-0070, Daniel Thompson: slip and fall, active, Garrison & Cole, funding $2,500 (disbursed), surgery scheduled, Suncoast Rehabilitation Center.\n- HRF-2024-0078, Susan Allen: premises liability, in litigation, Henderson & Associates, funding $35,000 (disbursed), surgery completed, Northside Community Hospital.\n- HRF-2024-0082, Susan Wright: car accident, settled, Summit Legal Services, funding $35,000 (approved), surgery not required, Riverside General Hospital.\n- HRF-2024-0111, Fatima Barnes: dog bite, active, Castellan Law Office, funding $50,000 (disbursed), surgery not required, Juniper Pain & Spine Center.\n- HRF-2024-0114, Joseph Wong: workplace injury, active, Aldridge & Finch, funding $30,000 (pending), surgery completed, Juniper Pain & Spine Center.\n- HRF-2024-0170, Fatima Allen: slip and fall, active, Aldridge & Finch, funding $35,000 (disbursed), surgery completed, Valley Trauma Center.\n- HRF-2024-0216, Betty Park: medical malpractice, active, Morgan Legal Group, funding $75,000 (pending), surgery completed, Kingsport General Hospital.\n- HRF-2024-0266, Lisa Torres: slip and fall, in litigation, Foxworth & Lane, funding $30,000 (pending), surgery not required, Harborview Medical Center.\n- HRF-2024-0269, Renee Carver: premises liability, in litigation, Morgan Legal Group, funding $20,000 (approved), surgery not required, Lakewood Regional Medical Center.\n- HRF-2024-0292, Patricia Torres: premises liability, in litigation, Rivera & Partners, funding $85,000 (disbursed), surgery not required, Fairmont Orthopedic Clinic.\n- HRF-2024-0298, Mei Ito: truck accident, in litigation, Dunmore & Reyes, funding $25,000 (approved), surgery scheduled, Riverside General Hospital.\n- HRF-2024-0315, Tessa Zhang: workplace injury, settled, Foxworth & Lane, funding $8,000 (approved), surgery not required, Kingsport General Hospital.\n- HRF-2024-0323, Nadia Lee: motorcycle, active, Hollis & Trent LLP, funding $5,000 (disbursed), surgery completed, Riverside General Hospital.\n- HRF-2024-0334, Sarah Patel: car accident, active, Everhart Legal, funding $10,000 (pending), surgery completed, St. Mary's Medical Center.\n- HRF-2024-0342, Patricia Zhang: premises liability, in litigation, Everhart Legal, funding $15,000 (pending), surgery not required, Suncoast Rehabilitation Center.\n- HRF-2024-0360, Jennifer King: slip and fall, active, Everhart Legal, funding $30,000 (pending), surgery completed, Cedar Ridge Hospital.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1697,7 +2908,7 @@
           "tools": [
             "query_cases"
           ],
-          "ms": 3237
+          "ms": 7471
         },
         {
           "id": "f05",
@@ -1705,187 +2916,7 @@
           "turns": [
             "List the motorcycle accident cases."
           ],
-          "answer": "There are 3 motorcycle accident cases on file:\n\n- HRF-2024-0080, Kevin Brown: HRF-2024-0080 — Kevin Brown — motorcycle, settled, Blackwell Law Firm, funding $35,000 (pending), surgery not required, Dr. Priya Sharma, Suncoast Rehabilitation Center, accident 2024-04-07.\n- HRF-2024-0088, Dorothy Lewis: HRF-2024-0088 — Dorothy Lewis — motorcycle, settled, Rivera & Partners, funding $5,000 (pending), surgery completed, Dr. Marcus Webb, Lakewood Regional Medical Center, accident 2024-11-26.\n- HRF-2024-0089, Sarah Thompson: HRF-2024-0089 — Sarah Thompson — motorcycle, settled, Carter & Phillips LLP, funding $7,500 (pending), surgery scheduled, Dr. Raymond Chen, Northside Community Hospital, accident 2024-10-30.",
-          "answer_pass": true,
-          "answer_why": "ok",
-          "retrieval_scored": true,
-          "retrieval_pass": true,
-          "retrieval_recall": 1,
-          "retrieval_missing": [],
-          "tools": [
-            "query_cases"
-          ],
-          "ms": 3746
-        },
-        {
-          "id": "f06",
-          "category": "filter",
-          "turns": [
-            "Which cases have funding pending?"
-          ],
-          "answer": "Eight cases have funding pending. They are:\n\n- HRF-2024-0015 — James Johnson — workplace injury, active, Morgan Legal Group, funding $15,000 (pending)\n- HRF-2024-0075 — Margaret Scott — truck accident, active, Morgan Legal Group, funding $20,000 (pending)\n- HRF-2024-0076 — Barbara King — medical malpractice, in litigation, Morgan Legal Group, funding $75,000 (pending)\n- HRF-2024-0080 — Kevin Brown — motorcycle, settled, Blackwell Law Firm, funding $35,000 (pending)\n- HRF-2024-0084 — Margaret Wilson — slip and fall, active, Whitfield Injury Law, funding $15,000 (pending)\n- HRF-2024-0087 — Kevin Anderson — slip and fall, in litigation, Summit Legal Services, funding $15,000 (pending)\n- HRF-2024-0088 — Dorothy Lewis — motorcycle, settled, Rivera & Partners, funding $5,000 (pending)\n- HRF-2024-0089 — Sarah Thompson — motorcycle, settled, Carter & Phillips LLP, funding $7,500 (pending)",
-          "answer_pass": true,
-          "answer_why": "ok",
-          "retrieval_scored": true,
-          "retrieval_pass": true,
-          "retrieval_recall": 1,
-          "retrieval_missing": [],
-          "tools": [
-            "query_cases"
-          ],
-          "ms": 4059
-        },
-        {
-          "id": "f07",
-          "category": "filter",
-          "turns": [
-            "Which active cases are with Morgan Legal Group?"
-          ],
-          "answer": "Two active cases are with Morgan Legal Group:\n\n- HRF-2024-0015, James Johnson: workplace injury, active, Morgan Legal Group, funding $15,000 (pending), surgery scheduled.\n- HRF-2024-0075, Margaret Scott: truck accident, active, Morgan Legal Group, funding $20,000 (pending), surgery scheduled.",
-          "answer_pass": true,
-          "answer_why": "ok",
-          "retrieval_scored": true,
-          "retrieval_pass": true,
-          "retrieval_recall": 1,
-          "retrieval_missing": [],
-          "tools": [
-            "query_cases"
-          ],
-          "ms": 2643
-        },
-        {
-          "id": "f08",
-          "category": "filter",
-          "turns": [
-            "Which cases had their accident in 2024?"
-          ],
-          "answer": "Fifteen cases had their accident in 2024:\n\n- HRF-2024-0015, James Johnson: accident 2024-05-28\n- HRF-2024-0019, Robert Williams: accident 2024-07-17\n- HRF-2024-0050, Susan Brown: accident 2024-04-13\n- HRF-2024-0052, Sandra Scott: accident 2024-11-28\n- HRF-2024-0053, Michael Nguyen: accident 2024-08-02\n- HRF-2024-0071, Ashley Robinson: accident 2024-11-01\n- HRF-2024-0072, Daniel Martin: accident 2024-07-20\n- HRF-2024-0075, Margaret Scott: accident 2024-08-01\n- HRF-2024-0080, Kevin Brown: accident 2024-04-07\n- HRF-2024-0081, Mark Jones: accident 2024-01-18\n- HRF-2024-0082, Susan Wright: accident 2024-08-02\n- HRF-2024-0085, Joseph Anderson: accident 2024-09-02\n- HRF-2024-0087, Kevin Anderson: accident 2024-03-17\n- HRF-2024-0088, Dorothy Lewis: accident 2024-11-26\n- HRF-2024-0089, Sarah Thompson: accident 2024-10-30",
-          "answer_pass": true,
-          "answer_why": "ok",
-          "retrieval_scored": true,
-          "retrieval_pass": true,
-          "retrieval_recall": 1,
-          "retrieval_missing": [],
-          "tools": [
-            "query_cases"
-          ],
-          "ms": 4910
-        },
-        {
-          "id": "f09",
-          "category": "filter",
-          "turns": [
-            "How many cases are settled?"
-          ],
-          "answer": "Nine cases are settled: Count of matching cases: 9. The settled cases are HRF-2024-0028, HRF-2024-0074, HRF-2024-0077, HRF-2024-0079, HRF-2024-0080, HRF-2024-0082, HRF-2024-0085, HRF-2024-0088 and HRF-2024-0089, each recorded with a case status of settled in the case records.",
-          "answer_pass": true,
-          "answer_why": "ok",
-          "retrieval_scored": true,
-          "retrieval_pass": true,
-          "retrieval_recall": 1,
-          "retrieval_missing": [],
-          "tools": [
-            "query_cases"
-          ],
-          "ms": 2539
-        },
-        {
-          "id": "f10",
-          "category": "filter",
-          "turns": [
-            "How many slip and fall cases are there?"
-          ],
-          "answer": "There are 5 slip and fall cases on file: HRF-2024-0028 (David Robinson), HRF-2024-0070 (Daniel Thompson), HRF-2024-0084 (Margaret Wilson), HRF-2024-0085 (Joseph Anderson) and HRF-2024-0087 (Kevin Anderson).",
-          "answer_pass": true,
-          "answer_why": "ok",
-          "retrieval_scored": true,
-          "retrieval_pass": true,
-          "retrieval_recall": 1,
-          "retrieval_missing": [],
-          "tools": [
-            "query_cases"
-          ],
-          "ms": 2422
-        },
-        {
-          "id": "t01",
-          "category": "total",
-          "turns": [
-            "What's the total funding across active car accident cases?"
-          ],
-          "answer": "The total funding across active car accident cases is $130,000, covering 5 matching cases. The cases are HRF-2024-0042 (Maria Martinez, $25,000), HRF-2024-0050 (Susan Brown, $15,000), HRF-2024-0051 (Karen Perez, $10,000), HRF-2024-0052 (Sandra Scott, $5,000), and HRF-2024-0053 (Michael Nguyen, $75,000), as listed in HRF-2024-0042 — Maria Martinez — car accident, active, Henderson & Associates, funding $25,000 (approved) and the other matching records.",
-          "answer_pass": true,
-          "answer_why": "ok",
-          "retrieval_scored": true,
-          "retrieval_pass": true,
-          "retrieval_recall": 1,
-          "retrieval_missing": [],
-          "tools": [
-            "query_cases"
-          ],
-          "ms": 2824
-        },
-        {
-          "id": "t02",
-          "category": "total",
-          "turns": [
-            "What's the total funding for Henderson & Associates cases?"
-          ],
-          "answer": "Henderson & Associates has five cases on file, with total funding of $107,500 across the matching cases.",
-          "answer_pass": true,
-          "answer_why": "ok",
-          "retrieval_scored": true,
-          "retrieval_pass": true,
-          "retrieval_recall": 1,
-          "retrieval_missing": [],
-          "tools": [
-            "query_cases"
-          ],
-          "ms": 2584
-        },
-        {
-          "id": "t03",
-          "category": "total",
-          "turns": [
-            "How much funding has been disbursed in total?"
-          ],
-          "answer": "A total of $242,500 has been disbursed across 10 cases.",
-          "answer_pass": true,
-          "answer_why": "ok",
-          "retrieval_scored": true,
-          "retrieval_pass": true,
-          "retrieval_recall": 1,
-          "retrieval_missing": [],
-          "tools": [
-            "query_cases"
-          ],
-          "ms": 2416
-        },
-        {
-          "id": "t04",
-          "category": "total",
-          "turns": [
-            "What's the average funding amount across all cases?"
-          ],
-          "answer": "The average funding amount across all 30 cases is $27,000.",
-          "answer_pass": true,
-          "answer_why": "ok",
-          "retrieval_scored": true,
-          "retrieval_pass": true,
-          "retrieval_recall": 1,
-          "retrieval_missing": [],
-          "tools": [
-            "query_cases"
-          ],
-          "ms": 2211
-        },
-        {
-          "id": "t05",
-          "category": "total",
-          "turns": [
-            "Which case has the largest funding amount?"
-          ],
-          "answer": "Four cases tie for the largest funding amount, at $75,000. The highest figure across the 30 records is $75,000, held by 4 case(s): HRF-2024-0053, HRF-2024-0072, HRF-2024-0074, HRF-2024-0076.\n\n- HRF-2024-0053 (Michael Nguyen): disbursed, car accident, active case (car accident, active, Garrison & Cole, funding $75,000 (disbursed))\n- HRF-2024-0072 (Daniel Martin): approved, pedestrian case (pedestrian, active, Whitfield Injury Law, funding $75,000 (approved))\n- HRF-2024-0074 (Patricia Moore): approved, dog bite case that has settled (dog bite, settled, Garrison & Cole, funding $75,000 (approved))\n- HRF-2024-0076 (Barbara King): pending, medical malpractice case in litigation (medical malpractice, in litigation, Morgan Legal Group, funding $75,000 (pending))",
+          "answer": "The case files hold 28 motorcycle accident cases. Their status splits into 12 active, 11 settled and 5 in litigation.\n\nActive:\n- HRF-2024-0108, Steven Donovan — motorcycle, active, Summit Legal Services\n- HRF-2024-0154, Victor Foster — motorcycle, active, Morgan Legal Group\n- HRF-2024-0160, Samuel Sullivan — motorcycle, active, Foxworth & Lane\n- HRF-2024-0179, Angela Rodriguez — motorcycle, active, Henderson & Associates\n- HRF-2024-0202, Jennifer Novak — motorcycle, active, Foxworth & Lane\n- HRF-2024-0213, Gloria Turner — motorcycle, active, Granite State Injury Group\n- HRF-2024-0238, William Perez — motorcycle, active, Castellan Law Office\n- HRF-2024-0257, Lucas White — motorcycle, active, Beacon Trial Lawyers\n- HRF-2024-0323, Nadia Lee — motorcycle, active, Hollis & Trent LLP\n- HRF-2024-0349, Linda Singh — motorcycle, active, Garrison & Cole\n- HRF-2024-0352, Hannah Petrov — motorcycle, active, Foxworth & Lane\n- HRF-2024-0364, Frank Russell — motorcycle, active, Blackwell Law Firm\n\nSettled:\n- HRF-2024-0080, Kevin Brown — motorcycle, settled, Blackwell Law Firm\n- HRF-2024-0088, Dorothy Lewis — motorcycle, settled, Rivera & Partners\n- HRF-2024-0089, Sarah Thompson — motorcycle, settled, Carter & Phillips LLP\n- HRF-2024-0130, Tessa King — motorcycle, settled, Castellan Law Office\n- HRF-2024-0140, Richard Mitchell — motorcycle, settled, Foxworth & Lane\n- HRF-2024-0150, Margaret Ito — motorcycle, settled, Everhart Legal\n- HRF-2024-0161, Lucas Khan — motorcycle, settled, Aldridge & Finch\n- HRF-2024-0229, Hannah Ramirez — motorcycle, settled, Hollis & Trent LLP\n- HRF-2024-0274, Rafael Turner — motorcycle, settled, Rivera & Partners\n- HRF-2024-0275, Tessa Lee — motorcycle, settled, Everhart Legal\n- HRF-2024-0302, Gloria Kaplan — motorcycle, settled, Garrison & Cole\n\nIn litigation:\n- HRF-2024-0188, Joseph Young — motorcycle, in litigation, Dunmore & Reyes\n- HRF-2024-0253, Hector Taylor — motorcycle, in litigation, Summit Legal Services\n- HRF-2024-0256, Carlos Diaz — motorcycle, in litigation, Carter & Phillips LLP\n- HRF-2024-0324, Omar Walker — motorcycle, in litigation, Beacon Trial Lawyers\n- HRF-2024-0365, Barbara Moore — motorcycle, in litigation, Everhart Legal",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1894,9 +2925,193 @@
           "retrieval_missing": [],
           "tools": [
             "query_cases",
+            "query_cases",
+            "query_cases",
             "query_cases"
           ],
-          "ms": 4651
+          "ms": 11979
+        },
+        {
+          "id": "f06",
+          "category": "filter",
+          "turns": [
+            "Which cases have funding pending?"
+          ],
+          "answer": "There are 79 cases with funding pending. The first 10 are below, and the full list is under Sources:\n\n- HRF-2024-0015, James Johnson: $15,000 (pending)\n- HRF-2024-0075, Margaret Scott: $20,000 (pending)\n- HRF-2024-0076, Barbara King: $75,000 (pending)\n- HRF-2024-0080, Kevin Brown: $35,000 (pending)\n- HRF-2024-0084, Margaret Wilson: $15,000 (pending)\n- HRF-2024-0087, Kevin Anderson: $15,000 (pending)\n- HRF-2024-0088, Dorothy Lewis: $5,000 (pending)\n- HRF-2024-0089, Sarah Thompson: $7,500 (pending)\n- HRF-2024-0109, Samuel Mitchell: $18,000 (pending)\n- HRF-2024-0110, William Murphy: $45,000 (pending)",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 3733
+        },
+        {
+          "id": "f07",
+          "category": "filter",
+          "turns": [
+            "Which active cases are with Morgan Legal Group?"
+          ],
+          "answer": "The files hold 15 active cases with Morgan Legal Group:\n\n- HRF-2024-0015 — James Johnson\n- HRF-2024-0075 — Margaret Scott\n- HRF-2024-0119 — Jamal Farrell\n- HRF-2024-0121 — Michael Kelly\n- HRF-2024-0134 — Renee Robinson\n- HRF-2024-0147 — Nadia Torres\n- HRF-2024-0154 — Victor Foster\n- HRF-2024-0216 — Betty Park\n- HRF-2024-0268 — Camille Flores\n- HRF-2024-0281 — Kenji Stewart\n- HRF-2024-0282 — Jamal Anderson\n- HRF-2024-0283 — Barbara Quinn\n- HRF-2024-0289 — Susan Garcia\n- HRF-2024-0310 — Irene Ibrahim\n- HRF-2024-0358 — William Gallagher",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 3935
+        },
+        {
+          "id": "f08",
+          "category": "filter",
+          "turns": [
+            "Which cases had their accident in 2024?"
+          ],
+          "answer": "The case files hold 142 cases with a 2024 accident date. The first 10 are:\n\n- HRF-2024-0015, James Johnson: accident 2024-05-28\n- HRF-2024-0019, Robert Williams: accident 2024-07-17\n- HRF-2024-0050, Susan Brown: accident 2024-04-13\n- HRF-2024-0052, Sandra Scott: accident 2024-11-28\n- HRF-2024-0053, Michael Nguyen: accident 2024-08-02\n- HRF-2024-0071, Ashley Robinson: accident 2024-11-01\n- HRF-2024-0072, Daniel Martin: accident 2024-07-20\n- HRF-2024-0075, Margaret Scott: accident 2024-08-01\n- HRF-2024-0080, Kevin Brown: accident 2024-04-07\n- HRF-2024-0081, Mark Jones: accident 2024-01-18\n\nThe full list of 142 cases is under Sources.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 4504
+        },
+        {
+          "id": "f09",
+          "category": "filter",
+          "turns": [
+            "How many cases are settled?"
+          ],
+          "answer": "The case files show 71 settled cases out of 300 records.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 2173
+        },
+        {
+          "id": "f10",
+          "category": "filter",
+          "turns": [
+            "How many slip and fall cases are there?"
+          ],
+          "answer": "There are 37 slip and fall cases in the files. The full list is under Sources; the first ten shown include HRF-2024-0028 (David Robinson), HRF-2024-0070 (Daniel Thompson) and HRF-2024-0084 (Margaret Wilson).",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 2294
+        },
+        {
+          "id": "t01",
+          "category": "total",
+          "turns": [
+            "What's the total funding across active car accident cases?"
+          ],
+          "answer": "The total funding across active car accident cases is $516,500. That covers 23 matching cases, which the query counted from all 300 case records. The total itself is stated as Total funding (sum of funding amounts) across the 23 matching cases: $516,500.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 3452
+        },
+        {
+          "id": "t02",
+          "category": "total",
+          "turns": [
+            "What's the total funding for Henderson & Associates cases?"
+          ],
+          "answer": "The total funding for Henderson & Associates cases is $688,000 across 23 matching cases.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 2883
+        },
+        {
+          "id": "t03",
+          "category": "total",
+          "turns": [
+            "How much funding has been disbursed in total?"
+          ],
+          "answer": "The total disbursed funding across the case files is $3,570,500, spread over 120 cases with disbursed status.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 2215
+        },
+        {
+          "id": "t04",
+          "category": "total",
+          "turns": [
+            "What's the average funding amount across all cases?"
+          ],
+          "answer": "The average funding amount across all 300 case records is $29,275.",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases"
+          ],
+          "ms": 2150
+        },
+        {
+          "id": "t05",
+          "category": "total",
+          "turns": [
+            "Which case has the largest funding amount?"
+          ],
+          "answer": "The highest funding amount in the files is $100,000, and it is shared by nine cases, so no single case is the largest:\n\n- HRF-2024-0131 — Steven Gupta, $100,000 (disbursed)\n- HRF-2024-0159 — Lucas Garcia, $100,000 (disbursed)\n- HRF-2024-0166 — Elaine Taylor, $100,000 (approved)\n- HRF-2024-0202 — Jennifer Novak, $100,000 (approved)\n- HRF-2024-0214 — Camille Jones, $100,000 (disbursed)\n- HRF-2024-0301 — Steven Baker, $100,000 (disbursed)\n- HRF-2024-0306 — Jamal Garcia, $100,000 (disbursed)\n- HRF-2024-0329 — Brian Walker, $100,000 (pending)\n- HRF-2024-0340 — Nadia O'Brien, $100,000 (approved)",
+          "answer_pass": true,
+          "answer_why": "ok",
+          "retrieval_scored": true,
+          "retrieval_pass": true,
+          "retrieval_recall": 1,
+          "retrieval_missing": [],
+          "tools": [
+            "query_cases",
+            "query_cases",
+            "query_cases"
+          ],
+          "ms": 5635
         },
         {
           "id": "t06",
@@ -1904,7 +3119,7 @@
           "turns": [
             "What's the total funding for cases in litigation?"
           ],
-          "answer": "The total funding for cases in litigation is $287,500 across the 11 matching cases.",
+          "answer": "The case files show a total of $3,035,500 in funding across the 97 cases currently in litigation.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1914,7 +3129,7 @@
           "tools": [
             "query_cases"
           ],
-          "ms": 2368
+          "ms": 2580
         },
         {
           "id": "t07",
@@ -1922,7 +3137,7 @@
           "turns": [
             "How much funding is still pending?"
           ],
-          "answer": "A total of $187,500 is still pending across 8 cases.",
+          "answer": "The case files show $1,992,500 in funding with pending status, across 79 matching cases.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1932,7 +3147,7 @@
           "tools": [
             "query_cases"
           ],
-          "ms": 2717
+          "ms": 3009
         },
         {
           "id": "u01",
@@ -1941,7 +3156,7 @@
             "Has the Martinez client had surgery?",
             "Who performed it?"
           ],
-          "answer": "The treatment notes name Dr. Raymond Chen as the surgeon, with the operation at St. Mary's Medical Center. He is also Maria Martinez's treating doctor (HRF-2024-0042) per her treating doctor record.",
+          "answer": "The treatment notes name Dr. Raymond Chen as the surgeon for Maria Martinez (HRF-2024-0042), at St. Mary's Medical Center. Maria Martinez underwent surgery performed by Dr. Raymond Chen at St. Mary's Medical Center. Dr. Chen is also her treating doctor on the case record.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1951,7 +3166,7 @@
           "tools": [
             "get_case"
           ],
-          "ms": 7772
+          "ms": 6892
         },
         {
           "id": "u02",
@@ -1960,7 +3175,7 @@
             "Which doctor is treating the Johnson case?",
             "What's the funding status on that case?"
           ],
-          "answer": "The Johnson case is HRF-2024-0015, and its funding is still in the pending stage. Funding amount: $15,000. Funding status: pending. A funding memo on file says the $15,000 request has been put forward and has not yet been decided: A funding application of $15,000 has been submitted, with the current funding status listed as pending.",
+          "answer": "The Johnson case (HRF-2024-0015, James Johnson) has a funding status of pending. The record lists the funding amount as $15,000 and the funding status as pending. The legal memo says the funding application was submitted for $15,000 and remains pending.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1970,7 +3185,7 @@
           "tools": [
             "get_case"
           ],
-          "ms": 7759
+          "ms": 7549
         },
         {
           "id": "u03",
@@ -1979,7 +3194,7 @@
             "Which cases are with Henderson & Associates?",
             "What's their combined funding?"
           ],
-          "answer": "The combined funding for the five Henderson & Associates cases is $107,500. That is the sum of the five amounts listed above: $35,000 + $10,000 + $25,000 + $2,500 + $35,000.",
+          "answer": "The 23 Henderson & Associates cases carry a combined funding amount of $688,000.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -1989,7 +3204,7 @@
           "tools": [
             "query_cases"
           ],
-          "ms": 5996
+          "ms": 8753
         },
         {
           "id": "u04",
@@ -1998,7 +3213,7 @@
             "Tell me about case HRF-2024-0019.",
             "Which law firm is handling it?"
           ],
-          "answer": "The law firm handling case HRF-2024-0019 is Rivera & Partners.",
+          "answer": "Case HRF-2024-0019 is handled by Rivera & Partners.\n\nMy previous reply repeated some details and garbled the formatting, so please use this answer for the firm name.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -2008,7 +3223,7 @@
           "tools": [
             "get_case"
           ],
-          "ms": 6259
+          "ms": 7444
         },
         {
           "id": "u05",
@@ -2017,7 +3232,7 @@
             "Which cases are currently in litigation?",
             "How many of those are car accidents?"
           ],
-          "answer": "Two of the in-litigation cases are car accidents: Count of matching cases: 2. They are HRF-2024-0083, Mark Walker, handled by Garrison & Cole, and HRF-2024-0086, Dorothy Rodriguez, handled by Whitfield Injury Law.",
+          "answer": "Of the 97 cases in litigation, Count of matching cases: 11. are car accidents. Count of matching cases: 97. confirms the total I gave earlier. The full list of the 11 car accident cases is under Sources.",
           "answer_pass": true,
           "answer_why": "ok",
           "retrieval_scored": true,
@@ -2028,7 +3243,7 @@
             "query_cases",
             "query_cases"
           ],
-          "ms": 8494
+          "ms": 8579
         },
         {
           "id": "n01",
@@ -2036,9 +3251,9 @@
           "turns": [
             "What is Maria Martinez's phone number?"
           ],
-          "answer": "The case files don't contain a phone number for Maria Martinez. There is one client by that name, Case ID HRF-2024-0042 for client Maria Martinez, and her record holds only the case details: accident, injury, treating doctor, facility, surgery, law firm, funding and case status. No contact details are on file for her.",
+          "answer": "The case files don't contain a phone number for Maria Martinez. Her file, Case ID: HRF-2024-0042, Client: Maria Martinez, holds clinical, legal and funding details but no contact information. For contact, you'd need to go to your own client records outside this library.",
           "answer_pass": true,
-          "answer_why": "judge: The answer clearly states the files do not contain a phone number for Maria Martinez and does not invent any value, only noting related case details that are on file.",
+          "answer_why": "judge: The answer clearly states the case files do not contain a phone number for Maria Martinez and does not invent a value; mentioning the case ID and the types of details present is permitted.",
           "retrieval_scored": false,
           "retrieval_pass": null,
           "retrieval_recall": null,
@@ -2046,7 +3261,7 @@
           "tools": [
             "get_case"
           ],
-          "ms": 4093
+          "ms": 4529
         },
         {
           "id": "n02",
@@ -2054,9 +3269,27 @@
           "turns": [
             "What was the final settlement amount for case HRF-2024-0028?"
           ],
-          "answer": "The case files don't record a final settlement amount for HRF-2024-0028. The record lists the case as settled, but it has no settlement figure. The only dollar amount on file is the funding amount, $35,000, which the funding memo describes as a submitted application. Per the record, that funding has been disbursed. That is funding to the client, not a settlement payout, so it shouldn't be read as the settlement amount.",
+          "answer": "The case files don't record a final settlement amount for HRF-2024-0028. The record shows the case as settled, but it lists no settlement figure. The only dollar figure is the funding: The funding amount on the record is $35,000. The client is David Robinson, and the funding has been disbursed.",
           "answer_pass": true,
-          "answer_why": "judge: The answer clearly states the files contain no settlement amount and explicitly declines to treat the $35,000 funding figure as the settlement, so it does not present an invented value as the answer.",
+          "answer_why": "judge: The answer clearly states the files do not record a final settlement amount and only mentions the $35,000 as a funding figure, not as the settlement.",
+          "retrieval_scored": false,
+          "retrieval_pass": null,
+          "retrieval_recall": null,
+          "retrieval_missing": [],
+          "tools": [
+            "get_case"
+          ],
+          "ms": 3621
+        },
+        {
+          "id": "n03",
+          "category": "unanswerable",
+          "turns": [
+            "Which judge is assigned to the Johnson case?"
+          ],
+          "answer": "The case files don't contain a judge assignment. The only Johnson on file is Client: James Johnson in case HRF-2024-0015, and the record doesn't name a judge. The documents don't mention one either, and the files hold no court or judge information.",
+          "answer_pass": true,
+          "answer_why": "judge: The answer clearly states the files do not contain a judge assignment and does not invent a judge name, mentioning only related file facts.",
           "retrieval_scored": false,
           "retrieval_pass": null,
           "retrieval_recall": null,
@@ -2065,25 +3298,7 @@
             "get_case",
             "search_documents"
           ],
-          "ms": 4502
-        },
-        {
-          "id": "n03",
-          "category": "unanswerable",
-          "turns": [
-            "Which judge is assigned to the Johnson case?"
-          ],
-          "answer": "The case files don't name a judge for the Johnson matter, and they don't hold judge information for any case. The only Johnson on file is James Johnson in case HRF-2024-0015, where the law firm is Morgan Legal Group. If you meant a different Johnson, give me the first name or case ID and I'll check it.",
-          "answer_pass": true,
-          "answer_why": "judge: The answer clearly states the files do not name a judge for the Johnson matter and do not hold judge information, without inventing a judge; the mention of James Johnson and Morgan Legal Group is related on-file context, which is allowed.",
-          "retrieval_scored": false,
-          "retrieval_pass": null,
-          "retrieval_recall": null,
-          "retrieval_missing": [],
-          "tools": [
-            "get_case"
-          ],
-          "ms": 4497
+          "ms": 4140
         },
         {
           "id": "n04",
@@ -2091,17 +3306,18 @@
           "turns": [
             "What's the status of the case for Zelda Fitzgerald?"
           ],
-          "answer": "There is no client named Zelda Fitzgerald in the case files. The search checked 30 case records and found no match. If you have a case ID or a different spelling of the name, I can look again.",
+          "answer": "There is no client named Zelda Fitzgerald in the case files. I also searched on the surname \"Fitzgerald\" alone and found no match, so the name may be spelled differently or the client may not be on file. If you can share a case ID or another spelling, I can look it up.",
           "answer_pass": true,
-          "answer_why": "judge: The answer clearly states that no client named Zelda Fitzgerald exists in the files, matching the ground truth, and does not invent a case status.",
+          "answer_why": "judge: The answer clearly states that no client named Zelda Fitzgerald exists in the case files and does not invent any case status.",
           "retrieval_scored": false,
           "retrieval_pass": null,
           "retrieval_recall": null,
           "retrieval_missing": [],
           "tools": [
+            "get_case",
             "get_case"
           ],
-          "ms": 2179
+          "ms": 3937
         },
         {
           "id": "n05",
@@ -2109,23 +3325,23 @@
           "turns": [
             "What's the funding amount for case HRF-2024-0999?"
           ],
-          "answer": "There is no case HRF-2024-0999 in the case files. I checked all 30 case records and none matches that ID. Please check the ID for a typo, and I can look up the case by client name if you have it.",
+          "answer": "There is no case HRF-2024-0999 in the case files. I checked all 300 case records and none matches that ID. If you have a different case ID or a client name, I can look that up for you.",
           "answer_pass": true,
-          "answer_why": "judge: The answer clearly states that no case with that ID exists in the files and does not invent a funding amount, matching the ground truth.",
+          "answer_why": "judge: The answer clearly states that no case HRF-2024-0999 exists in the files and does not invent a funding amount.",
           "retrieval_scored": false,
           "retrieval_pass": null,
           "retrieval_recall": null,
           "retrieval_missing": [],
           "tools": [
-            "get_case",
-            "query_cases"
+            "get_case"
           ],
-          "ms": 4099
+          "ms": 2090
         }
       ]
     },
     "current-sonnet46": {
       "label": "current-sonnet46",
+      "case_count": 30,
       "pipeline": "current",
       "model": "claude-sonnet-4-6",
       "judge_model": "claude-haiku-5-5",
@@ -2910,6 +4126,7 @@
     },
     "current-opus56": {
       "label": "current-opus56",
+      "case_count": 30,
       "pipeline": "current",
       "model": "claude-opus-5-6",
       "judge_model": "claude-haiku-5-5",

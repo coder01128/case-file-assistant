@@ -6,10 +6,12 @@
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { wilson } from './grade.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
+// Runs on the original 30-case library are kept in results/30-cases
 const load = (name) => {
-  const f = join(here, 'results', `${name}.json`);
+  const f = [`${name}.json`, `30-cases/${name}.json`].map((n) => join(here, 'results', n)).find(existsSync) ?? '';
   return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null;
 };
 const runs = { baseline: load('baseline'), current: load('current') };
@@ -17,7 +19,7 @@ const runs = { baseline: load('baseline'), current: load('current') };
 for (const extraName of process.argv.slice(2)) runs[extraName] = load(extraName);
 
 const slim = (run) => run && {
-  label: run.label, pipeline: run.pipeline, model: run.model, judge_model: run.judge_model,
+  label: run.label, case_count: run.case_count ?? 30, pipeline: run.pipeline, model: run.model, judge_model: run.judge_model,
   run_at: run.run_at, git_commit: run.git_commit, overall: run.overall, by_category: run.by_category,
   latency_ms: run.latency_ms, cost_usd: run.cost_usd,
   results: run.results.map((r) => ({
@@ -31,21 +33,21 @@ const slim = (run) => run && {
 
 // The larger checks: totals only, the answers stay in their own files
 const brief = (run) => run && { label: run.label, model: run.model, run_at: run.run_at, repeat: run.repeat ?? 1, overall: run.overall,
-  stability: run.stability, by_category: run.by_category, latency_ms: run.latency_ms, cost_usd: run.cost_usd,
+  answers_ci95: wilson(run.overall.answer_pass, run.overall.questions), stability: run.stability, by_category: run.by_category, latency_ms: run.latency_ms, cost_usd: run.cost_usd,
   fails: run.results.filter((r) => !r.answer.pass).map((r) => ({ id: r.id, question: r.turns.join(' → '), answer: r.answers.at(-1), why: r.answer.why })) };
 const holdout = load('holdout-claude-haiku-5-5');
 const checks = {
-  generated: brief(load('generated-current')), generated_before: brief(load('generated-before')),
+  generated: brief(load('generated-current')),
   docs: brief(load('docs-current')),
   holdout: holdout && { model: holdout.model, passed: holdout.passed, total: holdout.total,
     fails: holdout.results.filter((r) => !r.pass).map((r) => ({ id: r.id, question: r.turns.join(' → '), answer: r.answer, why: r.notes.join('; ') })) },
   grader: load('grader-validation')?.table,
 };
 
-const summary = { generated_at: new Date().toISOString(), checks, runs: Object.fromEntries(Object.entries(runs).filter(([, v]) => v).map(([k, v]) => [k, slim(v)])) };
+const summary = { generated_at: new Date().toISOString(), case_count: runs.current.case_count, checks, runs: Object.fromEntries(Object.entries(runs).filter(([, v]) => v).map(([k, v]) => [k, slim(v)])) };
 writeFileSync(join(here, 'results', 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
 
-const cols = Object.keys(summary.runs);
+const cols = Object.keys(summary.runs).filter((c) => summary.runs[c].case_count !== 30);
 const cell = (s, kind) => {
   if (!s) return '–';
   if (kind === 'answer') return `${s.answer_pass}/${s.questions} (${s.answer_pct}%)`;

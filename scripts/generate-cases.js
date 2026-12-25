@@ -1,4 +1,5 @@
-// Generates 30 synthetic case files → scripts/cases.json
+// Generates 300 synthetic case files → scripts/cases.json
+// The first 30 are the original library, unchanged; more-cases.js adds the rest.
 // Deterministic: a fixed seed means every run produces byte-identical output,
 // so the committed cases.json, the database and the eval answers always agree.
 //
@@ -9,9 +10,10 @@ import { writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import {
-  ACCIDENT_TYPES, LAW_FIRMS, DOCTORS, FACILITIES,
+  ACCIDENT_TYPES, LAW_FIRMS as ALL_LAW_FIRMS, DOCTORS as ALL_DOCTORS, FACILITIES as ALL_FACILITIES,
   SURGERY_STATUSES, FUNDING_STATUSES, CASE_STATUSES,
 } from '../lib/vocab.js';
+import { moreCases, originalFacts } from './more-cases.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const seedArg = process.argv.indexOf('--seed');
@@ -28,6 +30,10 @@ function mulberry32(a) {
 }
 const rand = mulberry32(SEED);
 const pick = (arr) => arr[Math.floor(rand() * arr.length)];
+// The original 30 cases only ever used the first 10 doctors, 10 facilities and 8 firms
+const DOCTORS = ALL_DOCTORS.slice(0, 10);
+const FACILITIES = ALL_FACILITIES.slice(0, 10);
+const LAW_FIRMS = ALL_LAW_FIRMS.slice(0, 8);
 
 const firstNames = [
   'Sarah', 'Robert', 'Jennifer', 'Michael', 'Linda', 'David', 'Patricia',
@@ -267,13 +273,16 @@ function generateCases() {
     return {
       ...c,
       detail_level: _detail,
+      facts: originalFacts(documents),
       documents,
       narrative: documents.map((d) => d.text).join('\n\n'),
     };
   });
 }
 
-const cases = generateCases();
+const TOTAL = 300;
+const original = generateCases();
+const cases = [...original, ...moreCases({ rand, count: TOTAL - original.length, usedNames, injuryTemplates })];
 const outPath = join(here, 'cases.json');
 writeFileSync(outPath, JSON.stringify(cases, null, 2) + '\n');
 console.log(`Generated ${cases.length} cases (seed ${SEED}) → ${outPath}`);

@@ -57,7 +57,7 @@
       <a class="btn-ghost" href="/" data-testid="back-link">← Back to the assistant</a>
     </div>
 
-    <p>37 questions with expected answers computed from <code>scripts/cases.json</code>: single facts, filters, totals, follow-ups and questions the files cannot answer.
+    <p>300 synthetic case files (1,096 documents). 37 hand-written questions with expected answers computed from <code>scripts/cases.json</code>: single facts, filters, totals, follow-ups and questions the files cannot answer.
       <strong>Retrieval</strong> passes when the evidence the answer needs (for every case involved) reached the model.
       <strong>Answer</strong> passes when the final answer is right: values are matched as text; for case lists and numbers a small model reads which cases or figure the answer gives, without seeing the expected result, and code compares them. A small LLM judge handles "the files don't hold this" questions.</p>
 
@@ -107,19 +107,18 @@
         const el = document.getElementById('ablation');
         el.hidden = false;
         const perQ = (r) => r.cost_usd.pipeline / r.overall.questions;
-        el.innerHTML = `<strong>Design or model?</strong> The new pipeline was also run on the original model (<code>${esc(abl.model)}</code>): ` +
+        el.innerHTML = `<strong>Design or model?</strong> On the first version of this library (30 cases), the new pipeline was also run on the original model (<code>${esc(abl.model)}</code>): ` +
           `answers ${abl.overall.answer_pass}/${abl.overall.questions}, retrieval ${abl.overall.retrieval_pass}/${abl.overall.retrieval_scored}. ` +
           `So the gain comes from tool routing, structured records and exact search, not from the model.` +
-          (opus && c ? ` On <code>${esc(opus.model)}</code> it scores ${opus.overall.answer_pass}/${opus.overall.questions} too, at $${perQ(opus).toFixed(4)} a question; ` +
-            `the live site runs <code>${esc(c.model)}</code> at $${perQ(c).toFixed(4)} a question.` : '');
+          (opus && c ? ` On <code>${esc(opus.model)}</code> it scored ${opus.overall.answer_pass}/${opus.overall.questions} too, at $${perQ(opus).toFixed(4)} a question. ` +
+            `The live site runs <code>${esc(c.model)}</code> at $${perQ(c).toFixed(4)} a question.` : '');
       }
-      const g = s.checks?.generated, gb = s.checks?.generated_before;
+      const g = s.checks?.generated;
       if (g) {
         document.getElementById('large').hidden = false;
-        const st = g.stability;
         document.getElementById('large-intro').textContent =
-          `${st.questions} questions generated from the case data (every field, filter value and case), each asked ${g.repeat} times. ` +
-          `${st.passed_every_run} passed every time (95% interval ${st.passed_every_run_ci95[0]}–${st.passed_every_run_ci95[1]}%).`;
+          `${g.overall.questions} questions generated from the case data: every field, filter value and case. ` +
+          `${g.overall.answer_pass} answered correctly (${g.overall.answer_pct}%, 95% interval ${g.answers_ci95[0]}–${g.answers_ci95[1]}%).`;
         const n = (p, q) => q ? `${p}/${q}` : 'n/a';
         let h = '<thead><tr><th>Category</th><th>Answers correct</th><th>Retrieval</th><th>Every case or total cited</th></tr></thead><tbody>';
         for (const [k, x] of [...Object.entries(g.by_category), ['all', g.overall]]) {
@@ -129,10 +128,10 @@
         document.getElementById('large-table').innerHTML = h + '</tbody>';
         const { docs, holdout, grader } = s.checks;
         document.getElementById('large-notes').innerHTML = [
-          gb && `Before the citation prompt change, the same questions scored ${gb.overall.answer_pass}/${gb.overall.questions} on answers and ${gb.overall.citation_pct}% on citations (one run); now ${g.overall.citation_pct}%.`,
+          'Lists of up to 25 cases must be complete. Longer ones must give the exact count, name only matching cases and say they are partial; the page shows every match under Sources.',
           docs && `Document-only questions: ${docs.overall.answer_pass}/${docs.overall.questions}.`,
           holdout && `Held-out questions: ${holdout.passed}/${holdout.total}.`,
-          grader && `The grader itself was tested on ${grader.correct.answers} answers reviewed as correct (${grader.correct.right_verdict} passed) and ${grader.swap.answers + grader.drop.answers + grader.figure.answers} with an error put in (${grader.swap.right_verdict + grader.drop.right_verdict + grader.figure.right_verdict} caught).`,
+          grader && `The grader itself was tested on ${grader.correct.answers} answers an independent text check also finds correct (${grader.correct.right_verdict} passed) and ${grader.swap.answers + grader.drop.answers + grader.figure.answers} with an error put in (${grader.swap.right_verdict + grader.drop.right_verdict + grader.figure.right_verdict} caught).`,
           'The generated questions follow templates and the files are synthetic, so near-100% shows reliability on this data, not performance on messy real files.',
         ].filter(Boolean).map(esc).join(' ');
         const fails = [...g.fails, ...(holdout?.fails || []), ...(docs?.fails || [])];

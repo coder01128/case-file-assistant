@@ -4,7 +4,7 @@
 //   node evals/run.js --pipeline current    (run after: node scripts/seed-database.js)
 //   node evals/run.js --set docs           (document-only questions; label defaults to docs-<pipeline>)
 //   node evals/run.js --set generated --repeat 3   (large generated set, each question asked 3 times)
-//   options: --only s01,t05   --concurrency 4   --label my-run
+//   options: --db local (in-memory copy of the database, see local-db.js)   --only s01,t05   --concurrency 4   --label my-run
 //
 // Writes evals/results/<label or pipeline>.json. Never prints keys.
 
@@ -13,7 +13,7 @@ import { writeFileSync, mkdirSync } from 'fs';
 import { execSync } from 'child_process';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { QUESTIONS, DOC_QUESTIONS } from './questions.js';
+import { CASES, QUESTIONS, DOC_QUESTIONS } from './questions.js';
 import { GENERATED_QUESTIONS } from './generated.js';
 import { gradeAnswer, gradeRetrieval, gradeCitations, extractCitations, JUDGE_MODEL, summarize, stability } from './grade.js';
 import { totalCost, addUsage } from '../lib/pricing.js';
@@ -34,6 +34,10 @@ const label = arg('label', set === 'main' ? pipelineName : `${set}-${pipelineNam
 const mod = pipelineName === 'baseline'
   ? await import('./baseline-pipeline.js')
   : await import('../lib/pipeline.js');
+
+// --db local: a copy of the database in memory, so new case files can be tested before they go live
+const db = arg('db', 'live');
+if (db === 'local') mod.setSupabase(await (await import('./local-db.js')).localSupabase({ legacy: pipelineName === 'baseline' }));
 
 const selected = only.length ? SET.filter((q) => only.includes(q.id)) : SET;
 const questions = Array.from({ length: repeat }, (_, a) => selected.map((q) => ({ ...q, attempt: a + 1 }))).flat();
@@ -101,6 +105,8 @@ const out = {
   repeat,
   model: mod.BASELINE_MODEL || mod.MODEL,
   judge_model: JUDGE_MODEL,
+  case_count: CASES.length,
+  database: db,
   run_at: new Date().toISOString(),
   git_commit: (() => { try { return execSync('git rev-parse --short HEAD').toString().trim(); } catch { return null; } })(),
   overall: summarize(results),

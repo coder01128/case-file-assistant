@@ -10,6 +10,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { CASES, evidencePatterns } from './questions.js';
 import { addUsage } from '../lib/pricing.js';
 import { extractClaims } from './extract.js';
+import { ROW_CAP } from '../lib/tools.js';
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 5 });
 export const JUDGE_MODEL = 'claude-haiku-5-5';
@@ -28,6 +29,8 @@ function numbersIn(text) {
     if (m[2]) n *= 1000;
     if (!Number.isNaN(n)) nums.push(n);
   }
+  const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+  for (const m of clean.toLowerCase().matchAll(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](one|two|three|four|five|six|seven|eight|nine))?\b/g)) nums.push(TENS[m[1]] + (WORDS[m[2]] ?? 0));
   for (const m of clean.toLowerCase().matchAll(/\b([a-z]+)\b/g)) if (m[1] in WORDS) nums.push(WORDS[m[1]]);
   return nums;
 }
@@ -46,8 +49,17 @@ function evidenceFor(q, id) {
   return pats.map((p) => p.toLowerCase());
 }
 
+// Lists longer than this are answered with the exact count and a sample (see
+// ROW_CAP in lib/tools.js); the page shows the rest.
+const LONG_LIST = ROW_CAP;
+export const isLong = (e) => e.type === 'set' && e.ids.length > LONG_LIST;
+
 export function gradeRetrieval(q, retrieved) {
   if (!q.required_cases?.length) return { scored: false };
+  // Counts, totals and rankings are computed over every matching row, so a row
+  // counts even if only the computed line reached the model. For lists and
+  // single facts the row itself must have reached it.
+  if (!(q.expect.type.startsWith('number') || q.citation_text || isLong(q.expect))) retrieved = retrieved.filter((r) => r.shown !== false);
   const found = [];
   const missing = [];
   for (const id of q.required_cases) {
@@ -55,6 +67,7 @@ export function gradeRetrieval(q, retrieved) {
     const hit = retrieved.some((r) => r.case_id === id && pats.some((p) => r.text.toLowerCase().includes(p)));
     (hit ? found : missing).push(id);
   }
+  if (q.expect.type === 'sample') return { scored: true, pass: found.length >= q.expect.min, recall: Math.min(1, found.length / q.expect.min), missing: [] };
   const recall = found.length / q.required_cases.length;
   return { scored: true, pass: missing.length === 0, recall, missing };
 }
@@ -62,13 +75,24 @@ export function gradeRetrieval(q, retrieved) {
 export async function gradeAnswer(q, answer, usageAcc) {
   const e = q.expect;
   const text = answer || '';
-  if (!['set', 'number', 'number_and_set'].includes(e.type)) {
+  if (!['set', 'number', 'number_and_set', 'sample'].includes(e.type)) {
     const g = e.type === 'unanswerable' ? await judgeUnanswerable(q, text, usageAcc) : gradeText(q, text);
     return { ...g, strict_pass: g.pass };
   }
   const strict_pass = gradeText(q, text).pass;
   const claims = await extractClaims(q.turns.join('\n(follow-up) '), text, usageAcc);
   const why = [];
+  if (isLong(e) || e.type === 'sample') {
+    // Every case named must be right. A long list must also give the exact
+    // count and say it is partial; a document search must find at least `min`.
+    const wrong = claims.cases.filter((id) => !e.ids.includes(id) && !e.optional?.includes(id));
+    if (wrong.length) why.push(`wrongly listed [${wrong.join(', ')}]`);
+    if (isLong(e)) {
+      if (!numbersIn(text).includes(e.ids.length)) why.push(`exact count ${e.ids.length} not given`);
+      if (claims.cases.length < e.ids.length && !/\b(full list|first \w+|sources|sample|showing|more|examples?|include|including)\b/i.test(text)) why.push('sample not marked as partial');
+    } else if (claims.cases.length - wrong.length < e.min) why.push(`named ${claims.cases.length - wrong.length} right cases, needs ${e.min}`);
+    return { pass: why.length === 0, why: why.join('; ') || 'ok', strict_pass, claims };
+  }
   if (e.type === 'number') {
     const tol = e.tolerance ?? 0.001;
     if (claims.figure === null || !e.values.some((v) => Math.abs(claims.figure - v) <= tol)) why.push(`expected ${e.values.join(' or ')}; answer gives ${claims.figure}`);
@@ -76,7 +100,7 @@ export async function gradeAnswer(q, answer, usageAcc) {
   if (e.type === 'number_and_set' && !numberPresent(e, text)) why.push(`expected ${e.values.join(' or ')} in the answer`);
   if (e.type !== 'number') {
     const missing = e.ids.filter((id) => !claims.cases.includes(id));
-    const extra = claims.cases.filter((id) => !e.ids.includes(id));
+    const extra = claims.cases.filter((id) => !e.ids.includes(id) && !e.optional?.includes(id));
     if (missing.length || extra.length) why.push(`missing [${missing.join(', ')}] extra [${extra.join(', ')}]`);
   }
   return { pass: why.length === 0, why: why.join('; ') || 'ok', strict_pass, claims };
@@ -102,7 +126,7 @@ export function gradeText(q, text) {
     if (!ok) return { pass: false, why: `expected ${e.values.join(' or ')}; saw ${[...new Set(nums)].slice(0, 8).join(', ') || 'no numbers'}` };
     if (e.type === 'number') return { pass: true, why: 'ok' };
   }
-  if (e.type === 'set' || e.type === 'number_and_set') {
+  if (e.type === 'set' || e.type === 'number_and_set' || e.type === 'sample') {
     const mentioned = mentionedIds(text);
     const missing = e.ids.filter((id) => !mentioned.has(id));
     const extra = [...idsInText(text)].filter((id) => !e.ids.includes(id));
@@ -174,7 +198,7 @@ export function extractCitations(result) {
 // Unanswerable questions and runs without citations data are not scored.
 export function gradeCitations(q, citations) {
   if (!citations || q.expect.type === 'unanswerable') return { scored: false };
-  const relevant = new Set([...(q.required_cases || []), ...(q.expect.ids || [])]);
+  const relevant = new Set([...(q.required_cases || []), ...(q.expect.ids || []), ...(q.expect.optional || [])]);
   const bound = citations.filter((c) => c.case_id);
   const onTarget = bound.filter((c) => relevant.has(c.case_id)).length;
   const base = { scored: true, count: citations.length, bound: bound.length, on_target: onTarget,
@@ -186,8 +210,9 @@ export function gradeCitations(q, citations) {
     const bad = q.citation_text.filter((pats) => !citations.some((c) => pats.every((p) => new RegExp(p, 'i').test(c.cited_text || ''))));
     return { ...base, pass: !bad.length, recall: 1 - bad.length / q.citation_text.length, unsupported: bad.map((b) => `(${b.join(' + ')})`) };
   }
-  if (q.expect.type === 'number') {
-    const ok = citations.some((c) => q.expect.values.some((v) => numbersIn(c.cited_text || '').some((n) => Math.abs(n - v) <= (q.expect.tolerance ?? 0.001))));
+  if (q.expect.type === 'number' || isLong(q.expect)) {
+    const values = q.expect.values ?? [q.expect.ids.length];
+    const ok = citations.some((c) => values.some((v) => numbersIn(c.cited_text || '').some((n) => Math.abs(n - v) <= (q.expect.tolerance ?? 0.001))));
     return { ...base, pass: ok, recall: ok ? 1 : 0, unsupported: ok ? [] : ['(number)'] };
   }
   const need = q.expect.ids || q.required_cases || [];
@@ -196,6 +221,10 @@ export function gradeCitations(q, citations) {
     const pats = evidenceFor(q, id);
     return !citations.some((c) => namesCase(c, id) && pats.some((p) => (c.cited_text || '').toLowerCase().includes(p)));
   });
+  if (q.expect.type === 'sample') {
+    const ok = need.length - unsupported.length;
+    return { ...base, pass: ok >= q.expect.min, recall: Math.min(1, ok / q.expect.min), unsupported: ok >= q.expect.min ? [] : [`(${ok} of ${q.expect.min} supported)`] };
+  }
   return { ...base, pass: unsupported.length === 0, recall: (need.length - unsupported.length) / need.length, unsupported };
 }
 

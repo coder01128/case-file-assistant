@@ -155,7 +155,7 @@
     <header>
       <div>
         <h1>Case File Assistant</h1>
-        <p>Questions about 30 synthetic personal injury case files. Every answer shows how it was found.</p>
+        <p>Questions about 300 synthetic personal injury case files. Every answer shows how it was found.</p>
       </div>
       <div class="header-actions">
         <a class="btn-ghost" href="/evals.html" data-testid="evals-link">Eval scores</a>
@@ -351,7 +351,8 @@
       const kind = s.kind === 'document' ? s.doc_label : s.kind === 'record' ? 'Structured record' : 'Query result';
       const sim = typeof s.similarity === 'number' ? ` · similarity ${s.similarity.toFixed(3)}` : '';
       const rows = s.kind === 'query' || s.kind === 'record';
-      const blocks = s.blocks.map((t, i) => `<span class="blk" data-i="${i}">${esc(t)}</span>`).join(rows ? '' : ' ');
+      const blocks = s.blocks.map((t, i) => `<span class="blk" data-i="${i}">${esc(t)}</span>`).join(rows ? '' : ' ') +
+        (s.more_rows && s.more_rows.length ? `<span class="blk"><strong>The other ${s.more_rows.length} matching cases</strong></span>` + s.more_rows.map((t) => `<span class="blk">${esc(t)}</span>`).join('') : '');
       return `<div class="source-card" data-testid="source-card" data-source="${esc(s.id)}" id="src-${n}-${esc(s.id.replace(/[^a-z0-9]/gi, '-'))}">` +
         `<button type="button" class="source-head" aria-expanded="false">` +
           `<span class="source-title">${num ? `<span class="source-num">${num}</span>` : ''}${esc(s.title)}</span>` +

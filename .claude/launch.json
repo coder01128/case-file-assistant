@@ -1,6 +1,22 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "local", "runtimeExecutable": "node", "runtimeArgs": ["scripts/local-server.js"], "port": 3000 }
+    {
+      "name": "local",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/local-server.js"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "local-db",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/local-server.js",
+        "--local-db"
+      ],
+      "port": 3000
+    }
   ]
 }

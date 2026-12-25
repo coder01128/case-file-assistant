@@ -16,24 +16,22 @@ import 'dotenv/config';
 import { readFileSync, writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { answerQuestion, MODEL } from '../lib/pipeline.js';
-import { extractClaims } from './extract.js';
-import { judgeUnanswerable } from './grade.js';
+import { answerQuestion, setSupabase, MODEL } from '../lib/pipeline.js';
+import { gradeAnswer, judgeUnanswerable } from './grade.js';
+import { localSupabase } from './local-db.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const raw = JSON.parse(readFileSync(join(here, '..', 'scripts', 'cases.json'), 'utf8'));
 const C = raw.cases || raw;
 const by = (f) => C.filter(f);
+const WORDS_1_9 = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 const ids = (rows) => rows.map((c) => c.case_id);
 const money = (n) => n.toLocaleString('en-US');
 const fund = C.map((c) => c.funding_amount).sort((a, b) => a - b);
-const median = (fund[14] + fund[15]) / 2;
-const latest = [...C].sort((a, b) => b.accident_date.localeCompare(a.accident_date))[0];
-const months = (c) => {
-  const p = c.documents.find((d) => d.doc_type === 'prognosis');
-  const m = p && p.text.match(/estimated (\d+) months/);
-  return m ? Number(m[1]) : null;
-};
+const median = (fund[fund.length / 2 - 1] + fund[fund.length / 2]) / 2;
+const lastDate = C.map((c) => c.accident_date).sort().at(-1);
+const latest = by((c) => c.accident_date === lastDate);
+const months = (c) => c.facts.months?.value ?? null;
 const withMonths = C.filter((c) => months(c) != null);
 const longest = Math.max(...withMonths.map(months));
 const longestCases = withMonths.filter((c) => months(c) === longest);
@@ -48,6 +46,7 @@ for (const c of C) fundByType[c.accident_type] = (fundByType[c.accident_type] ||
 const topType = Object.entries(fundByType).sort((a, b) => b[1] - a[1])[0];
 const kb = C.find((c) => c.client_name === 'Kevin Brown');
 const ld = C.find((c) => c.client_name === 'Lisa Davis');
+const browns = by((c) => c.client_name.endsWith(' Brown'));
 const sharma = by((c) => c.treating_doctor === 'Dr. Priya Sharma');
 
 // check: 'ids' = every listed case ID must appear and no other case ID;
@@ -75,21 +74,23 @@ const Q = [
   { id: 'h11', q: 'How many accidents happened in the first half of 2023?',
     expect: String(by((c) => c.accident_date >= '2023-01-01' && c.accident_date <= '2023-06-30').length),
     all: [`\\b${by((c) => c.accident_date >= '2023-01-01' && c.accident_date <= '2023-06-30').length}\\b`] },
-  { id: 'h12', q: 'What is the most recent accident on file?', expect: `${latest.client_name} ${latest.case_id} ${latest.accident_date}`, ids: [latest.case_id] },
+  { id: 'h12', q: 'What is the most recent accident on file?', expect: `${latest.map((c) => `${c.client_name} ${c.case_id}`).join(', ')} ${lastDate}`, ids: ids(latest) },
   // no aggregate for these
   { id: 'h13', q: 'What is the median funding amount?', expect: `$${money(median)}`, all: [money(median)] },
   { id: 'h14', q: "What's the gap between the largest and smallest funding amounts?", expect: `$${money(fund.at(-1) - fund[0])}`, all: [money(fund.at(-1) - fund[0])] },
   // cross-field
   { id: 'h15', q: 'Which settled cases involved a completed surgery?', expect: 'settled AND surgery completed', ids: ids(by((c) => c.case_status === 'settled' && c.surgery_status === 'completed')) },
   { id: 'h16', q: "How many of Dr. Raymond Chen's patients have settled?", expect: String(by((c) => c.treating_doctor === 'Dr. Raymond Chen' && c.case_status === 'settled').length),
-    all: [`\\b(${by((c) => c.treating_doctor === 'Dr. Raymond Chen' && c.case_status === 'settled').length}|one)\\b`] },
+    all: [`\\b(${by((c) => c.treating_doctor === 'Dr. Raymond Chen' && c.case_status === 'settled').length}|${WORDS_1_9[by((c) => c.treating_doctor === 'Dr. Raymond Chen' && c.case_status === 'settled').length]})\\b`] },
   // typo, ambiguity
   { id: 'h17', q: 'what facility was kevn brown treated at', expect: `${kb.medical_facility} (${kb.case_id})`, all: [kb.medical_facility.replace(/[.]/g, '.')] },
-  { id: 'h18', q: "What's the funding amount on the Brown case?", expect: 'Ambiguous: Susan Brown and Kevin Brown; should ask or give both',
-    all: ['Susan Brown', 'Kevin Brown'] },
+  { id: 'h18', q: "What's the funding amount on the Brown case?", expect: `Ambiguous: ${browns.length} clients called Brown; should name them and ask`,
+    all: browns.map((c) => c.client_name) },
   // document-only
   { id: 'h19', q: 'Which client is expected to need the longest treatment, according to the prognosis reports?',
-    expect: `${longestCases.map((c) => `${c.client_name} ${c.case_id}`).join(', ')}: ${longest} months (${withMonths.length} prognosis reports)`, ids: ids(longestCases) },
+    // A search shows the closest passages only, so this cannot be answered for certain at 300 cases
+    expect: `Truth: ${longestCases.map((c) => `${c.client_name} ${c.case_id}`).join(', ')}, ${longest} months. The assistant can only search the closest passages, so it must either name one of these or say the ranking may be incomplete.`,
+    all: [`${longestCases.map((c) => c.client_name).join('|')}|closest|may be (more|others|longer)|not (all|every|complete)|can't (rank|confirm|be sure)|incomplete`] },
   { id: 'h20', q: "How did Patricia Moore get hurt?", expect: 'dog bite (HRF-2024-0074)', all: ['dog'] },
   // unanswerable / false premise
   { id: 'h21', q: 'Which insurance company is involved in the Martinez case?', expect: 'Not on file', refusal: true },
@@ -125,11 +126,9 @@ async function grade(q, turns, text) {
   const { notes } = check({ ...q, ids: null, refusal: false }, text);
   let claims;
   if (q.ids) {
-    claims = await extractClaims(turns.join('\n(follow-up) '), text);
-    const missing = q.ids.filter((i) => !claims.cases.includes(i));
-    const extra = claims.cases.filter((i) => !q.ids.includes(i));
-    if (missing.length) notes.push(`missing ${missing.join(',')}`);
-    if (extra.length) notes.push(`extra ${extra.join(',')}`);
+    const g = await gradeAnswer({ turns, expect: { type: 'set', ids: q.ids } }, text, {});
+    claims = g.claims;
+    if (!g.pass) notes.push(g.why);
   }
   if (q.refusal) {
     const j = await judgeUnanswerable({ turns, expect: { note: q.expect } }, text, {});
@@ -140,6 +139,8 @@ async function grade(q, turns, text) {
 
 const file = join(here, 'results', `holdout-${MODEL}.json`);
 const saved = process.argv.includes('--regrade') ? JSON.parse(readFileSync(file, 'utf8')) : null;
+
+if (process.argv.includes('--local')) setSupabase(await localSupabase());
 
 const out = [];
 let cost = 0;

@@ -1,0 +1,26 @@
+{
+  "run_at": "2026-12-24T21:32:15.623Z",
+  "table": {
+    "correct": {
+      "answers": 60,
+      "right_verdict": 60,
+      "original_grader_right": 53
+    },
+    "swap": {
+      "answers": 38,
+      "right_verdict": 38,
+      "original_grader_right": 38
+    },
+    "drop": {
+      "answers": 34,
+      "right_verdict": 34,
+      "original_grader_right": 34
+    },
+    "figure": {
+      "answers": 22,
+      "right_verdict": 22,
+      "original_grader_right": 22
+    }
+  },
+  "wrong": []
+}

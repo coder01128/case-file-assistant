@@ -23,7 +23,7 @@ const SCHEMA = {
     context_cases: { type: 'array', items: { type: 'string' },
       description: 'Every other case the answer mentions: runners-up, exclusions, contrasts, comparisons.' },
     figure: { type: ['number', 'null'],
-      description: 'The one number the answer gives in reply to the question, in full (25000, not 25). 0 if it says there are none. null if it gives no such number.' },
+      description: 'The one number the answer gives in reply to the question, written out: "$25k" is 25000, "25 cases" is 25. 0 if it says there are none. null if it gives no such number.' },
   },
   required: ['result_cases', 'context_cases', 'figure'],
   additionalProperties: false,
