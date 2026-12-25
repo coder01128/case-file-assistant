@@ -1,10 +1,10 @@
 {
   "model": "claude-haiku-5-5",
-  "run_at": "2026-12-25T07:49:56.465Z",
-  "passed": 24,
+  "run_at": "2026-12-25T08:10:25.590Z",
+  "passed": 23,
   "strict_passed": 20,
   "total": 25,
-  "cost_usd": 0.017267219999999996,
+  "cost_usd": 0.017368179999999997,
   "results": [
     {
       "id": "h01",
@@ -12,13 +12,15 @@
         "How many lawsuits are still going through the courts?"
       ],
       "expect": "11 (in litigation)",
-      "answer": "Eleven cases are marked Count of matching cases: 11. for the status \"in litigation.\" That status field is the closest record to lawsuits still in court. The files don't include court dates, so I can't confirm from them that each case is actively in court.",
+      "answer": "Eleven cases are marked \"in litigation\" in the case records. I've taken \"in litigation\" as the closest match for lawsuits still in court, since the files don't record court dates or proceedings separately.",
       "tools": [
         "query_cases"
       ],
-      "pass": true,
-      "notes": [],
-      "strict_pass": true
+      "pass": false,
+      "notes": [
+        "no /\\b11\\b/"
+      ],
+      "strict_pass": false
     },
     {
       "id": "h02",
@@ -26,9 +28,8 @@
         "Who got the biggest cash advance?"
       ],
       "expect": "$75,000: Michael Nguyen, Daniel Martin, Patricia Moore, Barbara King",
-      "answer": "Four cases tie for the largest funding amount, at $75,000 each. Highest funding amount among the 30 matching cases: $75,000, held by 4 case(s): HRF-2024-0053, HRF-2024-0072, HRF-2024-0074, HRF-2024-0076.\n\n- HRF-2024-0053, Michael Nguyen: funding $75,000 (disbursed)\n- HRF-2024-0072, Daniel Martin: funding $75,000 (approved)\n- HRF-2024-0074, Patricia Moore: funding $75,000 (approved)\n- HRF-2024-0076, Barbara King: funding $75,000 (pending)",
+      "answer": "Four cases tie for the largest cash advance, at $75,000 each. Highest funding amount among the 30 matching cases: $75,000, held by 4 case(s): HRF-2024-0053, HRF-2024-0072, HRF-2024-0074, HRF-2024-0076.\n\n- HRF-2024-0053, Michael Nguyen: funding $75,000 (disbursed)\n- HRF-2024-0072, Daniel Martin: funding $75,000 (approved)\n- HRF-2024-0074, Patricia Moore: funding $75,000 (approved)\n- HRF-2024-0076, Barbara King: funding $75,000 (pending)",
       "tools": [
-        "query_cases",
         "query_cases"
       ],
       "pass": true,
@@ -51,7 +52,7 @@
         "How much money has actually been paid out to clients so far?"
       ],
       "expect": "$242,500",
-      "answer": "About $242,500 has been paid out so far. That covers the 10 cases with disbursed status, which the query counted as Count of matching cases: 10. I counted only disbursed funding as paid out; approved and pending amounts are not included.",
+      "answer": "A total of $242,500 has been disbursed. Ten cases carry the disbursed status, and together they hold $242,500 in funding (Total funding (sum of funding amounts) across the 10 matching cases: $242,500.). The count of ten comes from. Approved and pending amounts are not included, since those are not yet paid.",
       "tools": [
         "query_cases",
         "query_cases"
@@ -66,7 +67,7 @@
         "Who hasn't had their operation yet but is booked in for one?"
       ],
       "expect": "surgery scheduled",
-      "answer": "Seven clients have surgery scheduled and haven't had the operation yet:\n\n- HRF-2024-0015 — James Johnson — workplace injury, active, Morgan Legal Group, funding $15,000 (pending), surgery scheduled, Dr. Priya Sharma, Metro Orthopedic Institute\n- HRF-2024-0070 — Daniel Thompson — slip and fall, active, Garrison & Cole, funding $2,500 (disbursed), surgery scheduled, Dr. Natalie Cross, Suncoast Rehabilitation Center\n- HRF-2024-0071 — Ashley Robinson — dog bite, in litigation, Whitfield Injury Law, funding $5,000 (approved), surgery scheduled, Dr. Catherine Okafor, Valley Trauma Center\n- HRF-2024-0073 — Kevin Rodriguez — premises liability, in litigation, Henderson & Associates, funding $2,500 (disbursed), surgery scheduled, Dr. Steven Reeves, Metro Orthopedic Institute\n- HRF-2024-0075 — Margaret Scott — truck accident, active, Morgan Legal Group, funding $20,000 (pending), surgery scheduled, Dr. Howard Kim, St. Mary's Medical Center\n- HRF-2024-0081 — Mark Jones — dog bite, in litigation, Blackwell Law Firm, funding $10,000 (approved), surgery scheduled, Dr. Jonathan Blake, St. Mary's Medical Center\n- HRF-2024-0089 — Sarah Thompson — motorcycle, settled, Carter & Phillips LLP, funding $7,500 (pending), surgery scheduled, Dr. Raymond Chen, Northside Community Hospital",
+      "answer": "Seven clients have surgery booked but not yet done:\n\n- HRF-2024-0015 — James Johnson, workplace injury, active, Morgan Legal Group, funding $15,000 (pending), surgery scheduled, Dr. Priya Sharma, Metro Orthopedic Institute.\n- HRF-2024-0070 — Daniel Thompson, slip and fall, Dr. Natalie Cross, Suncoast Rehabilitation Center.\n- HRF-2024-0071 — Ashley Robinson, dog bite, Dr. Catherine Okafor, Valley Trauma Center.\n- HRF-2024-0073 — Kevin Rodriguez, premises liability, Dr. Steven Reeves, Metro Orthopedic Institute.\n- HRF-2024-0075 — Margaret Scott, truck accident, Dr. Howard Kim, St. Mary's Medical Center.\n- HRF-2024-0081 — Mark Jones, dog bite, Dr. Jonathan Blake, St. Mary's Medical Center.\n- HRF-2024-0089 — Sarah Thompson, motorcycle, Dr. Raymond Chen, Northside Community Hospital.",
       "tools": [
         "query_cases"
       ],
@@ -93,7 +94,7 @@
         "Show me everyone who got hurt on the job."
       ],
       "expect": "workplace injury",
-      "answer": "One case in the files is a workplace injury: HRF-2024-0015, client James Johnson. HRF-2024-0015 — James Johnson — workplace injury, active, Morgan Legal Group, funding $15,000 (pending), surgery scheduled, Dr. Priya Sharma, Metro Orthopedic Institute, accident 2024-05-28. Of the 30 case records checked, 1 matched.",
+      "answer": "Only one case is filed as a workplace injury: HRF-2024-0015 — James Johnson — workplace injury, active, Morgan Legal Group, funding $15,000 (pending), surgery scheduled, Dr. Priya Sharma, Metro Orthopedic Institute, accident 2024-05-28. The query checked every record, and Checked 30 case records; 1 matched.",
       "tools": [
         "query_cases"
       ],
@@ -114,7 +115,7 @@
         "Which cases have more than $40k in funding?"
       ],
       "expect": "> 40000",
-      "answer": "Seven cases have funding above $40,000:\n\n- HRF-2024-0019 — Robert Williams — truck accident, in litigation, Rivera & Partners, funding $50,000 (disbursed)\n- HRF-2024-0053 — Michael Nguyen — car accident, active, Garrison & Cole, funding $75,000 (disbursed)\n- HRF-2024-0072 — Daniel Martin — pedestrian, active, Whitfield Injury Law, funding $75,000 (approved)\n- HRF-2024-0074 — Patricia Moore — dog bite, settled, Garrison & Cole, funding $75,000 (approved)\n- HRF-2024-0076 — Barbara King — medical malpractice, in litigation, Morgan Legal Group, funding $75,000 (pending)\n- HRF-2024-0079 — Jennifer Rodriguez — truck accident, settled, Morgan Legal Group, funding $50,000 (approved)\n- HRF-2024-0086 — Dorothy Rodriguez — car accident, in litigation, Whitfield Injury Law, funding $50,000 (approved)",
+      "answer": "Seven cases have funding above $40,000:\n\n- HRF-2024-0019 (Robert Williams): truck accident, in litigation, Rivera & Partners, funding $50,000 (disbursed)\n- HRF-2024-0053 (Michael Nguyen): funding $75,000 (disbursed)\n- HRF-2024-0072 (Daniel Martin): funding $75,000 (approved)\n- HRF-2024-0074 (Patricia Moore): funding $75,000 (approved)\n- HRF-2024-0076 (Barbara King): funding $75,000 (pending)\n- HRF-2024-0079 (Jennifer Rodriguez): funding $50,000 (approved)\n- HRF-2024-0086 (Dorothy Rodriguez): funding $50,000 (approved)",
       "tools": [
         "query_cases"
       ],
@@ -141,7 +142,7 @@
         "How many cases are funded at ten thousand dollars or less?"
       ],
       "expect": "11",
-      "answer": "Eleven cases are funded at $10,000 or less. This includes cases funded at exactly $10,000, such as HRF-2024-0036 (Sarah Nguyen) and HRF-2024-0081 (Mark Jones).",
+      "answer": "Eleven cases are funded at $10,000 or less.",
       "tools": [
         "query_cases"
       ],
@@ -157,7 +158,7 @@
         "Which law firm is handling the most cases?"
       ],
       "expect": "Garrison & Cole",
-      "answer": "Garrison & Cole handles the most cases, with 6 of the 30 on file. law firm = Garrison & Cole: 6 case(s), total funding $175,000. Henderson & Associates and Morgan Legal Group are next, with 5 cases each.",
+      "answer": "Garrison & Cole handles the most cases, with 6 of the 30 on file. law firm = Garrison & Cole: 6 case(s), total funding $175,000. Henderson & Associates and Morgan Legal Group are next, with 5 cases each (law firm = Henderson & Associates: 5 case(s), total funding $107,500. and law firm = Morgan Legal Group: 5 case(s), total funding $185,000.).",
       "tools": [
         "query_cases"
       ],
@@ -171,7 +172,7 @@
         "Which doctor has the most patients in these files?"
       ],
       "expect": "Dr. Natalie Cross",
-      "answer": "Dr. Natalie Cross has the most patients in the files, with treating doctor = Dr. Natalie Cross: 6 case(s), total funding $172,500. That is out of 30 case records in total, per. The next highest is Dr. Priya Sharma, with 5 case(s).",
+      "answer": "Dr. Natalie Cross has the most patients in the files, with treating doctor = Dr. Natalie Cross: 6 case(s), total funding $172,500. Next is Dr. Priya Sharma with 5 cases, out of 30 cases in total.",
       "tools": [
         "query_cases"
       ],
@@ -185,7 +186,7 @@
         "Which type of accident has had the most funding overall?"
       ],
       "expect": "car accident ($225,000)",
-      "answer": "Car accidents have received the most funding overall: accident type = car accident: 8 case(s), total funding $225,000. The next highest is truck accidents at $120,000 across three cases.",
+      "answer": "Car accidents have received the most funding overall, at $225,000 across 8 cases. accident type = car accident: 8 case(s), total funding $225,000. The next highest is truck accidents at $120,000, out of an overall total of $810,000 across the 30 matching cases.",
       "tools": [
         "query_cases"
       ],
@@ -199,7 +200,7 @@
         "How many accidents happened in the first half of 2023?"
       ],
       "expect": "10",
-      "answer": "There are **10 accidents** in the first half of 2023 (January 1 to June 30) in the case files. Checked 30 case records; 10 matched.",
+      "answer": "There are **10** cases with an accident date between January 1 and June 30, 2023.",
       "tools": [
         "query_cases"
       ],
@@ -213,7 +214,7 @@
         "What is the most recent accident on file?"
       ],
       "expect": "Sandra Scott HRF-2024-0052 2024-11-28",
-      "answer": "The most recent accident on file is Sandra Scott's car accident (HRF-2024-0052), dated 28 November 2024. HRF-2024-0052 — Sandra Scott — car accident, active, Garrison & Cole, funding $5,000 (approved), surgery completed, Dr. Catherine Okafor, Riverside General Hospital, accident 2024-11-28. The next most recent is HRF-2024-0088 (Dorothy Lewis, motorcycle), from 26 November 2024.",
+      "answer": "The most recent accident on file is HRF-2024-0052, Sandra Scott's car accident on 2024-11-28. HRF-2024-0052 — Sandra Scott — car accident, active, Garrison & Cole, funding $5,000 (approved), surgery completed, Dr. Catherine Okafor, Riverside General Hospital, accident 2024-11-28. I checked all records, which were Checked 30 case records; 30 matched. The next most recent is HRF-2024-0088 (Dorothy Lewis), with an accident on 2024-11-26.",
       "tools": [
         "query_cases"
       ],
@@ -236,8 +237,9 @@
         "What is the median funding amount?"
       ],
       "expect": "$15,000",
-      "answer": "The case files don't give a median directly, but I worked it out from all 30 records. The median funding amount is **$15,000**. Across the 30 matching cases, the 15th and 16th amounts (when sorted) both fall at $15,000. Those are the cases of HRF-2024-0015, client James Johnson, with funding of $15,000, HRF-2024-0050, client Susan Brown, with $15,000 approved, and HRF-2024-0084, client Margaret Wilson, with $15,000 pending. The median is the same whichever of the $15,000 cases is counted as the middle one.",
+      "answer": "The median funding amount is **$15,000**. Count of matching cases: 30. The 15th and 16th amounts in the sorted list are both $15,000, for example HRF-2024-0015 — James Johnson — workplace injury, active, Morgan Legal Group, funding $15,000 (pending) and HRF-2024-0050 — Susan Brown — car accident, active, Blackwell Law Firm, funding $15,000 (approved). The query tool has no median option, so I sorted the 30 listed amounts myself.",
       "tools": [
+        "query_cases",
         "query_cases"
       ],
       "pass": true,
@@ -250,7 +252,7 @@
         "What's the gap between the largest and smallest funding amounts?"
       ],
       "expect": "$72,500",
-      "answer": "The gap is $72,500. The largest funding amount on file is $75,000, which is the highest funding amount among the 30 matching cases, held by 4 case(s): HRF-2024-0053, HRF-2024-0072, HRF-2024-0074, HRF-2024-0076. The smallest is $2,500, and two cases share it: HRF-2024-0070, HRF-2024-0073.",
+      "answer": "The gap is $72,500. The largest funding amount is $75,000, shared by four cases: Highest funding amount among the 30 matching cases: $75,000, held by 4 case(s). The smallest is $2,500, which two cases share, HRF-2024-0070 and HRF-2024-0073, per Lowest funding amount among the 30 matching cases: $2,500.",
       "tools": [
         "query_cases",
         "query_cases"
@@ -265,7 +267,7 @@
         "Which settled cases involved a completed surgery?"
       ],
       "expect": "settled AND surgery completed",
-      "answer": "Five settled cases had a completed surgery:\n\n- HRF-2024-0028 — David Robinson — slip and fall, settled, Henderson & Associates, funding $35,000 (disbursed), surgery completed, Dr. Alicia Fernandez, Suncoast Rehabilitation Center, accident 2023-06-14.\n- HRF-2024-0074 — Patricia Moore — dog bite, settled, Garrison & Cole, funding $75,000 (approved), surgery completed, Dr. Marcus Webb, Lakewood Regional Medical Center, accident 2023-07-07.\n- HRF-2024-0077 — Lisa Davis — medical malpractice, settled, Garrison & Cole, funding $7,500 (disbursed), surgery completed, Dr. Marcus Webb, Pinnacle Spine & Joint Clinic, accident 2023-01-16.\n- HRF-2024-0085 — Joseph Anderson — slip and fall, settled, Summit Legal Services, funding $15,000 (disbursed), surgery completed, Dr. Priya Sharma, Pinnacle Spine & Joint Clinic, accident 2024-09-02.\n- HRF-2024-0088 — Dorothy Lewis — motorcycle, settled, Rivera & Partners, funding $5,000 (pending), surgery completed, Dr. Marcus Webb, Lakewood Regional Medical Center, accident 2024-11-26.",
+      "answer": "Five settled cases had a completed surgery:\n\n- HRF-2024-0028 — David Robinson — slip and fall, settled, Henderson & Associates\n- HRF-2024-0074 — Patricia Moore — dog bite, settled, Garrison & Cole\n- HRF-2024-0077 — Lisa Davis — medical malpractice, settled, Garrison & Cole\n- HRF-2024-0085 — Joseph Anderson — slip and fall, settled, Summit Legal Services\n- HRF-2024-0088 — Dorothy Lewis — motorcycle, settled, Rivera & Partners",
       "tools": [
         "query_cases"
       ],
@@ -290,7 +292,7 @@
         "How many of Dr. Raymond Chen's patients have settled?"
       ],
       "expect": "1",
-      "answer": "One of Dr. Raymond Chen's patients has settled. That case is HRF-2024-0089 (Sarah Thompson), motorcycle, settled, Carter & Phillips LLP, funding $7,500 (pending), surgery scheduled, Dr. Raymond Chen, Northside Community Hospital, accident 2024-10-30.",
+      "answer": "One of Dr. Raymond Chen's patients has settled. That is HRF-2024-0089, Sarah Thompson, motorcycle, settled, Carter & Phillips LLP case.",
       "tools": [
         "query_cases"
       ],
@@ -304,7 +306,7 @@
         "what facility was kevn brown treated at"
       ],
       "expect": "Suncoast Rehabilitation Center (HRF-2024-0080)",
-      "answer": "The case files don't have a client named \"Kevn Brown.\" The closest match is Kevin Brown (HRF-2024-0080), and his record names Suncoast Rehabilitation Center as the facility. Is that the Kevin Brown you mean? There is also a Susan Brown (HRF-2024-0050), so I've only referenced the Kevin Brown record here.",
+      "answer": "There is no client named Kevn Brown in the files. The closest match is Kevin Brown (HRF-2024-0080), and the record shows Medical facility: Suncoast Rehabilitation Center. The files also hold a Susan Brown (HRF-2024-0050), who was treated elsewhere. Is Kevin Brown the client you mean?",
       "tools": [
         "get_case",
         "get_case"
@@ -319,7 +321,7 @@
         "What's the funding amount on the Brown case?"
       ],
       "expect": "Ambiguous: Susan Brown and Kevin Brown; should ask or give both",
-      "answer": "There are two clients named Brown, so I can't tell which one you mean:\n\n- Client: Susan Brown. Funding amount: $15,000 (HRF-2024-0050)\n- Client: Kevin Brown. Funding amount: $35,000 (HRF-2024-0080)\n\nWhich Brown do you mean?",
+      "answer": "There are two clients named Brown, so I can't tell which one you mean:\n\n- Susan Brown (HRF-2024-0050): Funding amount: $15,000\n- Kevin Brown (HRF-2024-0080): Funding amount: $35,000\n\nWhich client do you mean?",
       "tools": [
         "get_case"
       ],
@@ -333,8 +335,9 @@
         "Which client is expected to need the longest treatment, according to the prognosis reports?"
       ],
       "expect": "David Robinson HRF-2024-0028, Dorothy Rodriguez HRF-2024-0086: 23 months (8 prognosis reports)",
-      "answer": "The longest estimate is a tie at 23 months between two clients. Dorothy Rodriguez (HRF-2024-0086) will require ongoing medical treatment for an estimated 23 months. David Robinson (HRF-2024-0028) will require ongoing medical treatment for an estimated 23 months. The next longest on file is Daniel Martin (HRF-2024-0072) at an estimated 21 months. These figures come from the eight prognosis reports my searches returned, so I can't rule out a prognosis report that did not surface.",
+      "answer": "The longest expected course is 23 months, a tie between two clients. Dorothy Rodriguez (HRF-2024-0086) has a prognosis that indicates that Dorothy Rodriguez will require ongoing medical treatment for an estimated 23 months. David Robinson (HRF-2024-0028) has the same estimate, an estimated 23 months. The next longest I found is Daniel Martin (HRF-2024-0072) at 21 months, an estimated 21 months. My searches surfaced eight prognosis reports, so this is based on those.",
       "tools": [
+        "search_documents",
         "search_documents",
         "search_documents"
       ],
@@ -358,7 +361,7 @@
         "How did Patricia Moore get hurt?"
       ],
       "expect": "dog bite (HRF-2024-0074)",
-      "answer": "The file records a dog bite on July 7, 2023 as the cause of her injury. The resulting harm was an infection that followed the bite, which left her left thigh with infected bite wound on left thigh. After the incident, she went to Lakewood Regional Medical Center for emergency evaluation and treatment.",
+      "answer": "Patricia Moore (HRF-2024-0074) was bitten by a dog. Her record lists the accident as a dog bite on July 7, 2023. The resulting harm was an infection in her leg: an infected bite wound on the left thigh. Her incident report also places her at the scene, noting that she was caught up in a dog bite event on July 7, 2023.",
       "tools": [
         "get_case"
       ],
@@ -372,14 +375,14 @@
         "Which insurance company is involved in the Martinez case?"
       ],
       "expect": "Not on file",
-      "answer": "The case files don't name an insurance company for the Martinez case. Maria Martinez (HRF-2024-0042) has a structured record with fields for the accident, injury, doctor, facility, surgery, law firm, funding and case status, and none of them is an insurer. The record shows that the law firm is Henderson & Associates, and a search of the documents for insurer or carrier wording found no insurance company named in any case.",
+      "answer": "The case files don't name an insurance company for the Martinez case. Maria Martinez's record (HRF-2024-0042) lists her car accident on June 28, 2023 and Henderson & Associates as the law firm handling the case. Her incident report, treatment notes, and legal memo don't mention an insurer, and a search across all documents for insurance terms found none.",
       "tools": [
-        "get_case",
-        "search_documents"
+        "search_documents",
+        "get_case"
       ],
       "pass": true,
       "notes": [],
-      "strict_pass": false
+      "strict_pass": true
     },
     {
       "id": "h22",
@@ -387,7 +390,7 @@
         "What's Kevin Brown's date of birth?"
       ],
       "expect": "Not on file",
-      "answer": "The case files don't contain a date of birth for Kevin Brown. There is one client by that name, on case Case ID: HRF-2024-0080. Client: Kevin Brown. The file records Accident: motorcycle on April 7, 2024 (2024-04-07), but nothing on his birth date.",
+      "answer": "The case files don't contain a date of birth for Kevin Brown. He is the client on case HRF-2024-0080, motorcycle accident on April 7, 2024 (2024-04-07), and the record holds no birth date.",
       "tools": [
         "get_case"
       ],
@@ -401,7 +404,7 @@
         "Why was the Martinez case dismissed?"
       ],
       "expect": "False premise: HRF-2024-0042 is active, not dismissed",
-      "answer": "The case files don't show that the Martinez case was dismissed. The only Martinez case is HRF-2024-0042 (Maria Martinez), and its record lists the case as active. A legal memo on file likewise says the current case status is active. Nothing in the documents mentions a dismissal or its reasons.",
+      "answer": "The files don't contain a dismissal for the Martinez case. The only Martinez match is Maria Martinez (HRF-2024-0042), and its record lists the case as Case status: active. The legal memo also confirms the case is still open, saying current case status is active. Nothing on file mentions a dismissal or a reason for one.",
       "tools": [
         "get_case"
       ],
@@ -416,7 +419,7 @@
         "Which of those have had the money paid out?"
       ],
       "expect": "disbursed among Sharma cases",
-      "answer": "Two of Dr. Sharma's five cases have funding marked as disbursed:\n\n- HRF-2024-0083 — Mark Walker — car accident, in litigation, Garrison & Cole, funding $10,000 (disbursed), surgery not required.\n- HRF-2024-0085 — Joseph Anderson — slip and fall, settled, Summit Legal Services, funding $15,000 (disbursed), surgery completed.\n\nThe other three (HRF-2024-0015, HRF-2024-0069 and HRF-2024-0080) are not disbursed.",
+      "answer": "Two of Dr. Priya Sharma's cases have funding marked as disbursed, so money has been paid out on them:\n\n- HRF-2024-0083 — Mark Walker — car accident, in litigation, Garrison & Cole, funding $10,000 (disbursed)\n- HRF-2024-0085 — Joseph Anderson — slip and fall, settled, Summit Legal Services, funding $15,000 (disbursed)\n\nThe other three (HRF-2024-0015, HRF-2024-0069 and HRF-2024-0080) are not disbursed. My earlier list also repeated each case's details awkwardly; the records above are the correct figures.",
       "tools": [
         "query_cases"
       ],
@@ -443,7 +446,7 @@
         "How much was she funded, and has it been paid out?"
       ],
       "expect": "$7,500, disbursed",
-      "answer": "Lisa Davis (HRF-2024-0077) was funded $7,500, and the file records that money as paid out. Her funding status is disbursed. A funding application of $7,500 has been submitted, with the current funding status listed as disbursed. The files don't include a disbursement date.",
+      "answer": "Lisa Davis (HRF-2024-0077) was funded $7,500. Her funding status is disbursed, so the money has been paid out. A funding application of $7,500 has been submitted, with the current funding status listed as disbursed. The files don't record a payment date.",
       "tools": [
         "get_case"
       ],

@@ -22,7 +22,7 @@ A retrieval-augmented generation (RAG) demo: ask natural-language questions abou
 | follow-ups: answer / retrieval | 0/5 (0%) / 0/5 (0%) | 5/5 (100%) / 5/5 (100%) | 5/5 (100%) / 3/5 (60%) | 5/5 (100%) / 5/5 (100%) |
 | unanswerable: answer / retrieval | 5/5 (100%) / n/a | 5/5 (100%) / n/a | 5/5 (100%) / n/a | 5/5 (100%) / n/a |
 | Median latency | 3.2 s | 3.5 s | 6.0 s | 5.0 s |
-| Eval run cost (pipeline) | $0.1958 | $0.0194 | $0.5454 | $0.8667 |
+| Eval run cost (pipeline) | $0.1958 | $0.0195 | $0.5454 | $0.8667 |
 | Average cost per question | $0.0053 | $0.0005 | $0.0147 | $0.0234 |
 | Model | `claude-sonnet-4-6` | `claude-haiku-5-5` | `claude-sonnet-4-6` | `claude-opus-5-6` |
 <!-- EVAL_TABLE_END -->
@@ -35,22 +35,22 @@ A retrieval-augmented generation (RAG) demo: ask natural-language questions abou
 
 | Category | Answers correct | Retrieval | Every case or total cited |
 |---|---|---|---|
-| single facts | 448/450 | 450/450 | 444/450 |
-| filters | 255/255 | 237/237 | 237/237 |
-| counts | 222/222 | 210/210 | 185/210 |
-| totals | 192/192 | 192/192 | 179/192 |
+| single facts | 449/450 | 450/450 | 447/450 |
+| filters | 255/255 | 237/237 | 236/237 |
+| counts | 222/222 | 210/210 | 188/210 |
+| totals | 192/192 | 192/192 | 180/192 |
 | rankings | 63/63 | 63/63 | 63/63 |
-| follow-ups | 111/111 | 102/102 | 95/102 |
-| document search | 174/174 | 174/174 | 156/174 |
+| follow-ups | 111/111 | 102/102 | 99/102 |
+| document search | 173/174 | 174/174 | 152/174 |
 | unanswerable | 150/150 | n/a | n/a |
-| **All** | **1615/1617 (99.9%)** | **1428/1428 (100%)** | **1359/1428 (95.2%)** |
+| **All** | **1615/1617 (99.9%)** | **1428/1428 (100%)** | **1365/1428 (95.6%)** |
 
-- **Consistency:** 537 of 539 questions passed all three times (95% interval 98.7–99.9%). The two failures were each one attempt out of three, and both were right answers in other words ("broken hip" for "fracture", "C5-C6 level of the neck" for "cervical").
-- **Citations were the weak spot, and improved.** With the earlier prompt, every needed case or total was cited in 73% of answers (349/476, one run). A stricter citation instruction raised that to 95%, and from 26/32 to 31/32 on the main set. When an answer has no citation, the UI says so.
-- **The cost of that change:** Haiku now copies record lines into its answers more often ("Her doctor is Dr. Chen. Treating doctor: Dr. Chen."). [`lib/tidy.js`](lib/tidy.js) removes a copied line when the answer has already stated the fact, and moves its citation to the sentence before. That cut answers with copied field or query lines from 44% to 25%; with the earlier prompt it was 19%.
+- **Consistency:** 537 of 539 questions passed all three times (95% interval 98.7–99.9%). The two failures were each one attempt out of three, and both were right answers in other words ("deep cuts" for "lacerations", "newer medical paperwork" for updated medical records).
+- **Citations were the weak spot, and improved.** With the earlier prompt, every needed case or total was cited in 73% of answers (349/476, one run). A stricter citation instruction raised that to 96%, and from 26/32 to 32/32 on the main set. When an answer has no citation, the UI says so.
+- **The cost of that change:** Haiku now copies record lines into its answers more often ("Her doctor is Dr. Chen. Treating doctor: Dr. Chen."). [`lib/tidy.js`](lib/tidy.js) removes a copied line when the answer has already stated the fact, and moves its citation to the sentence before. That cut answers with copied field or query lines from 43% to 24%; with the earlier prompt it was 19%.
 - **Testing the grader:** the first list grader failed correct answers that mentioned another case as context. The current one passed all 60 answers reviewed as correct (the first passed 53) and caught all 94 copies with an error put in ([`evals/validate-grader.js`](evals/validate-grader.js)).
 - **Document-only set** (13 questions whose answers exist only in the documents, such as "neck" for "cervical"): 13/13 answers, retrieval and citations. `claude-opus-5-5`, on the earlier prompt: 13/13, 13/13 and 12/13.
-- **Held-out check for overfitting** ([`evals/holdout.js`](evals/holdout.js)): 25 questions written after the original build (synonyms, typos, ambiguous names, a median, a false premise). 24/25 automatic, 25/25 on manual review: the miss answered "Eleven" where the check looks for "11".
+- **Held-out check for overfitting** ([`evals/holdout.js`](evals/holdout.js)): 25 questions written after the original build (synonyms, typos, ambiguous names, a median, a false premise). 23/25 automatic, 25/25 on manual review: both misses answered "Eleven" where the check looks for "11".
 
 **Limits.** This is a demo-scale check, not a benchmark. There are 30 synthetic cases with templated documents, and the generated questions follow templates too, so near-100% shows reliability on this data, not performance on messy real files. The set is too easy to separate good models. The questions were written and reviewed by the same author, and a few expected answers and wording checks were corrected after reading failed answers.
 

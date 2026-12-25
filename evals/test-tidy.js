@@ -7,6 +7,8 @@ const sources = new Map([
   ['r', { kind: 'record', blocks: ['Treating doctor: Dr. Raymond Chen', 'Law firm: Morgan Legal Group', 'Accident: dog bite on July 7, 2023 (2023-07-07)', 'Funding status: disbursed'] }],
   ['q', { kind: 'query', blocks: ['Count of matching cases: 3.', 'Total funding (sum of funding amounts) across the 3 matching cases: $60,000.', ROW,
     'Lowest funding amount among the 4 matching cases: $5,000, held by 1 case(s): HRF-2024-0071.'] }],
+  ['c', { kind: 'query', blocks: ['Filters: case_status = settled. Checked 30 case records; 9 matched.', 'Count of matching cases: 9.',
+    'Filters: treating_doctor = Dr. Elena Vasquez. Checked 30 case records; 0 matched.'] }],
   ['d', { kind: 'document', blocks: ['The client has been unable to return to work.'] }],
 ]);
 const own = (text) => ({ text, citations: [] });
@@ -19,7 +21,15 @@ const cases = [
   ['total', [own('They total $60,000. '), cite('q', 1)], 'They total $60,000.', 1],
   ['lowest, case named', [own('The lowest is $5,000, for Ashley Robinson (HRF-2024-0071). '), cite('q', 3)], 'The lowest is $5,000, for Ashley Robinson (HRF-2024-0071).', 1],
   ['blank block before the copy', [cite('q', 0, 'They total $60,000 across 3 cases.'), own(' '), cite('q', 1)], 'They total $60,000 across 3 cases.', 2],
+  ['records checked, then count', [own('Nine cases are settled. '), cite('c', 0, 'Checked 30 case records; 9 matched.'), own(' '), cite('c', 1)], 'Nine cases are settled.', 2],
+  ['records checked and count in one block', [own('Nine cases are settled. '), { text: 'Checked 30 case records; 9 matched. Count of matching cases: 9.', citations: [{ source: 'c', start: 0, end: 2 }] }], 'Nine cases are settled.', 1],
+  ['records checked, none matched', [own("The files don't contain any. "), cite('c', 2, 'Checked 30 case records; 0 matched.')], "The files don't contain any.", 1],
+  ['whole query line', [own('Nine cases are settled. '), cite('c', 0)], 'Nine cases are settled.', 1],
   // must be left alone
+  ['sentence left hanging', [own('No case fits. The query uncovered '), cite('c', 2, 'Checked 30 case records; 0 matched.')], null],
+  ['whole query line, sentence left hanging', [own('No case fits. The query ran '), cite('c', 2)], null],
+  ['records checked, number not stated', [own('The average is $9,000. '), cite('c', 0, 'Checked 30 case records; 9 matched.')], null],
+  ['records checked completes a sentence', [own('No case fits. The filter returned '), cite('c', 2, 'Checked 30 case records; 0 matched.')], null],
   ['value not stated before', [own('Here is what is on file. '), cite('r', 0)], null],
   ['wrong count before', [own('There were 13 accidents. '), cite('q', 0)], null],
   ['lowest, case not named', [own('The lowest is $5,000. '), cite('q', 3)], null],
