@@ -9,7 +9,7 @@
 // evals/validate-grader.js.
 
 import Anthropic from '@anthropic-ai/sdk';
-import { CASES } from './questions.js';
+import { CASES } from './cases.js';
 import { addUsage } from '../lib/pricing.js';
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 5 });

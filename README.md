@@ -4,15 +4,61 @@ A retrieval-augmented generation (RAG) demo: ask natural-language questions abou
 
 **Live:** https://case-file-assistant.vercel.app · **Eval scores:** https://case-file-assistant.vercel.app/evals.html
 
-## Results: before and after
+## Results: a blind test on 1,201 questions
 
-37 eval questions with expected answers computed from [`scripts/cases.json`](scripts/cases.json). Retrieval and answer are scored separately:
+The answering code was locked (by fingerprint) before the test files existed. Then 250 new case files were made, with firms, doctors, jobs, medicines, injuries and accidents the app had never seen. Both versions answered the same questions on the same model (`claude-haiku-5-5`), so the difference comes from the design.
+
+| Questions about | Original version | New version |
+|---|---|---|
+| single facts | 120/250 | 250/250 |
+| what the documents say | 143/269 | 262/269 |
+| counts | 2/134 | 133/134 |
+| lists | 0/99 | 98/99 |
+| totals and averages | 0/136 | 136/136 |
+| rankings | 1/16 | 16/16 |
+| follow-ups | 10/51 | 51/51 |
+| clients with two cases | 0/9 | 8/9 |
+| things the files don't hold | 69/69 | 69/69 |
+| counts of document facts | 0/61 | 61/61 |
+| funding by document fact | 0/35 | 35/35 |
+| lists by document fact | 0/63 | 63/63 |
+| rankings by document fact | 1/9 | 9/9 |
+| **All** | **346/1,201 (28.8%)** | **1,191/1,201 (99.2%)** |
+
+- **Speed and cost (new version):** median 2.2 s and $0.0006 a question, on an in-memory copy of the database.
+- **Facts read from the documents:** 977 of 977 correct, none invented.
+
+**How the test was built** ([`evals/blind/`](evals/blind/))
+- Code decides the facts, so the right answers are known. A different model (Claude Sonnet 5.6) writes the documents in its own words and in six styles. About half the files contain traps: a medicine that was stopped, an outdated work status, planned sessions, a relative's job.
+- 1,182 of the 1,201 questions were reworded one by one, with typos and shorthand. A second model checked that the meaning hadn't changed. The other 19 kept their plain wording.
+- Expected answers were fixed and hashed before the run. None was changed afterwards.
+- Afterwards, a separate text check of every list and figure marked correct found no wrong passes.
+
+**The ten answers marked wrong.** Six are "which clients had this accident?" lists that missed one or more clients, because the documents describe the same event in different words. One dropped digits from a case ID. One counted a torn Achilles tendon as an ankle injury. One split hairs over whether being hit by a hoof is being kicked. The last is a complete, correct answer that the grader misread; it still counts as wrong.
+
+**Model effort.** The table uses `low`, the app's default. My first run used `medium` by accident, because the shell had set `CLAUDE_EFFORT`. I then ran both versions at both settings and changed nothing in between: the new version got 1,193 (99.3%) at medium, the original 325 (27.1%).
+
+**What the original could never answer.** Funding amounts aren't written in the documents it searched, so it had no chance on those questions. The document questions are the fairer comparison: 143/269 (53.2%) against 262/269 (97.4%).
+
+**Limits.** All files are synthetic, short and clean, and I wrote both the system and the test design. This doesn't show how it would do on scanned or badly formatted files, or on questions from real users.
+
+### Why the design works
+
+Vector search returns the few passages closest to a question. That can't count, total or give a full list. So:
+
+- **Record questions** run as fixed database queries over every case.
+- **Facts that exist only in documents** (work status, job, medication, therapy sessions, recovery time, lawyer requests, cause) are read from every document when it is loaded ([`lib/facts.js`](lib/facts.js)). Each case is read twice, and a third read settles any difference. Every fact must quote its source word for word or it is thrown away. "How many clients can't work?" is then an exact count, and the answer says how many files don't mention it.
+- **Everything else** in the documents uses vector search.
+
+## Development sets
+
+The app was built and tuned on 300 other case files, so these scores check for regressions and say little about new data. They ran at `medium` effort. In this table the original version runs on its original model. 37 hand-written questions, with retrieval and answer scored separately:
 
 - **Retrieval** passes when the evidence the answer needs, for every case involved, reached the model.
-- **Answer** passes when the final answer is right. Values are matched as text. For case lists and numbers, a small model reads which cases or figure the answer gives, **without seeing the expected result**, and code compares them. A small LLM judge (`claude-haiku-5-5`) decides only the "the files don't hold this" questions. Every run in this README is scored with the same graders.
+- **Answer** passes when the final answer is right. Values are matched as text. For case lists and numbers, a small model reads which cases or figure the answer gives, **without seeing the expected result**, and code compares them. A small LLM judge (`claude-haiku-5-5`) decides only the "the files don't hold this" questions. The same graders score every run.
 
 <!-- EVAL_TABLE_START -->
-| Metric | Before: original pipeline | After: new pipeline (live) |
+| Metric | Before: original pipeline | After: new pipeline |
 |---|---|---|
 | **Answer correct** | 12/37 (32.4%) | 37/37 (100%) |
 | **Retrieval (evidence reached the model)** | 6/32 (18.8%) | 32/32 (100%) |
@@ -21,9 +67,9 @@ A retrieval-augmented generation (RAG) demo: ask natural-language questions abou
 | totals: answer / retrieval | 0/7 (0%) / 0/7 (0%) | 7/7 (100%) / 7/7 (100%) |
 | follow-ups: answer / retrieval | 1/5 (20%) / 0/5 (0%) | 5/5 (100%) / 5/5 (100%) |
 | unanswerable: answer / retrieval | 5/5 (100%) / n/a | 5/5 (100%) / n/a |
-| Median latency | 3.1 s | 3.6 s |
-| Eval run cost (pipeline) | $0.2107 | $0.0247 |
-| Average cost per question | $0.0057 | $0.0007 |
+| Median latency | 3.1 s | 2.8 s |
+| Eval run cost (pipeline) | $0.2107 | $0.0399 |
+| Average cost per question | $0.0057 | $0.0011 |
 | Model | `claude-sonnet-4-6` | `claude-haiku-5-5` |
 <!-- EVAL_TABLE_END -->
 
@@ -31,27 +77,18 @@ Both pipelines ran on the same 300 cases, using an in-memory copy of the databas
 
 **Design or model?** On the first version of the library (30 cases), the new pipeline scored 37/37 on three different models: the original `claude-sonnet-4-6`, `claude-opus-5-6` and the small `claude-haiku-5-5`. So the gain comes from the design (tool routing, structured records, exact search), not from the model. The live site runs `claude-haiku-5-5`, at under a tenth of a cent per question; Opus cost about 2.3 cents.
 
-### Beyond the main eval: 948 generated questions
+### Larger development sets
 
-37 questions is a small set, so [`evals/generated.js`](evals/generated.js) builds 948 more from the case data, covering every field, filter value and case. One run on the live model:
+| Set | Answers correct |
+|---|---|
+| 948 questions generated from the case data ([`evals/generated.js`](evals/generated.js)) | 945/948 (99.7%) |
+| 175 questions about document facts over all cases ([`evals/fact-questions.js`](evals/fact-questions.js)) | 175/175 |
+| 13 document-only questions | 13/13 |
+| 25 questions in different wording ([`evals/holdout.js`](evals/holdout.js)) | 25/25 |
 
-| Category | Answers correct | Retrieval | Every case or total cited |
-|---|---|---|---|
-| single facts | 299/300 | 300/300 | 292/300 |
-| filters | 119/119 | 119/119 | 112/119 |
-| counts | 106/106 | 106/106 | 106/106 |
-| totals | 102/102 | 102/102 | 102/102 |
-| rankings | 21/21 | 21/21 | 21/21 |
-| follow-ups | 68/68 | 68/68 | 67/68 |
-| document search | 164/169 | 169/169 | 161/169 |
-| unanswerable | 63/63 | n/a | n/a |
-| **All** | **942/948 (99.4%)** | **885/885 (100%)** | **861/885 (97.3%)** |
-
-- **The six failures.** Three are right answers in other words ("about half a year, roughly six months"). Three are real, all in document search across cases: two named only one of the matching clients, and one included a case that didn't belong.
-- **Long lists.** Up to 25 matches are listed in full. Above that, the answer gives the exact count and the first 10, and the page shows every match under Sources. The graders check it that way: exact count, no wrong case, and the sample marked as partial.
-- **Document search finds the closest passages, not all of them.** For "which clients …" questions about things only the documents say, an answer passes if every client named is right and at least three are found. A ranking over document text ("who has the longest prognosis?") can't be guaranteed, and the assistant is told to say so. Kinds of injury are searched across every record, so those lists are complete.
-- **Document-only set:** 13/13. **Held-out set** ([`evals/holdout.js`](evals/holdout.js), synonyms, typos, ambiguous names, a median, a false premise): 25/25. Expected answers were recomputed for 300 cases, and one question (the longest prognosis) now also accepts an answer that says the ranking may be incomplete.
-- **Testing the grader:** [`evals/validate-grader.js`](evals/validate-grader.js) runs it on answers an independent text check also finds correct, and on copies with an error put in. It passed 137 of 137 correct answers and caught 173 of 173 errors.
+- The 25 were held out when first written. The prompt and tools have changed since, so they are now a regression check.
+- **Long lists.** Up to 25 matches are listed in full. Above that, the answer gives the exact count and the first 10, and the page shows every match under Sources.
+- **Testing the grader:** [`evals/validate-grader.js`](evals/validate-grader.js) runs it on answers an independent text check also finds correct, and on copies with an error put in. It passed 139 of 139 correct answers and caught 184 of 184 errors.
 - **Copied record lines:** Haiku tends to repeat the line it cites. [`lib/tidy.js`](lib/tidy.js) removes a copy when the answer has already stated the fact, and keeps its citation.
 
 ### What going from 30 to 300 cases broke
@@ -62,8 +99,6 @@ Both pipelines ran on the same 300 cases, using an in-memory copy of the databas
 | "Which clients have neck injuries?" relied on the top 10 passages | `query_cases` can search the injury description of every record |
 | "How many of those had surgery?" after a long list counted only the 10 cases shown | Follow-ups re-run the original filter over every match |
 | A surname can match many clients, and only the first 5 were returned | All matching clients are listed, and the assistant asks which one is meant |
-
-**Limits.** This is a demo-scale check, not a benchmark. The cases are synthetic. The documents are built from many varied sentences, but they are still short, clean and generated, and the generated questions follow templates, so a high score shows reliability on this data, not performance on messy real files. The questions were written and reviewed by the same author, and some expected answers, wording checks and grading rules were corrected after reading failed answers.
 
 Results: `evals/results/`. Runs on the original 30-case library are in `evals/results/30-cases/`.
 
@@ -90,14 +125,15 @@ Browser ──POST /api/query { question, history }──▶ Vercel function
         │ query_cases           │ get_case             │ search_documents        │
         │ fixed filters +       │ one case: record +   │ embed (OpenAI) → exact  │
         │ count/sum/avg/max     │ all its passages     │ pgvector top-k          │
-        │ over ALL rows         │                      │                         │
+        │ over ALL rows, incl.  │                      │                         │
+        │ facts from documents  │                      │                         │
         └───────────────────────┴──────────────────────┴─────────────────────────┘
                                    │ results as search_result blocks
                                    ▼
             Answer with citations (exact sentences) + trace of what ran
 ```
 
-- **No model-written SQL.** `query_cases` accepts only enumerated filter values (law firms, statuses, accident types, doctors…), date and amount ranges, and a fixed set of aggregations. Inputs are validated; invalid values go back to Claude as a tool error so it can correct itself.
+- **No model-written SQL.** `query_cases` accepts only enumerated filter values (law firms, statuses, accident types, doctors…), date and amount ranges, document facts, and a fixed set of aggregations. Firm, doctor, hospital and accident names are read from the database, so new files need no code change. Inputs are validated; invalid values go back to Claude as a tool error so it can correct itself.
 - **Citations are native.** Tool results are sent as Claude [`search_result`](https://platform.claude.com/docs/en/build-with-claude/search-results) blocks, split into sentences or record lines. Each citation names the exact block range, which the UI highlights. When an answer has no citation, the UI says so.
 - **Contextual chunk headers.** Each document chunk is embedded with a `Case | Client | Document type` header, because paragraphs like "The case is being handled by…" don't say whose case it is.
 - **Honest trace.** The panel shows only what was recorded during the run: the tool Claude chose and its one-line stated reason, the filters applied, records checked versus matched, the passages retrieved with similarity scores, and the time and cost of each step.
@@ -106,7 +142,7 @@ Browser ──POST /api/query { question, history }──▶ Vercel function
 
 | Layer | Technology |
 |---|---|
-| Data | Supabase Postgres: `cases` (structured), `case_documents` (chunks + pgvector) |
+| Data | Supabase Postgres: `cases` (structured, plus facts read from the documents), `case_documents` (chunks + pgvector) |
 | Embeddings | OpenAI `text-embedding-3-small` (1536 dims) |
 | Generation and routing | Claude `claude-haiku-5-5` with tool use and search-result citations (any Claude model via `CLAUDE_MODEL`) |
 | Abuse controls | Supabase tables + functions: rate limits, daily spend cap |
@@ -129,6 +165,7 @@ Browser ──POST /api/query { question, history }──▶ Vercel function
    ```
    npm install
    node scripts/generate-cases.js   # optional: cases.json is committed and identical
+   node scripts/extract-facts.js    # reads facts from new or changed documents
    node scripts/seed-database.js    # idempotent; re-embeds only changed text
    ```
 4. Evals:
@@ -138,7 +175,12 @@ Browser ──POST /api/query { question, history }──▶ Vercel function
    node evals/run.js --pipeline current --db local
    node evals/run.js --set docs --db local        # document-only questions
    node evals/run.js --set generated --db local --concurrency 50   # about $0.60
-   node evals/holdout.js --local       # held-out questions
+   node evals/run.js --set facts --db local       # document facts over all cases
+   node evals/holdout.js --local
+   # the blind set, new version and original on the same model
+   export CLAUDE_EFFORT=low   # some shells, such as Claude Code's, set another value
+   node evals/run.js --set blind --label blind-current --concurrency 40
+   node evals/run.js --set blind --pipeline baseline --same-model --label blind-baseline --concurrency 40
    node evals/summarize.js current-sonnet46 current-opus56
    ```
 5. Deploy: import the repo in Vercel, set the environment variables, and push to `main`. Don't use the Vercel CLI.

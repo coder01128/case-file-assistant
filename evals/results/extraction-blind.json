@@ -1,0 +1,65 @@
+{
+  "run_at": "2026-12-25T17:56:39.019Z",
+  "cases": 250,
+  "total": {
+    "stated": 977,
+    "right": 977,
+    "wrong": 0,
+    "missed": 0,
+    "not_stated": 523,
+    "invented": 0,
+    "recall_pct": 100,
+    "precision_pct": 100
+  },
+  "table": {
+    "job": {
+      "stated": 171,
+      "right": 171,
+      "wrong": 0,
+      "missed": 0,
+      "not_stated": 79,
+      "invented": 0
+    },
+    "medication": {
+      "stated": 194,
+      "right": 194,
+      "wrong": 0,
+      "missed": 0,
+      "not_stated": 56,
+      "invented": 0
+    },
+    "sessions": {
+      "stated": 163,
+      "right": 163,
+      "wrong": 0,
+      "missed": 0,
+      "not_stated": 87,
+      "invented": 0
+    },
+    "work": {
+      "stated": 154,
+      "right": 154,
+      "wrong": 0,
+      "missed": 0,
+      "not_stated": 96,
+      "invented": 0
+    },
+    "months": {
+      "stated": 138,
+      "right": 138,
+      "wrong": 0,
+      "missed": 0,
+      "not_stated": 112,
+      "invented": 0
+    },
+    "request": {
+      "stated": 157,
+      "right": 157,
+      "wrong": 0,
+      "missed": 0,
+      "not_stated": 93,
+      "invented": 0
+    }
+  },
+  "errors": []
+}

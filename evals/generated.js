@@ -9,7 +9,7 @@
 //   node evals/generated.js                 list the questions
 //   node evals/run.js --set generated       run them
 
-import { CASES } from './questions.js';
+import { CASES } from './cases.js';
 import {
   ACCIDENT_TYPES, LAW_FIRMS, DOCTORS, FACILITIES, SURGERY_STATUSES, FUNDING_STATUSES, CASE_STATUSES,
 } from '../lib/vocab.js';

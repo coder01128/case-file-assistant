@@ -8,7 +8,8 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import OpenAI from 'openai';
-import { CASES } from './questions.js';
+import { CASES, EXTRACTED } from './cases.js';
+import { caseRow } from '../scripts/case-row.js';
 import { desiredChunks } from '../scripts/chunks.js';
 
 const cacheDir = join(dirname(fileURLToPath(import.meta.url)), '.cache');
@@ -45,6 +46,8 @@ class Query {
 
 export async function localSupabase({ legacy = false } = {}) {
   const chunks = desiredChunks(CASES, legacy);
+  // Only what the seeder writes: the generator's `facts` never reach the tools
+  const cases = CASES.map((c) => caseRow(c, EXTRACTED[c.case_id]));
   const vectors = await embedAll(chunks);
   const docs = chunks.map(({ embed_text, ...c }, i) => ({ ...c, id: i + 1 }));
   // Exact cosine search; OpenAI vectors have length 1, so the dot product is the cosine
@@ -52,7 +55,7 @@ export async function localSupabase({ legacy = false } = {}) {
     .map(({ d, i }) => { let s = 0; const v = vectors[i]; for (let j = 0; j < v.length; j++) s += v[j] * q[j]; return { ...d, similarity: s }; })
     .sort((a, b) => b.similarity - a.similarity);
   return {
-    from: (table) => new Query({ cases: CASES, case_documents: docs }[table]),
+    from: (table) => new Query({ cases, case_documents: docs }[table]),
     rpc: async (fn, a) => {
       if (fn === 'search_chunks') {
         const all = nearest(a.query_embedding, (d) => !a.filter_case_ids || a.filter_case_ids.includes(d.case_id));

@@ -9,12 +9,9 @@
 //   evidence_field     the field whose value must be visible for each required case
 //   evidence           (document set) c => patterns that count as evidence for case c
 
-import { readFileSync } from 'fs';
-import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { CASES, evidencePatterns } from './cases.js';
 
-const here = dirname(fileURLToPath(import.meta.url));
-export const CASES = JSON.parse(readFileSync(join(here, '..', 'scripts', 'cases.json'), 'utf8'));
+export { CASES, evidencePatterns };
 
 const byName = (name) => CASES.find((c) => c.client_name === name);
 const byId = (id) => CASES.find((c) => c.case_id === id);
@@ -211,21 +208,6 @@ export const DOC_QUESTIONS = [
 
 function CASES_STATUS_REJECT(status) {
   return ['active', 'settled', 'in litigation'].filter((s) => s !== status).map((s) => `\\b(is|currently|status:?)\\s+(\\*\\*)?${s}\\b`);
-}
-
-// How a field's value must appear in retrieved text for it to count as evidence
-export function evidencePatterns(c, field) {
-  const v = c[field];
-  switch (field) {
-    case 'funding_amount': return [`$${v.toLocaleString('en-US')}`, String(v)];
-    case 'accident_date': return [longDate(v), v];
-    case 'treating_doctor': return [v, v.replace('Dr. ', '')];
-    case 'surgery_status':
-      return v === 'completed' ? ['underwent surgery', 'surgery: completed', 'surgery_status: completed', 'surgery status: completed', 'surgery completed']
-        : v === 'scheduled' ? ['has been scheduled', 'surgery: scheduled', 'surgery_status: scheduled', 'surgery status: scheduled', 'surgery scheduled']
-          : ['not required'];
-    default: return [String(v)];
-  }
 }
 
 if (process.argv[1] && process.argv[1].endsWith('questions.js')) {

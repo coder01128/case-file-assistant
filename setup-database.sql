@@ -47,6 +47,8 @@ create table if not exists public.cases (
   case_status        text not null check (case_status in ('active','settled','in litigation')),
   updated_at         timestamptz not null default now()
 );
+-- Facts read from the documents (lib/facts.js), each with its source sentence
+alter table public.cases add column if not exists doc_facts jsonb;
 create index if not exists cases_law_firm_idx      on public.cases (law_firm);
 create index if not exists cases_case_status_idx   on public.cases (case_status);
 create index if not exists cases_accident_type_idx on public.cases (accident_type);

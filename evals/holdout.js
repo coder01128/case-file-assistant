@@ -1,10 +1,9 @@
-// Held-out check: 25 questions written AFTER the pipeline and the main eval
-// set were finished, to test for overfitting. Phrasing deliberately differs
-// from evals/questions.js (synonyms, typos, ambiguous names, numeric
-// thresholds, rankings, operations query_cases has no aggregate for, a false
+// Extra check: 25 questions with different phrasing from evals/questions.js
+// (synonyms, typos, ambiguous names, numeric thresholds, rankings, a false
 // premise, document-only questions across all cases). Expected answers are
-// computed from scripts/cases.json. Nothing in the pipeline was changed after
-// seeing these results.
+// computed from scripts/cases.json. They were held out when first written, but
+// the prompt and tools have changed since, so this is now a regression check.
+// The untouched test is the blind set: evals/blind/.
 //
 //   node evals/holdout.js            (uses CLAUDE_MODEL or the pipeline default)
 //   node evals/holdout.js --regrade  (re-check the saved answers, no pipeline calls)

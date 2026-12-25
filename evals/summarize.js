@@ -36,7 +36,12 @@ const brief = (run) => run && { label: run.label, model: run.model, run_at: run.
   answers_ci95: wilson(run.overall.answer_pass, run.overall.questions), stability: run.stability, by_category: run.by_category, latency_ms: run.latency_ms, cost_usd: run.cost_usd,
   fails: run.results.filter((r) => !r.answer.pass).map((r) => ({ id: r.id, question: r.turns.join(' → '), answer: r.answers.at(-1), why: r.answer.why })) };
 const holdout = load('holdout-claude-haiku-5-5');
+const extraction = load('extraction-blind');
+const blind = load('blind-current');
 const checks = {
+  blind: blind && { case_count: blind.case_count, after: brief(blind), before: { ...brief(load('blind-baseline')), fails: undefined },
+    extraction: extraction?.total },
+  facts: brief(load('facts-current')),
   generated: brief(load('generated-current')),
   docs: brief(load('docs-current')),
   holdout: holdout && { model: holdout.model, passed: holdout.passed, total: holdout.total,

@@ -7,7 +7,7 @@
 // phrased many ways. `strict_pass` keeps the original text-matching verdict.
 
 import Anthropic from '@anthropic-ai/sdk';
-import { CASES, evidencePatterns } from './questions.js';
+import { CASES, evidencePatterns } from './cases.js';
 import { addUsage } from '../lib/pricing.js';
 import { extractClaims } from './extract.js';
 import { ROW_CAP } from '../lib/tools.js';

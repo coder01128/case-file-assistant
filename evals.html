@@ -57,7 +57,17 @@
       <a class="btn-ghost" href="/" data-testid="back-link">← Back to the assistant</a>
     </div>
 
-    <p>300 synthetic case files (1,096 documents). 37 hand-written questions with expected answers computed from <code>scripts/cases.json</code>: single facts, filters, totals, follow-ups and questions the files cannot answer.
+    <section id="blind" data-testid="eval-blind" hidden>
+      <h2 style="margin-top:0">Blind test</h2>
+      <p id="blind-intro"></p>
+      <div class="tiles" id="blind-tiles"></div>
+      <div class="scroll"><table id="blind-table" data-testid="eval-blind-table"></table></div>
+      <p id="blind-notes" style="margin-top:10px"></p>
+      <div id="blind-fails"></div>
+    </section>
+
+    <h2>Development sets</h2>
+    <p>The app was built and tuned on these, so they check for regressions. 300 synthetic case files (1,096 documents). 37 hand-written questions with expected answers computed from <code>scripts/cases.json</code>: single facts, filters, totals, follow-ups and questions the files cannot answer.
       <strong>Retrieval</strong> passes when the evidence the answer needs (for every case involved) reached the model.
       <strong>Answer</strong> passes when the final answer is right: values are matched as text; for case lists and numbers a small model reads which cases or figure the answer gives, without seeing the expected result, and code compares them. A small LLM judge handles "the files don't hold this" questions.</p>
 
@@ -113,6 +123,30 @@
           (opus && c ? ` On <code>${esc(opus.model)}</code> it scored ${opus.overall.answer_pass}/${opus.overall.questions} too, at $${perQ(opus).toFixed(4)} a question. ` +
             `The live site runs <code>${esc(c.model)}</code> at $${perQ(c).toFixed(4)} a question.` : '');
       }
+      const bl = s.checks?.blind;
+      if (bl) {
+        document.getElementById('blind').hidden = false;
+        const A = bl.after, B0 = bl.before, N = A.overall.questions.toLocaleString('en-US');
+        document.getElementById('blind-intro').textContent =
+          `The answering code was locked first. Then ${bl.case_count} new case files were made, with different firms, doctors, jobs, medicines and accidents, and documents written by another model. ` +
+          `Both versions answered the same ${N} questions on the same model (${A.model}, low effort).`;
+        const box = (label, big, from) => `<div class="tile"><div class="label">${label}</div><div class="big">${big}</div><div class="from">${from}</div></div>`;
+        document.getElementById('blind-tiles').innerHTML =
+          box('Answers correct', `${A.overall.answer_pct}%`, `original version: ${B0.overall.answer_pct}%`) +
+          box('Questions', N, `${A.overall.answer_pass.toLocaleString('en-US')} correct`) +
+          box('Median time', `${(A.latency_ms.median / 1000).toFixed(1)} s`, 'per question') +
+          box('Cost per question', `$${(A.cost_usd.pipeline / A.overall.questions).toFixed(4)}`, 'model and embeddings');
+        const NAMES = { document: 'document search', repeat_client: 'repeat clients', fact_count: 'counts of document facts', fact_total: 'totals by document fact', fact_list: 'lists by document fact', fact_ranking: 'rankings by document fact' };
+        document.getElementById('blind-table').innerHTML = '<thead><tr><th>Category</th><th>Original version</th><th>New version</th></tr></thead><tbody>' +
+          [...Object.entries(A.by_category), ['all', A.overall]].map(([k, x]) => { const y = k === 'all' ? B0.overall : B0.by_category[k];
+            return `<tr><td>${esc(NAMES[k] || k.replace('_', ' '))}</td><td class="num">${y.answer_pass}/${y.questions}</td><td class="num">${x.answer_pass}/${x.questions}</td></tr>`; }).join('') + '</tbody>';
+        const e = bl.extraction;
+        document.getElementById('blind-notes').textContent =
+          (e ? `Facts read from the blind documents: ${e.right} of ${e.stated} correct, ${e.invented} invented. ` : '') +
+          `95% interval for the new version: ${A.answers_ci95[0]}–${A.answers_ci95[1]}%. The files are synthetic and short, so this does not measure messy real files or scans.`;
+        document.getElementById('blind-fails').innerHTML = `<p>All ${A.fails.length} answers marked wrong:</p>` +
+          A.fails.map((f) => `<p><strong>${esc(f.question)}</strong><br>${esc(f.answer)} <span class="na">(${esc(f.why)})</span></p>`).join('');
+      }
       const g = s.checks?.generated;
       if (g) {
         document.getElementById('large').hidden = false;
@@ -130,7 +164,7 @@
         document.getElementById('large-notes').innerHTML = [
           'Lists of up to 25 cases must be complete. Longer ones must give the exact count, name only matching cases and say they are partial; the page shows every match under Sources.',
           docs && `Document-only questions: ${docs.overall.answer_pass}/${docs.overall.questions}.`,
-          holdout && `Held-out questions: ${holdout.passed}/${holdout.total}.`,
+          holdout && `Extra questions in different wording: ${holdout.passed}/${holdout.total}.`,
           grader && `The grader itself was tested on ${grader.correct.answers} answers an independent text check also finds correct (${grader.correct.right_verdict} passed) and ${grader.swap.answers + grader.drop.answers + grader.figure.answers} with an error put in (${grader.swap.right_verdict + grader.drop.right_verdict + grader.figure.right_verdict} caught).`,
           'The generated questions follow templates and the files are synthetic, so near-100% shows reliability on this data, not performance on messy real files.',
         ].filter(Boolean).map(esc).join(' ');

@@ -13,8 +13,7 @@ import { writeFileSync, mkdirSync } from 'fs';
 import { execSync } from 'child_process';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { CASES, QUESTIONS, DOC_QUESTIONS } from './questions.js';
-import { GENERATED_QUESTIONS } from './generated.js';
+import { CASES, BLIND } from './cases.js';
 import { gradeAnswer, gradeRetrieval, gradeCitations, extractCitations, JUDGE_MODEL, summarize, stability } from './grade.js';
 import { totalCost, addUsage } from '../lib/pricing.js';
 import { redact } from '../lib/redact.js';
@@ -25,18 +24,28 @@ const pipelineName = arg('pipeline', 'current');
 const only = arg('only', '')?.split(',').filter(Boolean);
 const concurrency = Number(arg('concurrency', 4));
 const set = arg('set', 'main');
-const SETS = { main: QUESTIONS, docs: DOC_QUESTIONS, generated: GENERATED_QUESTIONS };
+const SETS = {
+  main: async () => (await import('./questions.js')).QUESTIONS,
+  docs: async () => (await import('./questions.js')).DOC_QUESTIONS,
+  generated: async () => (await import('./generated.js')).GENERATED_QUESTIONS,
+  facts: async () => (await import('./fact-questions.js')).FACT_QUESTIONS,
+  blind: async () => (await import('./blind/questions.js')).BLIND_QUESTIONS,
+};
 if (!SETS[set]) throw new Error(`--set must be one of ${Object.keys(SETS).join(', ')}`);
-const SET = SETS[set];
+const SET = await SETS[set]();
+const LARGE = ['generated', 'facts', 'blind'].includes(set);
 const repeat = Number(arg('repeat', 1));
 const label = arg('label', set === 'main' ? pipelineName : `${set}-${pipelineName}`);
 
+// --same-model: the original pipeline on the live site's model (same-model.js)
+const sameModel = process.argv.includes('--same-model');
+if (sameModel) await import('./same-model.js');
 const mod = pipelineName === 'baseline'
   ? await import('./baseline-pipeline.js')
   : await import('../lib/pipeline.js');
 
 // --db local: a copy of the database in memory, so new case files can be tested before they go live
-const db = arg('db', 'live');
+const db = BLIND ? 'local' : arg('db', 'live');
 if (db === 'local') mod.setSupabase(await (await import('./local-db.js')).localSupabase({ legacy: pipelineName === 'baseline' }));
 
 const selected = only.length ? SET.filter((q) => only.includes(q.id)) : SET;
@@ -73,7 +82,7 @@ async function runOne(q) {
     answer, retrieval, citations_grade, citations,
     retrieved_cases: [...new Set(last.retrieved.map((r) => r.case_id))],
     // The generated set is large: keep only what a reader needs from the trace
-    trace: set === 'generated' ? { steps: last.trace.steps.map(({ tool, input }) => ({ tool, input })) } : last.trace,
+    trace: LARGE ? { steps: (last.trace.steps ?? []).map(({ tool, input }) => ({ tool, input })) } : last.trace,
     model_calls: last.trace?.model_calls?.length, usage,
     // What the model wrote, where tidyBlocks changed it
     ...(last.raw_text && last.raw_text !== last.answer_text ? { raw_answer: last.raw_text } : {}),
@@ -103,10 +112,12 @@ const out = {
   set,
   label,
   repeat,
-  model: mod.BASELINE_MODEL || mod.MODEL,
+  model: sameModel ? (await import('../lib/pipeline.js')).MODEL : mod.BASELINE_MODEL || mod.MODEL,
+  effort: pipelineName === 'current' || sameModel ? process.env.CLAUDE_EFFORT || 'low' : undefined,
   judge_model: JUDGE_MODEL,
   case_count: CASES.length,
   database: db,
+  frozen: BLIND && pipelineName === 'current' ? (await import('./blind/freeze.js')).fingerprint() : undefined,
   run_at: new Date().toISOString(),
   git_commit: (() => { try { return execSync('git rev-parse --short HEAD').toString().trim(); } catch { return null; } })(),
   overall: summarize(results),
@@ -127,7 +138,7 @@ if (broken.length) {
 }
 const file = join(here, 'results', `${label}.json`);
 // One result per line for the large set, so the file stays reviewable
-writeFileSync(file, set === 'generated'
+writeFileSync(file, LARGE
   ? JSON.stringify({ ...out, results: undefined }, null, 2).replace(/\n}$/, `,\n  "results": [\n${results.map((r) => JSON.stringify(r)).join(',\n')}\n  ]\n}\n`)
   : JSON.stringify(out, null, 2) + '\n');
 console.log(`\n${label}: answers ${out.overall.answer_pass}/${out.overall.questions} (${out.overall.answer_pct}%), ` +

@@ -1,4 +1,4 @@
-// Loads scripts/cases.json into Supabase. Safe to re-run:
+// Loads scripts/cases.json and scripts/extracted.json into Supabase. Safe to re-run:
 //   - cases are upserted by case_id
 //   - chunks are upserted by (case_id, doc_type, chunk_index)
 //   - a chunk is only re-embedded when its text changed (content_hash)
@@ -17,6 +17,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { createClient } from '@supabase/supabase-js';
 import OpenAI from 'openai';
+import { caseRow } from './case-row.js';
 import { desiredChunks } from './chunks.js';
 import { redact } from '../lib/redact.js';
 
@@ -49,13 +50,8 @@ async function main() {
   console.log(`Mode: ${LEGACY ? 'legacy (baseline)' : 'current'} — ${cases.length} cases`);
 
   // 1. cases table
-  const caseRows = cases.map((c) => ({
-    case_id: c.case_id, client_name: c.client_name, accident_date: c.accident_date,
-    accident_type: c.accident_type, injury_description: c.injury_description,
-    treating_doctor: c.treating_doctor, medical_facility: c.medical_facility,
-    surgery_status: c.surgery_status, law_firm: c.law_firm, funding_amount: c.funding_amount,
-    funding_status: c.funding_status, case_status: c.case_status, updated_at: new Date().toISOString(),
-  }));
+  const extracted = JSON.parse(readFileSync(join(here, 'extracted.json'), 'utf8'));
+  const caseRows = cases.map((c) => ({ ...caseRow(c, extracted[c.case_id]), updated_at: new Date().toISOString() }));
   let { error } = await supabase.from('cases').upsert(caseRows, { onConflict: 'case_id' });
   if (error) throw new Error(`cases upsert: ${error.message}`);
   const keepIds = new Set(cases.map((c) => c.case_id));
